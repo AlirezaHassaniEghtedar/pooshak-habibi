@@ -1,0 +1,116 @@
+.steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px 0;
+  color: var(--muted);
+  font-size: var(--small);
+}
+.steps li {
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 12px;
+  flex: 1;
+}
+.steps [aria-current] {
+  color: var(--accent);
+  font-weight: 650;
+  border-color: currentColor;
+}
+@media (max-width: 479px) {
+  .steps {
+    margin-block: 20px;
+  }
+  .steps li span {
+    display: none;
+  }
+}
+.coupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s2);
+}
+.coupon .btn {
+  padding-inline: var(--s3);
+}
+.coupon .notice {
+  grid-column: 1 / -1;
+  background: transparent;
+  padding: 0;
+}
+.form-fields {
+  display: grid;
+  gap: 16px;
+}
+.address-choice {
+  text-align: start;
+  display: grid;
+  width: 100%;
+  padding: 16px 8px;
+  border-block-start: var(--stroke);
+  overflow-wrap: anywhere;
+}
+.address-choice:hover,
+.address-choice:focus-visible {
+  background: var(--wash);
+}
+.review-item {
+  display: grid;
+  grid-template-columns: clamp(56px, 13%, 80px) 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  border-top: var(--stroke);
+}
+.review-item:last-child {
+  border-bottom: var(--stroke);
+}
+.review-item img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.review-item .spread {
+  row-gap: 4px;
+}
+.checkout-form h2,
+.checkout-form legend {
+  font: 550 var(--h4) var(--font-display);
+}
+.checkout-form legend {
+  margin-bottom: 12px;
+}
+.checkout-form fieldset {
+  border-top: var(--stroke);
+  padding-top: 20px;
+}
+@media (min-width: 600px) {
+  @media (max-width: 479px) {
+    .steps {
+      margin-block: 20px;
+    }
+    .steps li span {
+      display: none;
+    }
+  }
+  .coupon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s2);
+  }
+  .coupon .btn {
+    padding-inline: var(--s3);
+  }
+  .coupon .notice {
+    grid-column: 1 / -1;
+    background: transparent;
+    padding: 0;
+  }
+  .form-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-fields .field:has([name="address"]) {
+    grid-column: 1/-1;
+  }
+}

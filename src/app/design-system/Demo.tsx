@@ -1,0 +1,60 @@
+"use client";
+import { useState } from "react";
+import { Dialog, Sizes, Swatches, Tabs } from "@/components/controls";
+import { Button, Field, Select, Check, Accordion } from "@/components/ui";
+export default function Demo() {
+  const [show, set] = useState(false),
+    [size, select] = useState("M"),
+    [color, pick] = useState("زیتونی");
+  return (
+    <section className="stack">
+      <h2>کنترل‌ها و انتخاب‌ها</h2>
+      <div className="row">
+        <Button onClick={() => set(true)}>باز کردن پنجره</Button>
+        <Button variant="outline-btn" onClick={() => set(true)}>
+          گزینه دوم
+        </Button>
+        <Button disabled>غیرفعال</Button>
+      </div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Field name="name" label="نام" placeholder="نام خود را بنویسید" />
+        <Field name="phone" label="همراه" error="شماره را کامل وارد کنید." />
+        <Select label="ترتیب">
+          <option>جدیدترین</option>
+          <option>کمترین قیمت</option>
+        </Select>
+        <div>
+          <Check label="فقط موجود" />
+          <Check name="method" type="radio" label="ارسال عادی" />
+        </div>
+      </div>
+      <Swatches
+        values={["زیتونی", "شنی"]}
+        palette={{ زیتونی: "var(--accent)", شنی: "var(--sand)" }}
+        value={color}
+        onSelect={pick}
+      />
+      {color}
+      <Sizes
+        values={["S", "M", "L", "XL"]}
+        value={size}
+        onSelect={select}
+        disabled={["XL"]}
+      />
+      <Tabs
+        items={[
+          ["مشخصات", "پارچه لینن"],
+          ["نگهداری", "شست‌وشو با آب سرد"],
+        ]}
+      />
+      <Accordion title="راهنمای انتخاب">
+        اندازه دلخواهتان را انتخاب کنید.
+      </Accordion>
+      {show && (
+        <Dialog title="انتخاب شما" onClose={() => set(false)}>
+          {color} · {size}
+        </Dialog>
+      )}
+    </section>
+  );
+}

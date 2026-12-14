@@ -1,0 +1,147 @@
+.account {
+  max-width: 1180px;
+  overflow-wrap: anywhere;
+}
+.account h1 {
+  font-size: var(--h2);
+}
+.account h2 {
+  font-size: var(--h4);
+}
+.account .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+.account-login,
+.account-grid {
+  display: grid;
+  align-items: start;
+  gap: clamp(24px, 6vw, 96px);
+}
+.account-login {
+  margin: auto;
+  max-width: 1000px;
+  align-items: center;
+}
+.account-login form {
+  margin: auto;
+  max-width: 400px;
+}
+.account-login img {
+  object-fit: cover;
+  width: 100%;
+  height: 136px;
+  grid-row: 1;
+  background: var(--wash);
+}
+.account-grid > * {
+  min-width: 0;
+}
+.account-grid nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  border-bottom: var(--stroke);
+}
+.account-grid nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  font-size: var(--small);
+}
+.account-grid nav [aria-current] {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.account-user {
+  background: var(--wash);
+  padding: 16px 20px;
+}
+.account-user p {
+  font-weight: 550;
+}
+.account-user bdi {
+  font-size: var(--small);
+}
+.account-entry {
+  border-bottom: var(--stroke);
+  padding-block: 16px;
+}
+.account-entry:first-child {
+  padding-top: 0;
+}
+.account .empty {
+  min-height: 0;
+  padding: 32px 16px;
+  background: var(--ivory);
+}
+.account-form {
+  max-width: 540px;
+}
+.account .account-order {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.account-order img {
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  width: 100%;
+}
+.account-progress {
+  padding-inline-start: 24px;
+  margin-inline-start: 8px;
+  border-inline-start: var(--stroke);
+}
+.account-progress li {
+  position: relative;
+  color: var(--muted);
+  padding-block: 8px;
+}
+.account-progress li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -31px;
+  top: 16px;
+  border: 1px solid var(--field-line);
+  background: var(--bg);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.account-progress [aria-current] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.account-progress [aria-current]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media (min-width: 768px) {
+  .account-login {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .account-login img {
+    grid-column: 2;
+    height: clamp(480px, 46vw, 600px);
+  }
+  .account-grid {
+    grid-template-columns: clamp(210px, 22vw, 280px) minmax(0, 1fr);
+  }
+  .account-grid nav {
+    display: grid;
+    border: 0;
+    margin-top: 12px;
+  }
+  .account-grid nav a {
+    border-bottom: var(--stroke);
+    padding-inline: 16px;
+  }
+  .account-grid nav a:hover {
+    background: var(--ivory);
+  }
+}

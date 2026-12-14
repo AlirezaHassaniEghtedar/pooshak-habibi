@@ -1,0 +1,105 @@
+@font-face {
+  font-family: Vazir;
+  src: url(/fonts/vazir.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Estedad;
+  src: url(/fonts/estedad.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(/fonts/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --white: #fff;
+  --ivory: #f8f6f1;
+  --sand: #dcd5c8;
+  --clay: #a46f55;
+  --olive-100: #edf0e9;
+  --olive-400: #788467;
+  --olive-700: #48533d;
+  --olive-800: #38422e;
+  --olive-900: #283222;
+  --neutral-50: #fcfbf8;
+  --neutral-100: #f1eee8;
+  --neutral-200: #e1ded6;
+  --neutral-400: #817f75;
+  --neutral-600: #68685f;
+  --neutral-900: #222620;
+  --ink: var(--neutral-900);
+  --muted: var(--neutral-600);
+  --bg: var(--neutral-50);
+  --surface: var(--white);
+  --wash: var(--neutral-100);
+  --line: var(--neutral-200);
+  --field-line: var(--neutral-400);
+  --accent: var(--olive-700);
+  --hover: var(--olive-800);
+  --active: var(--olive-900);
+  --disabled: var(--neutral-200);
+  --success: #376647;
+  --error: #a13838;
+  --warning: #865a18;
+  --info: #42627a;
+  --focus: var(--info);
+  --veil: rgb(22 22 18 / 0.42);
+  --font-body: Vazir, Manrope, sans-serif;
+  --font-display: Estedad, Vazir, sans-serif;
+  --latin: Manrope, sans-serif;
+  --xl: clamp(2rem, 4.3vw, 4rem);
+  --lg: clamp(1.8rem, 3.35vw, 3rem);
+  --h1: clamp(1.6rem, 3vw, 2.5rem);
+  --h2: clamp(1.38rem, 2.15vw, 2rem);
+  --h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --h4: 1.25rem;
+  --lead: 1.125rem;
+  --body: 1rem;
+  --small: 0.875rem;
+  --caption: 0.75rem;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --s20: 80px;
+  --s24: 96px;
+  --s30: 120px;
+  --s40: 160px;
+  --gutter: clamp(16px, 4.45vw, 96px);
+  --section: clamp(44px, 6vw, 96px);
+  --gap: clamp(12px, 1.5vw, 28px);
+  --width: 1800px;
+  --touch: 44px;
+  --control: 48px;
+  --icon: 22px;
+  --header: 64px;
+  --stroke: 1px solid var(--line);
+  --radius: 2px;
+  --round: 50%;
+  --shadow: 0 8px 32px rgb(34 38 32 / 0.1);
+  --fast: 120ms;
+  --standard: 200ms;
+  --slow: 320ms;
+  --editorial: 450ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --z-raise: 2;
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-toast: 40;
+}
+@media (min-width: 960px) {
+  :root {
+    --header: 80px;
+  }
+}

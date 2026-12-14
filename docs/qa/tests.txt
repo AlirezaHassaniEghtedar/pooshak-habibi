@@ -1,0 +1,62 @@
+> habibi@0.1.0 typecheck <project>
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> habibi@0.1.0 test <project>
+> vitest run
+
+
+ RUN  v5.1.2 D:/codes-02/ideas/pooshak-habibi
+
+
+ Test Files  6 passed (6)
+      Tests  23 passed (23)
+   Start at  15:08:40
+   Duration  634ms (import 73%, tests 14%, worker 7%, transform 6%)
+
+
+> habibi@0.1.0 e2e <project>
+> playwright test
+
+
+Running 11 tests using 1 worker
+
+(node:24736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\account.spec.ts:2:1 › demo session, redirect, address create, edit and delete (3.0s)
+  ok  2 tests\e2e\continuity.spec.ts:19:1 › keyboard deletion keeps focus in the bag and restores it on cancellation (1.9s)
+  ok  3 tests\e2e\continuity.spec.ts:35:1 › a change in another tab requires reviewing the revised order (3.9s)
+  ok  4 tests\e2e\continuity.spec.ts:64:1 › reuse a saved demo address at checkout without copying personal data into receipts (4.8s)
+  ok  5 tests\e2e\navigation.spec.ts:2:1 › mobile navigation, normalized Arabic search, filters and history (3.0s)
+  ok  6 tests\e2e\navigation.spec.ts:28:1 › keyboard operates modal, restores focus and honors reduced motion (1.0s)
+  ok  7 tests\e2e\navigation.spec.ts:46:1 › desktop sorting, load more and clear filters (1.5s)
+  ok  8 tests\e2e\responsive.spec.ts:2:1 › Persian RTL pages fit all target widths (8.1s)
+  ok  9 tests\e2e\routes.spec.ts:2:1 › marketing pages, shared links, catalog and metadata endpoints resolve (6.5s)
+  ok 10 tests\e2e\routes.spec.ts:45:1 › hero controls, product zoom, sold-out variants and empty results (3.1s)
+  ok 11 tests\e2e\shopping.spec.ts:2:1 › select, save, reload, adjust quantity and complete an anonymous demo order (5.0s)
+
+  11 passed (43.5s)
+
+> habibi@0.1.0 e2e <project>
+> playwright test
+
+
+Running 11 tests using 1 worker
+
+(node:1136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\e2e\account.spec.ts:2:1 › demo session, redirect, address create, edit and delete (2.1s)
+  ok  2 tests\e2e\continuity.spec.ts:19:1 › keyboard deletion keeps focus in the bag and restores it on cancellation (1.1s)
+  ok  3 tests\e2e\continuity.spec.ts:35:1 › a change in another tab requires reviewing the revised order (1.9s)
+  ok  4 tests\e2e\continuity.spec.ts:64:1 › reuse a saved demo address at checkout without copying personal data into receipts (2.9s)
+  ok  5 tests\e2e\navigation.spec.ts:2:1 › mobile navigation, normalized Arabic search, filters and history (2.4s)
+  ok  6 tests\e2e\navigation.spec.ts:28:1 › keyboard operates modal, restores focus and honors reduced motion (441ms)
+  ok  7 tests\e2e\navigation.spec.ts:46:1 › desktop sorting, load more and clear filters (1.1s)
+  ok  8 tests\e2e\responsive.spec.ts:2:1 › Persian RTL pages fit all target widths (4.9s)
+  ok  9 tests\e2e\routes.spec.ts:2:1 › marketing pages, shared links, catalog and metadata endpoints resolve (2.2s)
+  ok 10 tests\e2e\routes.spec.ts:45:1 › hero controls, product zoom, sold-out variants and empty results (1.8s)
+  ok 11 tests\e2e\shopping.spec.ts:2:1 › select, save, reload, adjust quantity and complete an anonymous demo order (3.0s)
+
+  11 passed (25.1s)

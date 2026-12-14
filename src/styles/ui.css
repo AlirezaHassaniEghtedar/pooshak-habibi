@@ -1,0 +1,331 @@
+.btn,
+.icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--control);
+  font-size: var(--small);
+  font-weight: 550;
+  border-radius: var(--radius);
+  padding: 10px 24px;
+  background: var(--accent);
+  color: var(--white);
+  text-align: center;
+}
+.btn:hover {
+  background: var(--hover);
+  color: var(--white);
+}
+.btn:active {
+  background: var(--active);
+}
+.btn.outline-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid currentColor;
+}
+.outline-btn:hover {
+  background: var(--wash);
+}
+.btn.light {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.btn.light:hover {
+  background: var(--white);
+}
+.btn:disabled {
+  background: var(--disabled);
+  color: var(--muted);
+}
+.icon {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  min-width: var(--touch);
+  min-height: var(--touch);
+  position: relative;
+}
+.icon:hover {
+  color: var(--accent);
+}
+.icon:disabled {
+  opacity: 0.45;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--small);
+}
+.field :is(input, textarea, select),
+.input {
+  border: 1px solid var(--field-line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  width: 100%;
+  min-height: var(--control);
+  padding: 8px 12px;
+  font-size: 1rem;
+  min-width: 0;
+}
+::placeholder {
+  color: var(--muted);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+.error {
+  color: var(--error);
+}
+input:is([type="checkbox"], [type="radio"]) {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--small);
+}
+.notice {
+  padding: 12px 16px;
+  background: color-mix(in srgb, currentColor 7%, var(--white));
+  font-size: var(--small);
+  color: var(--info);
+}
+.notice.success {
+  color: var(--success);
+}
+.notice.error {
+  color: var(--error);
+}
+.notice.warning {
+  color: var(--warning);
+}
+.empty {
+  padding: var(--section) 12px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  min-height: 40vh;
+}
+.skeleton {
+  background: var(--wash);
+  min-height: 28px;
+  animation: pulse 1s alternate infinite;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+details {
+  border-bottom: var(--stroke);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: 16px 0;
+  font-weight: 500;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary svg {
+  transform: rotate(45deg);
+}
+.answer {
+  padding-bottom: 20px;
+  font-size: var(--small);
+  line-height: 2.1;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  margin: auto;
+  background: var(--bg);
+  color: var(--ink);
+  width: min(92vw, 560px);
+  max-width: 100%;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  padding: 24px;
+  animation: enter var(--standard) var(--ease);
+}
+dialog::backdrop {
+  background: var(--veil);
+  animation: fade var(--standard);
+}
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100%, 460px);
+  padding: 0 24px 32px;
+  animation: drawer var(--slow) var(--ease);
+}
+dialog.left {
+  margin: 0 auto 0 0;
+  --slide: -100%;
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  margin-bottom: 20px;
+  border-bottom: var(--stroke);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: var(--z-raise);
+}
+.dialog-head h2 {
+  font-size: var(--h4);
+}
+@keyframes drawer {
+  from {
+    transform: translateX(var(--slide, 100%));
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.option {
+  min-width: 46px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--field-line);
+  font-size: var(--small);
+}
+.option:hover {
+  border-color: var(--ink);
+}
+.option[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.option:disabled {
+  text-decoration: line-through;
+  color: var(--muted);
+  background: var(--wash);
+}
+.swatch {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.swatch span {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--round);
+  border: 1px solid rgb(0 0 0/0.14);
+}
+.swatch[aria-pressed="true"] span {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: var(--caption);
+  color: var(--muted);
+  margin-bottom: 24px;
+  --icon: 14px;
+}
+.price {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: var(--small);
+}
+.price del {
+  font-size: var(--caption);
+  color: var(--muted);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px var(--gap);
+}
+.product-card {
+  position: relative;
+  min-width: 0;
+}
+.product-photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--wash);
+}
+.product-photo img {
+  object-fit: cover;
+  transition: transform var(--editorial) var(--ease);
+}
+.product-card h3 {
+  font: 500 clamp(0.875rem, 1.1vw, 1rem)/1.8 var(--font-body);
+  margin: 12px 0 4px;
+}
+.icon[aria-pressed="true"] svg {
+  animation: heart var(--slow) var(--ease);
+}
+@keyframes heart {
+  50% {
+    transform: scale(1.18);
+  }
+}
+.product-card .icon {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  background: var(--ivory);
+  border-radius: var(--round);
+  --icon: 19px;
+}
+.sale {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  background: var(--ivory);
+  font-size: var(--caption);
+  padding: 3px 8px;
+}
+@media (hover: hover) {
+  .product-card a:hover img {
+    transform: scale(1.045);
+  }
+}
+@media (min-width: 700px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+}

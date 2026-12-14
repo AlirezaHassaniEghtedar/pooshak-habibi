@@ -1,0 +1,149 @@
+The performance trace has been stopped.
+Emulating network conditions: Fast 4G
+Default navigation timeout set to 40000 ms
+Emulating viewport: {"deviceScaleFactor":2,"isMobile":true,"hasTouch":true,"isLandscape":false,"width":390,"height":844}
+Emulating CPU throttling: 4x slowdown
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3100/
+Trace bounds: {min: 91151069820µs, max: 91157667806µs}
+CPU throttling: 4x
+Network throttling: Fast 4G
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:3100/
+Bounds: {min: 91151074975µs, max: 91157667806µs}
+Metrics (lab / observed):
+  - LCP: 1089 ms, event: (eventKey: r-6440, ts: 91152164045), nodeId: 54
+  - LCP breakdown:
+    - TTFB: 166 ms, bounds: {min: 91151074975µs, max: 91151241346µs}
+    - Load delay: 57 ms, bounds: {min: 91151241346µs, max: 91151298420µs}
+    - Load duration: 519 ms, bounds: {min: 91151298420µs, max: 91151817806µs}
+    - Render delay: 346 ms, bounds: {min: 91151817806µs, max: 91152164045µs}
+  - CLS: 0.00
+Metrics (field / real users): n/a – no data for this page in CrUX
+
+
+Emulating network conditions: Fast 4G
+Default navigation timeout set to 40000 ms
+Emulating viewport: {"deviceScaleFactor":2,"isMobile":true,"hasTouch":true,"isLandscape":false,"width":390,"height":844}
+Emulating CPU throttling: 4x slowdown
+## Console messages
+<no console messages found>
+
+Emulating network conditions: Fast 4G
+Default navigation timeout set to 40000 ms
+Emulating viewport: {"deviceScaleFactor":2,"isMobile":true,"hasTouch":true,"isLandscape":false,"width":390,"height":844}
+Emulating CPU throttling: 4x slowdown
+## Network requests
+Showing 1-36 of 36 (Page 1 of 1).
+reqid=340 GET http://127.0.0.1:3100/ [200]
+reqid=341 GET http://127.0.0.1:3100/fonts/vazir.woff2 [200]
+reqid=342 GET http://127.0.0.1:3100/fonts/estedad.woff2 [200]
+reqid=343 GET http://127.0.0.1:3100/_next/static/chunks/12kypwse20vld.css [200]
+reqid=344 GET http://127.0.0.1:3100/_next/static/chunks/1m2wknfxp_-ja.css [200]
+reqid=345 GET http://127.0.0.1:3100/_next/static/chunks/15sl9gs2is52z.js [200]
+reqid=346 GET http://127.0.0.1:3100/_next/static/chunks/2rnosj80eteu8.js [200]
+reqid=347 GET http://127.0.0.1:3100/_next/static/chunks/0ondda2qo6ggk.js [200]
+reqid=348 GET http://127.0.0.1:3100/_next/static/chunks/1w7bqsdkz466t.js [200]
+reqid=349 GET http://127.0.0.1:3100/_next/static/chunks/turbopack-2lihmh2pdnr2x.js [200]
+reqid=350 GET http://127.0.0.1:3100/_next/static/chunks/3abubx3o6e-wr.js [200]
+reqid=351 GET http://127.0.0.1:3100/_next/static/chunks/30zptdd7wp5uj.js [200]
+reqid=352 GET http://127.0.0.1:3100/_next/static/chunks/3_1l92a-vow78.js [200]
+reqid=353 GET http://127.0.0.1:3100/_next/static/chunks/1fi076jdstb7b.js [200]
+reqid=354 GET http://127.0.0.1:3100/_next/static/chunks/1m1-4l56vliwr.js [200]
+reqid=355 GET http://127.0.0.1:3100/images/mobile.webp [200]
+reqid=356 GET http://127.0.0.1:3100/fonts/manrope.woff2 [200]
+reqid=357 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp19.webp&w=384&q=75 [200]
+reqid=358 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp5.webp&w=384&q=75 [200]
+reqid=359 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp3.webp&w=384&q=75 [200]
+reqid=360 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp17.webp&w=384&q=75 [200]
+reqid=361 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp1.webp&w=384&q=75 [200]
+reqid=362 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp2.webp&w=384&q=75 [200]
+reqid=363 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp4.webp&w=384&q=75 [200]
+reqid=364 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp8.webp&w=384&q=75 [200]
+reqid=365 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fstudio.webp&w=828&q=75 [200]
+reqid=366 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp12.webp&w=384&q=75 [200]
+reqid=367 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp13.webp&w=384&q=75 [200]
+reqid=368 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp23.webp&w=384&q=75 [200]
+reqid=369 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp10.webp&w=384&q=75 [200]
+reqid=370 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp14.webp&w=640&q=75 [200]
+reqid=371 GET http://127.0.0.1:3100/icon.svg?icon.289javfgh0adk.svg [200]
+reqid=372 GET http://127.0.0.1:3100/collections/new?_rsc=5CB68i4pnAekjehf [200]
+reqid=373 GET http://127.0.0.1:3100/collections/new?_rsc=yIp22O3xgPPxC28X [200]
+reqid=374 GET http://127.0.0.1:3100/collections/new?_rsc=Ftxw-haB7JRA6qP8 [200]
+reqid=375 GET http://127.0.0.1:3100/_next/static/chunks/2icsbt4j8ix_s.js [200]
+
+The performance trace has been stopped.
+Emulating viewport: {"deviceScaleFactor":1,"isMobile":false,"hasTouch":false,"isLandscape":false,"width":1440,"height":900}
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:3100/
+Trace bounds: {min: 91168137335µs, max: 91173362513µs}
+CPU throttling: 1x
+Network throttling: none
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:3100/
+Bounds: {min: 91168140760µs, max: 91173362513µs}
+Metrics (lab / observed):
+  - LCP: 173 ms, event: (eventKey: r-4433, ts: 91168314172), nodeId: 45
+  - LCP breakdown:
+    - TTFB: 5 ms, bounds: {min: 91168140760µs, max: 91168146218µs}
+    - Load delay: 8 ms, bounds: {min: 91168146218µs, max: 91168154135µs}
+    - Load duration: 13 ms, bounds: {min: 91168154135µs, max: 91168167551µs}
+    - Render delay: 147 ms, bounds: {min: 91168167551µs, max: 91168314172µs}
+  - CLS: 0.00
+Metrics (field / real users): n/a – no data for this page in CrUX
+
+
+Emulating viewport: {"deviceScaleFactor":1,"isMobile":false,"hasTouch":false,"isLandscape":false,"width":1440,"height":900}
+## Console messages
+<no console messages found>
+
+Emulating viewport: {"deviceScaleFactor":1,"isMobile":false,"hasTouch":false,"isLandscape":false,"width":1440,"height":900}
+## Network requests
+Showing 1-35 of 35 (Page 1 of 1).
+reqid=412 GET http://127.0.0.1:3100/ [200]
+reqid=413 GET http://127.0.0.1:3100/fonts/vazir.woff2 [200]
+reqid=414 GET http://127.0.0.1:3100/fonts/estedad.woff2 [200]
+reqid=415 GET http://127.0.0.1:3100/_next/static/chunks/12kypwse20vld.css [200]
+reqid=416 GET http://127.0.0.1:3100/_next/static/chunks/1m2wknfxp_-ja.css [200]
+reqid=417 GET http://127.0.0.1:3100/_next/static/chunks/15sl9gs2is52z.js [200]
+reqid=418 GET http://127.0.0.1:3100/_next/static/chunks/2rnosj80eteu8.js [200]
+reqid=419 GET http://127.0.0.1:3100/_next/static/chunks/0ondda2qo6ggk.js [200]
+reqid=420 GET http://127.0.0.1:3100/_next/static/chunks/1w7bqsdkz466t.js [200]
+reqid=421 GET http://127.0.0.1:3100/_next/static/chunks/turbopack-2lihmh2pdnr2x.js [200]
+reqid=422 GET http://127.0.0.1:3100/_next/static/chunks/3abubx3o6e-wr.js [200]
+reqid=423 GET http://127.0.0.1:3100/_next/static/chunks/30zptdd7wp5uj.js [200]
+reqid=424 GET http://127.0.0.1:3100/_next/static/chunks/3_1l92a-vow78.js [200]
+reqid=425 GET http://127.0.0.1:3100/_next/static/chunks/1fi076jdstb7b.js [200]
+reqid=426 GET http://127.0.0.1:3100/_next/static/chunks/1m1-4l56vliwr.js [200]
+reqid=427 GET http://127.0.0.1:3100/images/hero.webp [200]
+reqid=428 GET http://127.0.0.1:3100/fonts/manrope.woff2 [200]
+reqid=429 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp19.webp&w=384&q=75 [200]
+reqid=430 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp5.webp&w=384&q=75 [200]
+reqid=431 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp3.webp&w=384&q=75 [200]
+reqid=432 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp17.webp&w=384&q=75 [200]
+reqid=433 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp1.webp&w=384&q=75 [200]
+reqid=434 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp2.webp&w=384&q=75 [200]
+reqid=435 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp4.webp&w=384&q=75 [200]
+reqid=436 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp8.webp&w=384&q=75 [200]
+reqid=437 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fstudio.webp&w=1920&q=75 [200]
+reqid=438 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp12.webp&w=384&q=75 [200]
+reqid=439 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp13.webp&w=384&q=75 [200]
+reqid=440 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp23.webp&w=384&q=75 [200]
+reqid=441 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp10.webp&w=384&q=75 [200]
+reqid=442 GET http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fp14.webp&w=750&q=75 [200]
+reqid=443 GET http://127.0.0.1:3100/collections/new?_rsc=5CB68i4pnAekjehf [200]
+reqid=444 GET http://127.0.0.1:3100/collections/new?_rsc=yIp22O3xgPPxC28X [200]
+reqid=445 GET http://127.0.0.1:3100/collections/new?_rsc=Ftxw-haB7JRA6qP8 [200]
+reqid=446 GET http://127.0.0.1:3100/_next/static/chunks/2icsbt4j8ix_s.js [200]

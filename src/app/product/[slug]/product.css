@@ -1,0 +1,148 @@
+.product-page {
+  padding-top: 24px;
+}
+.pdp {
+  display: grid;
+  gap: 24px;
+}
+.pdp-info {
+  min-width: 0;
+}
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.main-photo {
+  position: relative;
+  aspect-ratio: 5/6;
+  cursor: zoom-in;
+  background: var(--wash);
+}
+.main-photo img,
+.thumbs img {
+  object-fit: cover;
+}
+.main-photo span {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: var(--ivory);
+  padding: 10px;
+  border-radius: var(--round);
+}
+.thumbs {
+  display: flex;
+  gap: 12px;
+}
+.thumbs button {
+  width: 60px;
+  aspect-ratio: 5/6;
+}
+.thumbs img {
+  height: 100%;
+}
+.thumbs button[aria-pressed="true"] {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.purchase h1 {
+  font-size: var(--h2);
+  margin: 4px 0 12px;
+}
+.purchase .price {
+  font-size: var(--lead);
+}
+.purchase .price del {
+  font-size: var(--small);
+}
+.purchase > .options,
+.purchase .options {
+  justify-content: flex-end;
+}
+.purchase .options:not([dir]) {
+  justify-content: flex-start;
+}
+.buy-actions {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  background: var(--bg);
+  margin-bottom: 12px;
+}
+.buy-actions .btn {
+  flex: 1;
+  min-height: 54px;
+}
+.buy-actions .icon {
+  width: 54px;
+  border: 1px solid var(--ink);
+}
+dialog:has(.zoom) {
+  width: min(96vw, 880px);
+  padding-top: 0;
+}
+.zoom {
+  max-height: 68dvh;
+  overflow: auto;
+  direction: ltr;
+}
+.zoom img {
+  width: 100%;
+  min-width: 720px;
+  max-width: none;
+}
+@media (max-width: 849px) {
+  body:has(.buy-actions) .toast:not(:empty) {
+    bottom: 100px;
+  }
+  .buy-actions {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    padding: 12px var(--gutter) max(env(safe-area-inset-bottom), 12px);
+    z-index: var(--z-sticky);
+    margin: 0;
+    border-top: var(--stroke);
+  }
+  body:has(.buy-actions) {
+    padding-bottom: 84px;
+  }
+  .purchase [aria-live] {
+    scroll-margin-bottom: 100px;
+  }
+  html:has(.buy-actions) {
+    scroll-padding-bottom: 88px;
+  }
+  .main-photo {
+    max-height: 62vh;
+  }
+  .main-photo img {
+    object-fit: contain;
+  }
+}
+@media (min-width: 850px) {
+  .pdp {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+    gap: 6vw;
+  }
+  .pdp-info {
+    max-width: 560px;
+  }
+  .gallery {
+    flex-direction: row-reverse;
+    position: sticky;
+    top: calc(var(--header) + 24px);
+  }
+  .main-photo {
+    flex: 1;
+  }
+  .thumbs {
+    flex-direction: column;
+  }
+  .thumbs button {
+    width: clamp(62px, 6vw, 96px);
+  }
+}

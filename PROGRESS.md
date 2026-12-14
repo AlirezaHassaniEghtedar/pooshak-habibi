@@ -1,0 +1,32 @@
+# HABIBI · Progress and verification
+
+Read newest first. [TASKS.md](TASKS.md) owns next actions, [DECISIONS.md](DECISIONS.md) records why and [PROJECT.md](PROJECT.md) maps the implementation. For each new checkpoint, record the date, scope, changed files, evidence, remaining issues and exact next step. Keep past test results dated.
+
+## 2026-12-14 · Persistent project context
+
+- Extended [AGENTS.md](AGENTS.md) outside the two Next.js-managed blocks. Created [PROJECT.md](PROJECT.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), this log, [TASKS.md](TASKS.md) and [DECISIONS.md](DECISIONS.md). Linked the handoff from [README.md](README.md).
+- Checked the working directory, package scripts, route files, components, CSS, catalog, asset counts, build output and [test log](docs/qa/tests.txt). The workspace had no Git metadata. Check again on resume.
+- Documentation checks passed for 126 local references across the six handoff files and README. The original Next.js sections matched their SHA-256 checksum. Refreshed `.local/habibi-source.zip` with all six files, checked it with `python -m zipfile -t` and compared the packaged files with the workspace. Application code, dependencies and tests are unchanged. The application suites were not rerun for documentation edits. Results below are from the preceding engineering pass.
+- No active demo work remains. A redundant checkout media block is recorded as M1 in [TASKS.md](TASKS.md). On resume, compare the latest request with the queue before editing.
+
+## 2026-12-14 · Shopping flow and responsive QA
+
+- [Cart](src/components/Cart.tsx) restores keyboard focus after cancellation or removal. [Checkout](src/app/checkout/Checkout.tsx) accepts an explicitly selected session address and requests another review after a bag change. [Receipts](src/lib/orders.ts) retain item prices and payment method without contact details.
+- Refined the compact steps, coupon layout, address selector, tablet newsletter contrast and breadcrumb prefetch. Added [browser regressions](tests/e2e/continuity.spec.ts) and [receipt tests](tests/orders.test.ts).
+- Last application checks are summarized below. [Full QA record](docs/qa/README.md) includes the 36 screenshots, trace conditions and known limits.
+
+| Check | Last verified result |
+| --- | --- |
+| `pnpm typecheck` | Passed strict TypeScript and generated route types |
+| `pnpm test` | 23 passed across 6 files |
+| `pnpm e2e` | 11 passed against development in 43.5 seconds |
+| Production preview browser suite | 11 passed in 25.1 seconds on port 3100 |
+| `pnpm build` | Compiled, checked types and completed 56 of 56 static generation tasks |
+| Responsive Chromium suite | 11 routes at nine widths, 320 through 1920px |
+| [Mobile checkout lab run](docs/qa/checkout-trace.txt) | 390px, 451 ms LCP, 0.00 CLS, 18 HTTP 200 responses, no console warnings or errors |
+
+These are local measurements. Field INP, real-device coverage and full accessibility conformance are unverified.
+
+## 2026-12-14 · Original local delivery
+
+[Phases 0–12](docs/plan.md) completed. Delivered Persian RTL pages, the development showcase, two campaign studies, local fonts, 51 illustrative WebP assets, 24 demo products, search and filters, saved items, shopping bag, checkout, account and support pages. The site remains local and non-indexable. Authentication, payments, delivery, tracking and newsletter submission are simulations. The [production roadmap](docs/architecture.md) lists the required external inputs.

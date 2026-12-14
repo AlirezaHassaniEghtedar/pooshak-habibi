@@ -1,0 +1,36 @@
+{
+  "name": "habibi",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.31.0",
+    "react-hook-form": "7.89.0",
+    "@hookform/resolvers": "5.2.2",
+    "zod": "4.6.7",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@fontsource-variable/vazirmatn": "5.3.1",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "4.3.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "prettier": "3.10.1"
+  }
+}
