@@ -85,28 +85,6 @@
   padding-top: 20px;
 }
 @media (min-width: 600px) {
-  @media (max-width: 479px) {
-    .steps {
-      margin-block: 20px;
-    }
-    .steps li span {
-      display: none;
-    }
-  }
-  .coupon {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--s2);
-  }
-  .coupon .btn {
-    padding-inline: var(--s3);
-  }
-  .coupon .notice {
-    grid-column: 1 / -1;
-    background: transparent;
-    padding: 0;
-  }
   .form-fields {
     grid-template-columns: 1fr 1fr;
   }

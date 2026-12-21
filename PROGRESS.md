@@ -2,6 +2,21 @@
 
 Read newest first. [TASKS.md](TASKS.md) owns next actions, [DECISIONS.md](DECISIONS.md) records why and [PROJECT.md](PROJECT.md) maps the implementation. For each new checkpoint, record the date, scope, changed files, evidence, remaining issues and exact next step. Keep past test results dated.
 
+## 2026-12-15 - Third campaign slide
+
+- The menswear slide used a 459 x 553 catalog portrait on half the desktop banner. Replaced that placement with an original wide variation in [Hero.tsx](src/components/Hero.tsx) and [home.css](src/app/home.css). The product page and first two campaign photos are unchanged.
+- Checked mobile, tablet and desktop crops, keyboard navigation and the menswear link. [Screenshots and results](docs/qa/README.md) include the new [regression test](tests/e2e/routes.spec.ts). Updated [asset inventory](docs/assets.md) and the source archive.
+- `pnpm typecheck` passed. `pnpm test` passed 23 tests. `pnpm e2e` passed 12 each in development and production. `pnpm build` completed 56/56 static tasks.
+- The new image is illustrative and still requires brand approval for commercial use. No open hero task. On resume check [the queue](TASKS.md) and the current diff before starting the next request.
+
+## 2026-12-15 - M1 checkout CSS cleanup
+
+- Resumed from a clean Git worktree on `master` at `26598a0`. Git metadata now exists. Inspected the six handoff files, source, tests and prior QA.
+- Removed 22 redundant lines from [checkout.css](src/app/checkout/checkout.css). Compact step labels, coupon placement and full-width address behavior are unchanged. Updated [design guidance](DESIGN_SYSTEM.md), [work queue](TASKS.md) and [QA evidence](docs/qa/README.md).
+- `pnpm e2e responsive.spec.ts shopping.spec.ts continuity.spec.ts` passed all 5 focused tests. `pnpm typecheck` passed, `pnpm test` passed 23 tests, `pnpm build` completed 56/56 static tasks and `pnpm e2e` passed 11 tests in development and 11 on the production preview.
+- Compared the checkout at 390, 600 and 1440px. All measured positions matched. The only desktop pixel variation was one color level inside the coupon button. The three new screenshots use fictitious data. Real-device and field performance checks remain outside this pass.
+- M1 is closed. No further demo issue is queued. Resume with the owner's next request and the current Git diff. Production integrations remain conditional.
+
 ## 2026-12-14 · Persistent project context
 
 - Extended [AGENTS.md](AGENTS.md) outside the two Next.js-managed blocks. Created [PROJECT.md](PROJECT.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), this log, [TASKS.md](TASKS.md) and [DECISIONS.md](DECISIONS.md). Linked the handoff from [README.md](README.md).

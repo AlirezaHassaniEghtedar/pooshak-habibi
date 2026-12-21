@@ -63,3 +63,32 @@ test("hero controls, product zoom, sold-out variants and empty results", async (
   await page.goto("/search?q=missing123xyz");
   await expect(page.locator(".empty")).toContainText("محصولی پیدا نشد");
 });
+
+test("menswear campaign fills the hero on desktop and mobile", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator(".hero .progress button").last().click();
+  const hero = page.locator(".hero.slide2");
+  const image = hero.locator(".hero-img img");
+  await expect(hero.locator(".hero-actions a").first()).toHaveAttribute(
+    "href",
+    "/category/men",
+  );
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    const frame = await image.evaluate(async (node: HTMLImageElement) => {
+      await node.decode();
+      const parent = node.closest(".hero")!.getBoundingClientRect();
+      const photo = node.getBoundingClientRect();
+      return {
+        fullWidth: Math.abs(parent.width - photo.width) < 1,
+        landscape: node.naturalWidth > 2 * node.naturalHeight,
+        fit: getComputedStyle(node).objectFit,
+      };
+    });
+    expect(frame).toEqual({ fullWidth: true, landscape: true, fit: "cover" });
+  }
+  await hero.locator(".hero-actions a").first().click();
+  await expect(page).toHaveURL(/category\/men$/);
+});

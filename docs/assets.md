@@ -1,11 +1,12 @@
 # Asset inventory
 
-All storefront files are local. The 51 WebP files total 3,797,482 bytes. The built-in ImageGen tool produced the illustrative photography during development. See [prompts.json](prompts.json) for the prompt set. The collection uses fictional adults and generated garments. It is unsuitable as evidence of actual inventory, sizing, materials or fit. Replace it with approved, SKU-specific photography before selling.
+All storefront files are local. The 52 WebP files total 3,992,758 bytes. The built-in ImageGen tool produced the illustrative photography during development. See [prompts.json](prompts.json) for the prompt set. The collection uses fictional adults and generated garments. It is unsuitable as evidence of actual inventory, sizing, materials or fit. Replace it with approved, SKU-specific photography before selling.
 
 | Location | Contents | Origin |
 | --- | --- | --- |
 | public/images/hero.webp | 1962 × 801 portrait pair, desktop | hero, original generation |
 | public/images/mobile.webp | 1024 × 1536 mobile composition | mobile, generated using hero as reference |
+| public/images/knit-hero.webp | 1962 x 801 menswear campaign, 195,276 bytes | knitHero, ImageGen wide variation of p7.webp, encoded with Sharp at WebP quality 88 |
 | public/images/studio.webp | outdoor courtyard | studio, original generation |
 | public/images/p1.webp … p24.webp | wearing and accessory photos | sheet1 … sheet4, each cut into six cells in reading order from top left |
 | public/images/detail1.webp … detail24.webp | complementary flat lays | flat0 … flat3 in corresponding order |

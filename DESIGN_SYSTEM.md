@@ -6,6 +6,8 @@ Use the [live showcase](http://127.0.0.1:3000/design-system) in development. Its
 
 The selected campaign uses a single scene with the models on the left and Persian copy on a darker wall. The [mobile crop](docs/qa/home-390.jpg) keeps the faces clear of shopping actions. Use warm natural light, restrained labels and open space. The [vector wordmark](src/components/Brand.tsx) inherits text color and pairs with حبیبی in the footer and showcase. Keep the [favicon](src/app/icon.svg) monochrome in spirit. These are proposed marks.
 
+The menswear slide uses [a dedicated landscape photo](public/images/knit-hero.webp) across the full banner. Keep the portrait at 29% horizontal object position on desktop and 20.5% through 699px, anchored to the top. On phones a shaded lower area keeps white copy readable over the cream knit. Review [desktop](docs/qa/hero-knit-1440-3.jpg) and [mobile](docs/qa/hero-knit-390-3.jpg) framing when replacing the asset.
+
 Set Persian content in RTL with normal letter spacing, correct نیم‌فاصله and Persian punctuation. Use [format helpers](src/lib/format.ts) for Persian numerals, تومان and localized digit input. Isolate mixed-direction identifiers with `bdi` and use LTR for email and phone inputs. Keep visible labels and validation messages in Persian.
 
 ## Tokens in use
@@ -28,7 +30,7 @@ Set Persian content in RTL with normal letter spacing, correct نیم‌فاصل
 - [UI primitives](src/components/ui.tsx) provide buttons, fields, selection controls, feedback, empty and loading states, prices and breadcrumbs. [Interactive controls](src/components/controls.tsx) provide a native dialog, swatches, sizes and tabs. Preserve focus return, Escape dismissal and selection cues beyond color.
 - [Product tiles](src/components/ProductTile.tsx) and [listing styles](src/styles/listing.css) keep details adjacent to imagery. Default grids use two columns, three from 700px and four from 960px. A listing with a sidebar keeps three on desktop.
 - [Shell](src/styles/shell.css) switches to desktop navigation at 960px. The header changes from 64px to 80px. The footer grid changes at 760px. The product detail layout switches from mobile purchase actions to two columns at 850px.
-- [Checkout](src/app/checkout/checkout.css) has compact step labels through 479px and two form columns from 600px. [Commerce styles](src/styles/commerce.css) place the summary beside the form from 900px. Maintain keyboard focus after removing a line and require a fresh review if the bag changes.
+- [Checkout](src/app/checkout/checkout.css) uses compact step labels through 479px. From 600px the fields occupy two columns and the address spans both. At every width the coupon button sits beside the input, with feedback across the row beneath them. [Commerce styles](src/styles/commerce.css) place the summary beside the form from 900px. Maintain keyboard focus after removing a line and require a fresh review if the bag changes.
 
 ## Verification
 

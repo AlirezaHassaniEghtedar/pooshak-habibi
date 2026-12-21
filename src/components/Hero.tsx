@@ -22,7 +22,8 @@ const slides = [
     href: "/collections/earth",
   },
   {
-    image: "/images/p7.webp",
+    image: "/images/knit-hero.webp",
+    precompressed: true,
     alt: "پولوشرت بافت روشن مردانه",
     title: "بافت‌های سبک",
     copy: "برای روزهایی که یک لایه کافی است.",
@@ -56,6 +57,7 @@ export function Hero({ study = false }: { study?: boolean }) {
             src={study ? "/images/p1.webp" : slide.image}
             alt={slide.alt}
             fill
+            unoptimized={!study && slide.precompressed}
             quality={85}
             sizes="100vw"
             preload={index === 0}

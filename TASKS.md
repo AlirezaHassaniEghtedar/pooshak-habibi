@@ -6,10 +6,6 @@
 
 **Next session** — Read [AGENTS.md](AGENTS.md) and the other five handoff files, inspect the actual workspace and identify the latest requested outcome. Compare relevant source and tests with the last checkpoint. Resume only unfinished work in scope. If a task is interrupted, replace this paragraph with its precise file, last verified step, blocker and next command or action.
 
-## Known maintenance item
-
-- [ ] **M1 · Low priority, checkout styles.** The final `@media (min-width: 600px)` in [checkout.css](src/app/checkout/checkout.css) repeats the base coupon rules and nests an unreachable `max-width: 479px` block. No rendering failure was observed. When checkout styling is next in scope, remove only those duplicates. Preserve the top-level compact labels and the two desktop field rules. Compare 390, 600 and 1440px with [checkout evidence](docs/qa/README.md), then run `pnpm e2e responsive.spec.ts shopping.spec.ts continuity.spec.ts`. The coupon, address and review flows should render and pass unchanged.
-
 ## Conditional future work
 
 These items describe the route to production. They are outside the completed demo and do not authorize external action.
@@ -25,6 +21,8 @@ These items describe the route to production. They are outside the completed dem
 
 ## Completed
 
+- [x] 2026-12-15 - Replaced the third hero slide with a full-width knitwear photo and verified responsive cropping, slider navigation and the menswear destination. [Visual checks](docs/qa/README.md)
+- [x] 2026-12-15 - M1. Removed the redundant coupon styles and unreachable media query from [checkout.css](src/app/checkout/checkout.css). Verified the breakpoints, keyboard controls, order review and browser suites. [Results and captures](docs/qa/README.md)
 - [x] 2026-12-14 · Design system, storefront, 24-product catalog, editorial, support and complete demo shopping and account flows.
 - [x] 2026-12-14 · Cart focus, two-tab checkout, saved addresses, receipt snapshots, responsive fixes and local verification.
 - [x] 2026-12-14 · Six-file handoff and a recurring resume and maintenance procedure.

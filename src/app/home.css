@@ -284,13 +284,6 @@
   .progress button {
     width: 44px;
   }
-  .slide2 .hero-img {
-    width: 51%;
-    right: auto;
-  }
-  .slide2 .hero-img img {
-    object-position: 50% 30%;
-  }
   .study {
     background: var(--ivory);
     color: var(--ink);
@@ -355,7 +348,22 @@
     );
   }
 }
+/* Keep the knit portrait in the left part of the frame on wide screens. */
+.slide2:not(.study) .hero-img img {
+  object-position: 29% top;
+}
 @media (max-width: 699px) {
+  .slide2:not(.study) .hero-img img {
+    object-position: 20.5% top;
+  }
+  .slide2:not(.study) .hero-img:after {
+    background: linear-gradient(
+      0deg,
+      rgb(20 15 10/0.76),
+      rgb(20 15 10/0.61) 52%,
+      transparent 69%
+    );
+  }
   .study .cut {
     display: none;
   }

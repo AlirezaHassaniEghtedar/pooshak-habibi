@@ -1,6 +1,41 @@
-# Local verification · 14 December 2026
+# Local verification
 
-## Automated results
+## 15 December 2026 - Menswear campaign
+
+The third slide now fills the banner with one continuous photograph. The model has headroom, the knit is visible, and a shaded wall sits behind the desktop copy. Playwright MCP captures show the [1440px desktop](hero-knit-1440-3.jpg), [768px tablet](hero-knit-768-3.jpg) and [390px phone](hero-knit-390-3.jpg). All three slides were inspected on desktop and mobile. Tab and Enter moved back to the second slide at 320px with visible keyboard focus.
+
+Chrome DevTools measured the production image box against the entire hero at 320, 375, 390, 430, 699, 700, 768, 1024, 1440 and 1920 CSS pixels. All dimensions matched and there was no horizontal document overflow. The local WebP returned HTTP 200. No console errors or warnings were observed.
+
+The new [route regression](../../tests/e2e/routes.spec.ts) checks full width, landscape proportions, cover fit and the menswear destination. Strict type checking, all 23 Vitest cases and the 56 static build tasks passed. The 12 Chromium tests passed in 39.1 seconds against development and 23.4 seconds against the local production preview. Earlier timings and performance traces below predate this change.
+
+## 15 December 2026 - Checkout CSS cleanup
+
+Removed the duplicate coupon declarations and an unreachable mobile query inside the 600px breakpoint. The two form grid rules remain. The [stylesheet](../../src/app/checkout/checkout.css) now defines the compact labels and the coupon layout once each.
+
+In Playwright MCP, one size M linen blazer with standard delivery and the sample HABIBI10 discount totaled 2,306,000 toman. The main checkout area was captured before and after at the same widths. Field, address, coupon, button and feedback rectangles matched to 0.01 CSS pixels. Each measured viewport had zero horizontal overflow.
+
+| Capture | Step labels | Field columns | Comparison with baseline |
+| --- | --- | --- | --- |
+| [390px](m1-checkout-390.png) | Compact | 1 | Identical PNG bytes |
+| [600px](m1-checkout-600.png) | Full | 2 | Identical PNG bytes |
+| [1440px](m1-checkout-1440.png) | Full | 2 | Only the coupon button interior differed, by at most 1 of 255 per RGB channel |
+
+The step detail switched between 479 and 480px. Fields stayed in one column at 599px. At 768px, Tab reached the coupon button with visible focus and Enter removed the discount, preserving focus and returning the total to 2,555,000 toman.
+
+Chrome DevTools MCP confirmed the applied coupon, field columns and zero overflow at 390, 600, 768 and 1440px in the local production preview. The final desktop console had no warnings or errors. Its 19 recorded requests returned 18 HTTP 200 responses and one HTTP 304.
+
+| Command | Observed result on 15 December |
+| --- | --- |
+| `pnpm e2e responsive.spec.ts shopping.spec.ts continuity.spec.ts` | 5 passed in 26.2 s, a subset of the full suite |
+| `pnpm typecheck` | Passed |
+| `pnpm test` | 23 passed in 6 files |
+| `pnpm e2e` against development | 11 passed in 40.3 s |
+| `pnpm build` | Compiled and completed 56/56 static tasks |
+| `pnpm e2e` with production settings on port 3100 | 11 passed in 23.4 s |
+
+No new performance trace or audit was run for M1. The following results and logs are from the original delivery.
+
+## 14 December 2026 - Automated results
 
 | Check | Observed outcome |
 | --- | --- |
