@@ -2,6 +2,8 @@
 
 A local Persian fashion storefront with 24 sample products. The application runs without a database, credentials or a remote font service. Do not enter real customer information.
 
+live demo : https://pooshak-habibi.vercel.app/
+
 [Homepage](http://127.0.0.1:3000/) · [Catalog](http://127.0.0.1:3000/shop) · [Design system](http://127.0.0.1:3000/design-system) · [Visual review](docs/qa/README.md)
 
 ![HABIBI desktop storefront](docs/qa/home-1440.jpg)
