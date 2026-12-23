@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { schema } from "../src/lib/checkout";
+import { schema, validCoupon } from "../src/lib/checkout";
 const sample = {
   name: "مشتری نمونه",
   province: "تهران",
@@ -18,3 +18,7 @@ it("rejects invalid customer and fulfillment fields", () => {
       false,
     );
 });
+it('keeps existing coupons and normalizes Persian and Arabic input',()=>{
+for(const value of ['حبیبی۱۰',' حبيبي١٠ ','habibi10','HABIBI10'])expect(validCoupon(value)).toBe(true);
+expect(validCoupon('حبیبی۱۱')).toBe(false)
+})

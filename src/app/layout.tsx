@@ -1,3 +1,4 @@
+import {SessionProvider} from "@/components/SessionProvider";
 import "@/styles/global.css";
 import "@/styles/shell.css";
 import "@/styles/commerce.css";
@@ -8,7 +9,7 @@ import { StoreProvider } from "@/components/Store";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://127.0.0.1:3000"),
-  title: { default: "پوشاک حبیبی | HABIBI", template: "%s | پوشاک حبیبی" },
+  title: { default: "پوشاک حبیبی", template: "%s | پوشاک حبیبی" },
   description:
     "مجموعه‌های زنانه و مردانه، لباس‌های روزمره و اکسسوری‌های حبیبی را ببینید.",
   robots: { index: false, follow: false },
@@ -39,14 +40,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           رفتن به محتوای اصلی
         </a>
-        <StoreProvider>
+        <StoreProvider><SessionProvider>
           <Header />
           <main id="main" tabIndex={-1}>
             {children}
           </main>
           <Footer />
           <Panels />
-        </StoreProvider>
+        </SessionProvider></StoreProvider>
       </body>
     </html>
   );

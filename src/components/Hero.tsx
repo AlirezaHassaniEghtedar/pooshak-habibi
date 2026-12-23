@@ -23,7 +23,6 @@ const slides = [
   },
   {
     image: "/images/knit-hero.webp",
-    precompressed: true,
     alt: "پولوشرت بافت روشن مردانه",
     title: "بافت‌های سبک",
     copy: "برای روزهایی که یک لایه کافی است.",
@@ -31,6 +30,13 @@ const slides = [
     href: "/category/men",
   },
 ];
+export function CampaignImage({src,alt,first=false}:{src:string;alt:string;first?:boolean}){
+const key=src.slice(0,-5)
+return <picture>
+<source media="(max-width:699px)" sizes="100vw" srcSet={first?"/images/mobile-480.webp 480w, /images/mobile-768.webp 768w, /images/mobile.webp 1024w":key+"-compact.webp"}/>
+<img src={src} srcSet={[1280,1920,2880,3840].map(w=>(w===3840?src:key+"-"+w+".webp")+" "+w+"w").join(", ")} sizes="100vw" width={3840} height={1400} loading={first?"eager":"lazy"} fetchPriority={first?"high":"auto"} alt={alt}/>
+</picture>
+}
 export function Hero({ study = false }: { study?: boolean }) {
   const [index, set] = useState(0),
     slide = slides[index];
@@ -41,24 +47,12 @@ export function Hero({ study = false }: { study?: boolean }) {
       className={"hero " + (study ? "study " : "") + "slide" + index}
     >
       <div className="hero-img" key={slide.image}>
-        {index === 0 && !study ? (
-          <picture>
-            <source media="(max-width:699px)" srcSet="/images/mobile.webp" />
-            <img
-              src="/images/hero.webp"
-              fetchPriority="high"
-              alt={slide.alt}
-              width={1962}
-              height={801}
-            />
-          </picture>
-        ) : (
+        {!study ? <CampaignImage src={slide.image} alt={slide.alt} first={index===0}/> : (
           <Image
-            src={study ? "/images/p1.webp" : slide.image}
+            src="/images/p1.webp"
             alt={slide.alt}
             fill
-            unoptimized={!study && slide.precompressed}
-            quality={85}
+            quality={90}
             sizes="100vw"
             preload={index === 0}
           />

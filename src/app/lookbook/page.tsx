@@ -34,12 +34,12 @@ export default function Lookbook() {
           className="grid md:grid-cols-2 gap-8 items-center my-12"
         >
           <Image
-            className={"w-full " + (i % 2 ? "md:order-2" : "")}
+            className={"lookbook-photo " + (i % 2 ? "md:order-2" : "")}
             src={products[items[0] - 1].image}
-            width={540}
-            height={650}
+            width={800}
+            height={1000} quality={90}
             alt={products[items[0] - 1].name}
-            sizes="(min-width:768px) 45vw,92vw"
+            sizes="(min-width:768px) min(45vw,576px),min(92vw,55svh)"
           />
           <div className="stack md:px-[6%]">
             <h2>{name}</h2>

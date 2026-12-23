@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Field, Button } from "@/components/ui";
 import { digits } from "@/lib/format";
-import { useSession } from "../AccountShell";
+import { useSession } from "@/components/SessionProvider";
 import { demoCode, loginPhone } from "../model";
 
 export default function Login() {

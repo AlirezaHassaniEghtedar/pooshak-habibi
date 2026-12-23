@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
-  images: { qualities: [75, 85], minimumCacheTTL: 86400 },
+  images: { formats:["image/avif","image/webp"],qualities:[75,85,90],deviceSizes:[320,384,448,512,576,640,720,828,960,1080,1200,1280,1440,1600,1920,2160,2560,2880,3840],imageSizes:[48,64,72,80,96,120,144,160,192,240,280], minimumCacheTTL: 86400 },
   async headers() {
     return [
       {

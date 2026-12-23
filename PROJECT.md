@@ -1,6 +1,9 @@
-# HABIBI · پوشاک حبیبی
+# پوشاک حبیبی
 
-HABIBI is a Persian-first fashion storefront for the Iranian market. The local demo is implemented, with 24 sample products and generated editorial imagery. The shopper can discover styles, compare available variants, save items, edit a bag, complete a simulated order and look it up later in the same browser.
+This Persian storefront adapts [Material Design 3](https://m3.material.io/) color roles, typography, motion and interaction states to an editorial fashion palette.
+[Design tokens](src/styles/tokens.css) drive the [base styles](src/styles/ui.css) and [shared components](src/components/).
+
+پوشاک حبیبی is a Persian-first fashion storefront for the Iranian market. The local demo is implemented, with 24 sample products and generated editorial imagery. The shopper can discover styles, compare available variants, save items, edit a bag, complete a simulated order and look it up later in the same browser.
 
 Start with [session instructions](AGENTS.md), [latest verification](PROGRESS.md) and [open work](TASKS.md). The [decision log](DECISIONS.md) explains the constraints. The [design system](DESIGN_SYSTEM.md) maps the visual rules to their implementation.
 
@@ -39,3 +42,11 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 - Local storage holds `habibi.store.v1` for bag and wishlist, `habibi.queries.v1` for four recent searches and `habibi.orders.v1` for up to 30 receipts per origin. All demo accounts on that origin can read those orders. Ports 3000 and 3100 have separate storage.
 - Tab session storage holds `habibi.account.v1` for the demo profile and addresses. Logout clears it. Use fictitious input. Checkout never stores the recipient in receipts. Browser state is editable and cannot enforce authorization or stock reservations.
 - Business contacts, actual inventory, approved legal terms and external services remain outside the demo. See [architecture and roadmap](docs/architecture.md) and [asset inventory](docs/assets.md).
+
+## Phase 2
+- T6 · Footer.tsx uses the two inline marks in components/icons.tsx.
+- T5 · Home page now pairs three clothing principles with a full-length portrait and four service links.
+- T4 · Home look, gallery, about and lookbook have viewport bounds. The look links directly to the blazer.
+- T3 · 48 separate product images, three panoramic layouts, responsive candidates in Hero.tsx and Next image sizes. See docs/assets.md.
+- T2 · Brand.tsx and icon.svg use local font outlines. Checkout accepts Persian and legacy coupon spellings.
+- T1 · Material roles in src/styles/tokens.css feed global.css, ui.css and the development showcase.

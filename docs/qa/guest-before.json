@@ -1,0 +1,64 @@
+{
+  "urls": [
+    "http://127.0.0.1:3000/product/linen-blazer",
+    "http://127.0.0.1:3000/product/linen-blazer",
+    "http://127.0.0.1:3000/checkout",
+    "http://127.0.0.1:3000/confirmation/HB-1797922438396",
+    "http://127.0.0.1:3000/account/tracking?id=HB-1797922438396",
+    "http://127.0.0.1:3000/account/login?next=%2Faccount%2Ftracking%3Fid%3DHB-1797922438396",
+    "http://127.0.0.1:3000/account/tracking?id=HB-1797922438396",
+    "http://127.0.0.1:3000/confirmation/HB-1797922438396",
+    "http://127.0.0.1:3000/confirmation/HB-1797922438396",
+    "http://127.0.0.1:3000/account/tracking?id=HB-1797922438396"
+  ],
+  "steps": [
+    {
+      "stage": "product",
+      "url": "http://127.0.0.1:3000/product/linen-blazer",
+      "session": false,
+      "dom": "- main:\n  - navigation \"مسیر صفحه\":\n    - link \"خانه\":\n      - /url: /\n    - link \"فروشگاه\":\n      - /url: /shop\n    - link \"زنانه\":\n      - /url: /category/women\n    - text: کت لینن زنانه\n  - button \"بزرگ‌نمایی تصویر\":\n    - img \"کت لینن زنانه\"\n  - button \"کت لینن زنانه\" [pressed]:\n    - img \"کت لینن زنانه\"\n  - button \"نمای نزدیک کت لینن زنانه\":\n    - img \"نمای نزدیک کت لینن زنانه\"\n  - text: HB-1001\n  - heading \"کت لینن زنانه\" [level=1]\n  - deletion: ۲٬۹۹۰٬۰۰۰\n  - text: ۲٬۴۹۰٬۰۰۰ تومان\n  - paragraph: سرشانهٔ نرم و برش آزاد این کت، جا برای یک پیراهن نخی سبک می‌گذارد. بافت ریز لینن روی یقهٔ برگردان آن پیداست.\n  - paragraph: رنگ انتخابی، شیری\n  - group \"رنگ\":\n    - button \"شیری\" [pressed]\n    - button \"زیتونی\"\n    - button \"مشکی\"\n  - text: انتخاب سایز\n  - button \"راهنمای سایز\"\n  - group \"اندازه\":\n    - button \"S\"\n    - button \"M\" [pressed]\n    - button \"L\"\n    - button \"XL\" [disabled]\n  - text: سایز M، رنگ شیری موجود است.\n  - button \"افزودن به سبد خرید\"\n  - button \"علاقه‌مندی‌ها، کت لینن زنانه\"\n  - group: جنس و نگهداری\n  - group: ارسال و بازگشت\n  - heading \"پیشنهادهای دیگر\" [level=2]\n  - link \"مشاهده همه\":\n    - /url: /category/women\n  - article:\n    - link \"کیف دستی چرمی زنانه کیف دستی چرمی زنانه ۳٬۴۵۰٬۰۰۰ تومان\":\n      - /url: /product/leather-handbag\n      - img \"کیف دستی چرمی زنانه\"\n      - heading \"کیف دستی چرمی زنانه\" [level=3]\n      - text: ۳٬۴۵۰٬۰۰۰ تومان\n    - button \"علاقه‌مندی‌ها، کیف دستی چرمی زنانه\"\n  - article:\n    - link \"شلوار لینن پیلی‌دار زنانه ۱۵٪ تخفیف شلوار لینن پیلی‌دار زنانه ۱٬۹۹۰٬۰۰۰ ۱٬۶۹۰٬۰۰۰ تومان\":\n      - /url: /product/linen-trousers\n      - img \"شلوار لینن پیلی‌دار زنانه\"\n      - text: ۱۵٪ تخفیف\n      - heading \"شلوار لینن پیلی‌دار زنانه\" [level=3]\n      - deletion: ۱٬۹۹۰٬۰۰۰\n      - text: ۱٬۶۹۰٬۰۰۰ تومان\n    - button \"علاقه‌مندی‌ها، شلوار لینن پیلی‌دار زنانه\"\n  - article:\n    - link \"بارانی بلند زنانه بارانی بلند زنانه ۴٬۸۵۰٬۰۰۰ تومان\":\n      - /url: /product/long-trench\n      - img \"بارانی بلند زنانه\"\n      - heading \"بارانی بلند زنانه\" [level=3]\n      - text: ۴٬۸۵۰٬۰۰۰ تومان\n    - button \"علاقه‌مندی‌ها، بارانی بلند زنانه\"\n  - article:\n    - link \"شومیز راه‌راه زنانه ۱۹٪ تخفیف شومیز راه‌راه زنانه ۱٬۵۹۰٬۰۰۰ ۱٬۲۹۰٬۰۰۰ تومان\":\n      - /url: /product/striped-shirt\n      - img \"شومیز راه‌راه زنانه\"\n      - text: ۱۹٪ تخفیف\n      - heading \"شومیز راه‌راه زنانه\" [level=3]\n      - deletion: ۱٬۵۹۰٬۰۰۰\n      - text: ۱٬۲۹۰٬۰۰۰ تومان\n    - button \"علاقه‌مندی‌ها، شومیز راه‌راه زنانه\""
+    },
+    {
+      "stage": "bag",
+      "url": "http://127.0.0.1:3000/product/linen-blazer",
+      "session": false,
+      "dom": "- dialog \"سبد خرید\":\n  - heading \"سبد خرید\" [level=2]\n  - button \"بستن\"\n  - article \"کت لینن زنانه، شیری، M\":\n    - link \"کت لینن زنانه\":\n      - /url: /product/linen-blazer\n      - img \"کت لینن زنانه\"\n    - link \"کت لینن زنانه\":\n      - /url: /product/linen-blazer\n    - paragraph: شیری، سایز M\n    - text: ۲٬۴۹۰٬۰۰۰ تومان\n    - button \"افزایش تعداد\"\n    - status: ۱\n    - button \"کاهش تعداد\" [disabled]\n    - button \"حذف کت لینن زنانه\"\n  - heading \"خلاصه سفارش\" [level=2]\n  - text: جمع کالاها ۲٬۴۹۰٬۰۰۰ تومان هزینه ارسال در مرحله بعد\n  - strong: مبلغ نهایی ۲٬۴۹۰٬۰۰۰ تومان\n  - link \"تکمیل سفارش\":\n    - /url: /checkout\n  - link \"مشاهده سبد خرید\":\n    - /url: /cart\n  - link \"ادامه خرید\":\n    - /url: /shop"
+    },
+    {
+      "stage": "checkout",
+      "url": "http://127.0.0.1:3000/checkout",
+      "session": false,
+      "dom": "- main:\n  - navigation \"مسیر صفحه\":\n    - link \"خانه\":\n      - /url: /\n    - link \"سبد خرید\":\n      - /url: /cart\n    - text: تکمیل سفارش\n  - heading \"تکمیل سفارش\" [level=1]\n  - list:\n    - listitem: ۱. اطلاعات\n    - listitem: ۲. بازبینی\n    - listitem: ۳. تأیید\n  - status: خرید آزمایشی است. از اطلاعات ساختگی استفاده کنید. پرداخت و ارسال واقعی انجام نمی‌شود.\n  - heading \"اطلاعات گیرنده\" [level=2]\n  - text: نام و نام خانوادگی\n  - textbox \"نام و نام خانوادگی\"\n  - text: شماره موبایل\n  - textbox \"شماره موبایل\"\n  - text: استان\n  - textbox \"استان\"\n  - text: شهر\n  - textbox \"شهر\"\n  - text: نشانی کامل\n  - textbox \"نشانی کامل\"\n  - text: کد پستی\n  - textbox \"کد پستی\"\n  - group \"روش ارسال\":\n    - text: روش ارسال\n    - radio \"ارسال عادی · ۶۵٬۰۰۰ تومان\" [checked]\n    - text: ارسال عادی · ۶۵٬۰۰۰ تومان\n    - radio \"ارسال سریع · ۱۱۰٬۰۰۰ تومان\"\n    - text: ارسال سریع · ۱۱۰٬۰۰۰ تومان\n  - group \"روش پرداخت\":\n    - text: روش پرداخت\n    - radio \"پرداخت آنلاین آزمایشی\" [checked]\n    - text: پرداخت آنلاین آزمایشی\n    - radio \"پرداخت هنگام تحویل آزمایشی\"\n    - text: پرداخت هنگام تحویل آزمایشی\n  - button \"بازبینی سفارش\"\n  - heading \"خلاصه سفارش\" [level=2]\n  - text: جمع کالاها ۲٬۴۹۰٬۰۰۰ تومان هزینه ارسال ۶۵٬۰۰۰ تومان\n  - strong: مبلغ نهایی ۲٬۵۵۵٬۰۰۰ تومان\n  - button \"مشاهده و ویرایش سبد خرید\"\n  - text: کد تخفیف آزمایشی\n  - textbox \"کد تخفیف آزمایشی\":\n    - /placeholder: HABIBI10\n  - button \"اعمال کد\""
+    },
+    {
+      "stage": "review",
+      "url": "http://127.0.0.1:3000/checkout",
+      "session": false,
+      "dom": "- main:\n  - navigation \"مسیر صفحه\":\n    - link \"خانه\":\n      - /url: /\n    - link \"سبد خرید\":\n      - /url: /cart\n    - text: تکمیل سفارش\n  - heading \"تکمیل سفارش\" [level=1]\n  - list:\n    - listitem: ۱. اطلاعات\n    - listitem: ۲. بازبینی\n    - listitem: ۳. تأیید\n  - status: خرید آزمایشی است. از اطلاعات ساختگی استفاده کنید. پرداخت و ارسال واقعی انجام نمی‌شود.\n  - heading \"بازبینی سفارش\" [level=2]\n  - button \"ویرایش اطلاعات\"\n  - paragraph: مشتری نمونه · ۰۹۰۰۰۰۰۰۰۰۰ تهران، تهران، خیابان نمونه، پلاک آزمایشی کد پستی ۱۲۳۴۵۶۷۸۹۰\n  - paragraph: ارسال عادی · پرداخت آنلاین آزمایشی\n  - list \"کالاهای سفارش\":\n    - listitem:\n      - link \"کت لینن زنانه\":\n        - /url: /product/linen-blazer\n      - paragraph: شیری، سایز M، ۱ عدد\n      - text: ۲٬۴۹۰٬۰۰۰ تومان\n  - button \"ویرایش سبد خرید\"\n  - heading \"خلاصه سفارش\" [level=2]\n  - text: جمع کالاها ۲٬۴۹۰٬۰۰۰ تومان هزینه ارسال ۶۵٬۰۰۰ تومان\n  - strong: مبلغ نهایی ۲٬۵۵۵٬۰۰۰ تومان\n  - text: کد تخفیف آزمایشی\n  - textbox \"کد تخفیف آزمایشی\":\n    - /placeholder: HABIBI10\n  - button \"اعمال کد\"\n  - button \"پرداخت آزمایشی و ثبت سفارش\""
+    },
+    {
+      "stage": "confirmation",
+      "url": "http://127.0.0.1:3000/confirmation/HB-1797922438396",
+      "session": false,
+      "dom": "- main:\n  - heading \"سفارش آزمایشی ثبت شد\" [level=1]\n  - paragraph: شماره سفارش HB-1797922438396\n  - paragraph: ۲٬۵۵۵٬۰۰۰ تومان · ارسال عادی\n  - paragraph: پرداخت آنلاین آزمایشی\n  - paragraph: هیچ مبلغی برداشت نمی‌شود و کالایی ارسال نخواهد شد.\n  - link \"پیگیری سفارش\":\n    - /url: /account/tracking?id=HB-1797922438396\n  - link \"بازگشت به فروشگاه\":\n    - /url: /shop"
+    },
+    {
+      "stage": "guest tracking",
+      "url": "http://127.0.0.1:3000/account/login?next=%2Faccount%2Ftracking%3Fid%3DHB-1797922438396",
+      "session": false,
+      "dom": "- main:\n  - heading \"ورود به حساب کاربری\" [level=1]\n  - paragraph: برای ورود آزمایشی از شمارهٔ ساختگی استفاده کنید. کد تأیید را همین‌جا می‌بینید و پیامکی ارسال نمی‌شود.\n  - text: شماره موبایل\n  - textbox \"شماره موبایل\":\n    - /placeholder: \"09000000000\"\n  - button \"نمایش کد تأیید\"\n  - paragraph: مشخصات حساب فقط تا زمان خروج یا بستن این زبانه می‌ماند."
+    },
+    {
+      "stage": "explicit login",
+      "url": "http://127.0.0.1:3000/account/tracking?id=HB-1797922438396",
+      "session": true,
+      "dom": "- main:\n  - navigation \"مسیر صفحه\":\n    - link \"خانه\":\n      - /url: /\n    - link \"حساب کاربری\":\n      - /url: /account\n    - text: پیگیری سفارش\n  - complementary:\n    - paragraph: کاربر نمایشی\n    - text: \"09000000000\"\n    - button \"خروج\"\n    - navigation \"بخش‌های حساب\":\n      - link \"نمای کلی\":\n        - /url: /account\n      - link \"سفارش‌ها\":\n        - /url: /account/orders\n      - link \"پیگیری سفارش\":\n        - /url: /account/tracking\n      - link \"اطلاعات حساب\":\n        - /url: /account/profile\n      - link \"نشانی‌ها\":\n        - /url: /account/addresses\n  - heading \"پیگیری سفارش\" [level=1]\n  - paragraph: سفارش‌ها آزمایشی‌اند و بین همهٔ حساب‌های نمایشی این مرورگر مشترک‌اند.\n  - text: شماره سفارش\n  - textbox \"شماره سفارش\":\n    - /placeholder: HB-0000000000000\n    - text: HB-1797922438396\n  - button \"پیگیری سفارش\"\n  - link \"فهرست سفارش‌ها\":\n    - /url: /account/orders\n  - paragraph: سفارش HB-1797922438396\n  - paragraph: ۱ دی ۱۴۰۵، ۱ کالا\n  - list:\n    - listitem: سفارش ثبت شد\n    - listitem: آماده‌سازی\n    - listitem: ارسال\n    - listitem: تحویل\n  - paragraph: این مراحل نمایشی‌اند. سفارش آزمایشی ارسال نمی‌شود.\n  - link \"جزئیات سفارش\":\n    - /url: /account/orders/HB-1797922438396"
+    },
+    {
+      "stage": "retained session",
+      "url": "http://127.0.0.1:3000/account/tracking?id=HB-1797922438396",
+      "session": true,
+      "dom": "- main:\n  - navigation \"مسیر صفحه\":\n    - link \"خانه\":\n      - /url: /\n    - link \"حساب کاربری\":\n      - /url: /account\n    - text: پیگیری سفارش\n  - complementary:\n    - paragraph: کاربر نمایشی\n    - text: \"09000000000\"\n    - button \"خروج\"\n    - navigation \"بخش‌های حساب\":\n      - link \"نمای کلی\":\n        - /url: /account\n      - link \"سفارش‌ها\":\n        - /url: /account/orders\n      - link \"پیگیری سفارش\":\n        - /url: /account/tracking\n      - link \"اطلاعات حساب\":\n        - /url: /account/profile\n      - link \"نشانی‌ها\":\n        - /url: /account/addresses\n  - heading \"پیگیری سفارش\" [level=1]\n  - paragraph: سفارش‌ها آزمایشی‌اند و بین همهٔ حساب‌های نمایشی این مرورگر مشترک‌اند.\n  - text: شماره سفارش\n  - textbox \"شماره سفارش\":\n    - /placeholder: HB-0000000000000\n    - text: HB-1797922438396\n  - button \"پیگیری سفارش\"\n  - link \"فهرست سفارش‌ها\":\n    - /url: /account/orders\n  - paragraph: سفارش HB-1797922438396\n  - paragraph: ۱ دی ۱۴۰۵، ۱ کالا\n  - list:\n    - listitem: سفارش ثبت شد\n    - listitem: آماده‌سازی\n    - listitem: ارسال\n    - listitem: تحویل\n  - paragraph: این مراحل نمایشی‌اند. سفارش آزمایشی ارسال نمی‌شود.\n  - link \"جزئیات سفارش\":\n    - /url: /account/orders/HB-1797922438396"
+    }
+  ]
+}

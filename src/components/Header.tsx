@@ -157,14 +157,15 @@ export function Header() {
                     <Link prefetch={false} href="/collections/earth">
                       رنگ‌های خاکی
                     </Link>
-                    <Link prefetch={false} href="/lookbook">
+                    <Link prefetch={false} href="/track">پیگیری سفارش</Link>
+<Link prefetch={false} href="/lookbook">
                       لوک‌بوک
                     </Link>
                   </div>
                   <Link prefetch={false} href={shopLinks[mega][1]}>
                     <Image
                       src={"/images/p" + [5, 1, 2, 3, 19][mega] + ".webp"}
-                      width={220}
+                      width={220} sizes="(min-width:960px) 24vw, 220px"
                       height={170}
                       className="object-cover w-full h-44"
                       alt={shopLinks[mega][0]}
@@ -237,7 +238,8 @@ export function Header() {
               ["شلوار و دامن", "/category/pants"],
               ["پوشاک فصلی", "/category/outerwear"],
               ["حساب کاربری", "/account"],
-              ["راهنمای خرید", "/faq"],
+              ["پیگیری سفارش","/track"],
+["راهنمای خرید", "/faq"],
             ].map(([label, url]) => (
               <Link prefetch={false} key={url} href={url} onClick={close}>
                 {label}

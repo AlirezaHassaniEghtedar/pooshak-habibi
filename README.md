@@ -1,4 +1,7 @@
-# HABIBI · پوشاک حبیبی
+# پوشاک حبیبی
+
+This Persian storefront adapts [Material Design 3](https://m3.material.io/) color roles, typography, motion and interaction states to an editorial fashion palette.
+[Design tokens](src/styles/tokens.css) drive the [base styles](src/styles/ui.css) and [shared components](src/components/).
 
 A local Persian fashion storefront with 24 sample products. The application runs without a database, credentials or a remote font service. Do not enter real customer information.
 
@@ -6,7 +9,7 @@ live demo : https://pooshak-habibi.vercel.app/
 
 [Homepage](http://127.0.0.1:3000/) · [Catalog](http://127.0.0.1:3000/shop) · [Design system](http://127.0.0.1:3000/design-system) · [Visual review](docs/qa/README.md)
 
-![HABIBI desktop storefront](docs/qa/home-1440.jpg)
+![پوشاک حبیبی desktop storefront](docs/qa/home-1440.jpg)
 
 ## Project handoff
 
@@ -41,7 +44,7 @@ Each port has its own browser storage. Use the development URL for the internal 
 - Start at /, then /collections, /collections/new, /collections/earth, /collections/mono or /lookbook. Use the header for search, navigation, saved items and the bag.
 - Open /shop or /category/women. Combine gender, category, price, color, size and availability. Filter, sort and load-more choices appear in the URL. Try /search?q=linen or search for كت لينن.
 - On /product/linen-blazer, شیری has M available and XL sold out. زیتونی offers XL. View the flat lay, zoom, open the size guide, save a product or add it to the bag. /product/cashmere-scarf illustrates a sold-out style.
-- Check /wishlist and /cart after a reload. Continue to /checkout, enter fictitious details, choose delivery, try HABIBI10 for 10% off merchandise, review and place a simulated order. Confirmation appears at /confirmation/[id]. Edit the bag in the checkout drawer to try the updated order review. Changing quantities in another tab also requires another review.
+- Check /wishlist and /cart after a reload. Continue to /checkout, enter fictitious details, choose delivery, try حبیبی۱۰ for 10% off merchandise, review and place a simulated order. Confirmation appears at /confirmation/[id]. Edit the bag in the checkout drawer to try the updated order review. Changing quantities in another tab also requires another review.
 - For /account/login try 09000000000 and the displayed demo code 123456. Explore /account, /account/profile, /account/addresses, /account/orders, /account/orders/[id] and /account/tracking. Save a sample address and use «انتخاب از حساب» in checkout to fill the recipient fields in the same tab. You can edit the result. Receipts omit contact and address data.
 - Other routes include /about, /contact, /faq, /size-guide, /shipping, /returns, /privacy and /terms. Unknown routes have a Persian 404. src/app/error.tsx handles rendering failures. /design-system and /design-system/study are for development.
 

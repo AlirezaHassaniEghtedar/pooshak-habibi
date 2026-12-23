@@ -104,11 +104,7 @@ svg.lucide {
   stroke-width: 1.55;
   flex: none;
 }
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px var(--white);
-}
+
 .skip {
   position: fixed;
   inset: 8px 8px auto auto;
@@ -168,3 +164,5 @@ main {
     scroll-behavior: auto !important;
   }
 }
+.lookbook-photo {width:min(100%,55svh);aspect-ratio:4/5;object-fit:cover;object-position:center top;justify-self:center}
+@media(min-width:768px){.lookbook-photo{width:min(100%,62svh,576px)}}

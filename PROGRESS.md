@@ -1,6 +1,16 @@
-# HABIBI · Progress and verification
+# پوشاک حبیبی · Progress and verification
 
 Read newest first. [TASKS.md](TASKS.md) owns next actions, [DECISIONS.md](DECISIONS.md) records why and [PROJECT.md](PROJECT.md) maps the implementation. For each new checkpoint, record the date, scope, changed files, evidence, remaining issues and exact next step. Keep past test results dated.
+
+## 2026-12-22 · Phase 2
+
+- T6 · Footer updated with local fallbacks and demo label. Responsive proof queued in the full suite.
+- T5 · Replaced the centered story and service row in src/app/page.tsx and home.css. Browser review with T6.
+- T4 · pnpm e2e framing.spec.ts passed across 5 routes and 9 widths.
+- T3 · tests/audit-images.mjs measured 3,075 starting slots. Sharp confirmed 48 new 1122 × 1402 originals and 3840-wide campaigns. DPR check queued after layout work. Manual source targets outstanding.
+- T2 · Compared three outlined header/footer samples. pnpm test tests/checkout.test.ts passed 3 tests.
+- T1 · pnpm test tests/contrast.test.ts passed 1 test with 15 pairs. Interactive showcase additions follow T8–T12.
+- Before T1, on clean main 4564dd3, reproduced T7 in an isolated Playwright Chromium context. [Routes and DOM snapshots](docs/qa/guest-before.json) cover adding to bag, checkout, confirmation and both tracking attempts using fictitious details. Receipt linked to /account/tracking, as did public help. AccountShell guarded it and redirected to login with next. Session stayed empty throughout guest checkout and tracking. Returning to the same receipt after explicit login showed the account shell immediately because sessionStorage persisted in this tab. No implicit login was observed. Fix pending T7.
 
 ## 2026-12-15 - Third campaign slide
 

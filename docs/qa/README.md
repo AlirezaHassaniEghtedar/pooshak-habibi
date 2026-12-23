@@ -12,7 +12,7 @@ The new [route regression](../../tests/e2e/routes.spec.ts) checks full width, la
 
 Removed the duplicate coupon declarations and an unreachable mobile query inside the 600px breakpoint. The two form grid rules remain. The [stylesheet](../../src/app/checkout/checkout.css) now defines the compact labels and the coupon layout once each.
 
-In Playwright MCP, one size M linen blazer with standard delivery and the sample HABIBI10 discount totaled 2,306,000 toman. The main checkout area was captured before and after at the same widths. Field, address, coupon, button and feedback rectangles matched to 0.01 CSS pixels. Each measured viewport had zero horizontal overflow.
+In Playwright MCP, one size M linen blazer with standard delivery and the sample حبیبی۱۰ discount totaled 2,306,000 toman. The main checkout area was captured before and after at the same widths. Field, address, coupon, button and feedback rectangles matched to 0.01 CSS pixels. Each measured viewport had zero horizontal overflow.
 
 | Capture | Step labels | Field columns | Comparison with baseline |
 | --- | --- | --- | --- |

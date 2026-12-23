@@ -16,7 +16,10 @@
 }
 .main-photo {
   position: relative;
-  aspect-ratio: 5/6;
+  aspect-ratio: 4/5;
+  width:100%;
+  max-width:min(62svh,576px);
+  align-self:center;
   cursor: zoom-in;
   background: var(--wash);
 }
@@ -43,7 +46,7 @@
 .thumbs img {
   height: 100%;
 }
-.thumbs button[aria-pressed="true"] {
+.thumbs button[aria-pressed="true"]:not(:focus-visible) {
   outline: 1px solid var(--ink);
   outline-offset: 3px;
 }
@@ -116,11 +119,9 @@ dialog:has(.zoom) {
     scroll-padding-bottom: 88px;
   }
   .main-photo {
-    max-height: 62vh;
+    max-width:52svh;
   }
-  .main-photo img {
-    object-fit: contain;
-  }
+
 }
 @media (min-width: 850px) {
   .pdp {
@@ -134,10 +135,10 @@ dialog:has(.zoom) {
   .gallery {
     flex-direction: row-reverse;
     position: sticky;
-    top: calc(var(--header) + 24px);
+    top: calc(var(--header) + 24px);justify-content:center;
   }
   .main-photo {
-    flex: 1;
+    flex: 0 1 576px;
   }
   .thumbs {
     flex-direction: column;

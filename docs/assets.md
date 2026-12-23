@@ -1,22 +1,18 @@
 # Asset inventory
 
-All storefront files are local. The 52 WebP files total 3,992,758 bytes. The built-in ImageGen tool produced the illustrative photography during development. See [prompts.json](prompts.json) for the prompt set. The collection uses fictional adults and generated garments. It is unsuitable as evidence of actual inventory, sizing, materials or fit. Replace it with approved, SKU-specific photography before selling.
+Local illustrative fashion photography. The built-in ImageGen tool generated individual portraits and close-ups using [these prompts](prompts.json). The first portrait uses the earlier p1 as a reference. For each remaining hero product view append the numbered subject to base. Use the same subject with detail for the close-up. Old sheet prompts describe the historical assets only. Measurements are in [before](qa/images-before.csv) and [after](qa/images-after.csv) for all nine widths. Values are intrinsic file pixels and rounded CSS pixels.
 
-| Location | Contents | Origin |
-| --- | --- | --- |
-| public/images/hero.webp | 1962 × 801 portrait pair, desktop | hero, original generation |
-| public/images/mobile.webp | 1024 × 1536 mobile composition | mobile, generated using hero as reference |
-| public/images/knit-hero.webp | 1962 x 801 menswear campaign, 195,276 bytes | knitHero, ImageGen wide variation of p7.webp, encoded with Sharp at WebP quality 88 |
-| public/images/studio.webp | outdoor courtyard | studio, original generation |
-| public/images/p1.webp … p24.webp | wearing and accessory photos | sheet1 … sheet4, each cut into six cells in reading order from top left |
-| public/images/detail1.webp … detail24.webp | complementary flat lays | flat0 … flat3 in corresponding order |
-| src/components/Brand.tsx | English vector lettering and editable Persian lockup | original, proposed identity |
-| src/app/icon.svg | two-color H | original vector |
-| docs/qa | browser captures | Playwright, local app |
+| Files under public/images | Previous | Current | Method |
+| --- | --- | --- | --- |
+| p1–p24.webp | 459 × 553 | 1122 × 1402 | 24 separate originals, Sharp WebP 91 |
+| detail1–detail24.webp | 459 × 526–580 | 1122 × 1402 | 24 new material details, Sharp WebP 91 |
+| hero.webp and knit-hero.webp | 1962 × 801 | 3840 × 1400 | paired p2/p1 and p7/detail7 over a tiled walnut wall |
+| studio.webp | 1774 × 887 | 3840 × 1400 | earth/courtyard over a tiled olive wall |
+| mobile.webp | 1024 × 1536 | 1024 × 1536 | kept native portrait and added 480 and 768 variants |
 
-The two views are independent generations. Some details, especially handles, buttons, folds and accessories, differ. Each style illustrates the default color only. Zoom enlarges source pixels. The exact mapping from permanent ID to filename, model, color and sample stock is in [catalog.ts](../src/lib/catalog.ts). The six positions on each sheet correspond to the rows below.
+Sharp assembled each wide layout from two separate 1010 × 1400 native crops and a generated background texture, then encoded WebP 90 versions at 1280, 1920, 2880 and 3840. Compact photos retain the previous dedicated scenes. No bitmap was enlarged. Generated outputs for 4:5 were below the requested 1600 × 2000. Replace **all p1 through p24 and detail1 through detail24** with approved SKU photography at that size or higher, plus **mobile.webp** at 1440 × 2160. The zoom and DPR3 may be limited by those originals. Illustrations cover one color and are not evidence of actual fabric, cut, stitching or fit. See [catalog](../src/lib/catalog.ts). The proposed mark and favicon are Estedad Black outlines.
 
-| Product numbers | Left to right, first row then second |
+| Product numbers | Products in numerical order |
 | --- | --- |
 | 1–6 | linen blazer, overshirt, brown handbag, linen trousers, olive shirt, black trench |
 | 7–12 | knit polo, striped shirt, pleated trousers, silk scarf, navy tee, utility jacket |

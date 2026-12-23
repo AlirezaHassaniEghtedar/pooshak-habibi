@@ -10,7 +10,7 @@ const content: Record<string, [string, string, React.ReactNode]> = {
     "لباس‌هایی برای برگشتن به آن‌ها، بارها و بارها.",
     <div key="about" className="stack">
       <Image
-        src="/images/studio.webp"
+        className="max-h-[68svh] object-cover" src="/images/studio-compact.webp"
         width={1200}
         height={600}
         sizes="(min-width:900px) 840px,92vw"
@@ -75,7 +75,7 @@ const content: Record<string, [string, string, React.ReactNode]> = {
         ارسال واقعی فعال نیست. شرکت حمل، محدوده پوشش، هزینه و زمان تحویل منتظر
         تأیید فروشگاه‌اند.
       </Notice>
-      <Link className="text-link" href="/account/tracking">
+      <Link className="text-link" href="/track">
         پیگیری سفارش آزمایشی
       </Link>
     </div>,
@@ -97,6 +97,7 @@ const content: Record<string, [string, string, React.ReactNode]> = {
     "پرسش‌های متداول",
     "راهنمای خرید از نسخه نمایشی",
     <div key="faq">
+<Link className="text-link" href="/track">پیگیری سفارش</Link>
       {[
         [
           "چطور سایزم را پیدا کنم؟",
@@ -112,7 +113,7 @@ const content: Record<string, [string, string, React.ReactNode]> = {
         ],
         [
           "سفارشم را کجا ببینم؟",
-          "در همین مرورگر، وارد حساب نمایشی شوید و بخش سفارش‌ها را باز کنید.",
+          "شمارهٔ رسید را در صفحهٔ پیگیری سفارش همین مرورگر وارد کنید. نیازی به ورود نیست.",
         ],
         [
           "شرایط ارسال و بازگشت چیست؟",

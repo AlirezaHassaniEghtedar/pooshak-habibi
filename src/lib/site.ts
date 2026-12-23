@@ -11,7 +11,7 @@ export const helpLinks = [
   ["روش‌های ارسال", "/shipping"],
   ["تعویض و بازگشت", "/returns"],
   ["پرسش‌های متداول", "/faq"],
-  ["پیگیری سفارش", "/account/tracking"],
+  ["پیگیری سفارش", "/track"],
 ];
 export const brandLinks = [
   ["درباره حبیبی", "/about"],

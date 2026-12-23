@@ -199,3 +199,9 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+.foot,.announcement{--focus:var(--white)}
+.foot-note{flex-wrap:wrap;gap:var(--s4)}
+.social-links a{display:grid;place-items:center;width:var(--touch);height:var(--touch);border-radius:50%;border:1px solid var(--outline);color:var(--ivory)}
+.social-links a:hover{background:var(--ivory);color:var(--ink)}
+.social-links a:active{background:var(--sand)}
+@media(max-width:480px){.foot-note{flex-direction:column;align-items:start;padding-bottom:88px}}

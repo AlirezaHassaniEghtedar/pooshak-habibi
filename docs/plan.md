@@ -1,4 +1,4 @@
-# HABIBI implementation checklist
+# پوشاک حبیبی implementation checklist
 Scope is the supplied Persian retail brief. Local only. Each phase ends with a browser check for visible changes or a focused verification for internal changes.
 
 - [x] 0. Empty Windows workspace, no Git history or AGENTS.md. Node 24, npm 11, pnpm 8, Python 3.13. Inspect skill files and query current APIs. Skip optional launchers.

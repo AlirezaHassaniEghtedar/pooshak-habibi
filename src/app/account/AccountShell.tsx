@@ -8,33 +8,17 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Breadcrumbs, Notice } from "@/components/ui";
-import { useStore } from "@/components/Store";
+import { Breadcrumbs } from "@/components/ui";
+
 import { readOrders, type Order } from "@/lib/orders";
-import {
-  readSession,
-  writeSession,
-  accountDestination,
-  type Account,
-} from "./model";
-
-const loginPath = "/account/login";
-type Session = {
-  account: Account | null;
-  save: (next: Account | null) => boolean;
-  orders: Order[];
-};
-const Context = createContext<Session | null>(null);
-
-export function useSession() {
-  const session = useContext(Context);
-  if (!session) throw Error("Missing account layout");
-  return session;
-}
-export function useAccount() {
-  const { account, save, orders } = useSession();
-  if (!account) throw Error("Missing demo account");
-  return { account, save, orders };
+import {accountDestination} from "./model";
+import {useSession} from "@/components/SessionProvider"
+const loginPath="/account/login"
+const Context=createContext<Order[]>([])
+export function useAccount(){
+const {account,save}=useSession(),orders=useContext(Context)
+if(!account) throw Error("Missing demo account")
+return {account,save,orders}
 }
 const pages = [
   ["/account", "نمای کلی"],
@@ -47,20 +31,22 @@ const pages = [
 export function AccountShell({ children }: { children: ReactNode }) {
   const pathname = usePathname(),
     router = useRouter();
-  const [account, setAccount] = useState<Account | null | undefined>();
+  const {account,ready,leaving}=useSession();
   const [orders, setOrders] = useState<Order[]>([]);
-  const [error, setError] = useState(false);
-  const { notify } = useStore();
   const login = pathname === loginPath;
   useEffect(() => {
-    setAccount(readSession());
+    if(!account)return;
     const refresh = () => setOrders(readOrders());
     refresh();
     window.addEventListener("storage", refresh);
     return () => window.removeEventListener("storage", refresh);
-  }, []);
+  }, [account]);
   useEffect(() => {
-    if (account === undefined) return;
+    if(!ready||leaving)return;
+if(!account && pathname==="/account/tracking"){
+const id=new URLSearchParams(window.location.search).get("id");
+router.replace("/track"+(id?"?id="+encodeURIComponent(id):""))
+return;}
     if (!account && !login) {
       const next = accountDestination(pathname + window.location.search);
       router.replace(loginPath + "?next=" + encodeURIComponent(next));
@@ -71,30 +57,13 @@ export function AccountShell({ children }: { children: ReactNode }) {
         ),
       );
     }
-  }, [account, login, pathname, router]);
-  function save(next: Account | null) {
-    try {
-      writeSession(next);
-      setError(false);
-      setAccount(next);
-      return true;
-    } catch {
-      setError(true);
-      notify("ذخیره در این زبانه ممکن نیست.");
-      return false;
-    }
-  }
-  if (account === undefined || Boolean(account) === login)
+  }, [account,ready,leaving, login, pathname, router]);
+if (!ready|| Boolean(account) === login)
     return <p role="status">در حال بررسی حساب نمایشی…</p>;
   const current =
     pages.find(([href]) => href === pathname)?.[1] ?? "جزئیات سفارش";
   return (
-    <Context.Provider value={{ account, save, orders }}>
-      {error && (
-        <Notice tone="error">
-          برای استفاده از حساب نمایشی، ذخیره‌سازی مرورگر را فعال کنید.
-        </Notice>
-      )}
+    <Context.Provider value={orders}>
       {account ? (
         <>
           <Breadcrumbs
@@ -112,13 +81,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
                     {account.phone}
                   </bdi>
                 </div>
-                <button
-                  type="button"
-                  className="text-link"
-                  onClick={() => save(null)}
-                >
-                  خروج
-                </button>
+                
               </div>
               <nav aria-label="بخش‌های حساب">
                 {pages.map(([href, label]) => (

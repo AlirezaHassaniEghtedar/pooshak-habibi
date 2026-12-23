@@ -1,10 +1,10 @@
-# HABIBI · Decision log
+# پوشاک حبیبی · Decision log
 
-These choices reflect the implemented storefront and the owner's brief as of 2026-12-14. All entries below are active. Append a dated entry for a material change, explain the consequence and link any decision that it supersedes. Keep current behavior in [PROJECT.md](PROJECT.md) and open actions in [TASKS.md](TASKS.md).
+These choices reflect the implemented storefront and the owner's brief as of 2026-12-14. Later decisions take precedence where indicated. Append a dated entry for a material change, explain the consequence and link any decision that it supersedes. Keep current behavior in [PROJECT.md](PROJECT.md) and open actions in [TASKS.md](TASKS.md).
 
-## D01 · Code-first Persian identity
+## D01 · Code-first Persian identity (shape superseded by D08, mark by D09)
 
-The owner requested a native Persian fashion experience without Figma. The code, local assets, browser previews and [design system](DESIGN_SYSTEM.md) define the interface. A single editorial photograph with a separate mobile composition preserved both faces and readable copy in the [browser studies](DESIGN.md). Keep the proposed bilingual wordmark editable. Revisit artwork when approved brand material arrives.
+The owner requested a native Persian fashion experience without Figma. The code, local assets, browser previews and [design system](DESIGN_SYSTEM.md) define the interface. A single editorial photograph with a separate mobile composition preserved both faces and readable copy in the [browser studies](DESIGN.md). D09 replaces the original two-language mark. Revisit artwork when approved brand material arrives.
 
 ## D02 · Rendering and UI
 
@@ -31,3 +31,27 @@ Avoid speculative route downloads on low-priority links, including breadcrumbs a
 ## D07 · Persistent handoff
 
 The project owner requested continuity across Codex sessions. Use the six root documents and the [checkpoint procedure](AGENTS.md) on every resume and after each major task. Use source files and observed checks to resolve drift. This keeps the handoff portable even without Git history or chat access. The workspace is authoritative. Refresh the delivery archive when its contents change.
+
+## D08 · 2026-12-22 · T1
+
+Adapt Material Design 3 to the warm palette. Extra-small 4px controls replace the former 2px convention under D01. Reserve softer corners and elevation for overlays.
+
+## D09 · 2026-12-22 · T2
+
+Supersede D01’s mark with Estedad Black. Its diamond dots and thicker joins separate it from navigation at small sizes better than Estedad 680 and Vazirmatn Black. [Black](docs/qa/mark-estedad.png), [680](docs/qa/mark-book.png), [Vazirmatn](docs/qa/mark-vazir.png). Shape OFL files offline with HarfBuzz and FontTools. Public coupon حبیبی۱۰ accepts Arabic letters and digits. Preserve the old technical alias, package and storage keys.
+
+## D10 · 2026-12-22 · T3
+
+Use individual ImageGen photos and separate macro details to reduce accessory mismatches. Sharp crops and assembles wide artwork without enlarging. Native outputs limited to 1122 × 1402 per product view. Retain mobile.webp until a larger faithful portrait is supplied.
+
+## D11 · 2026-12-22 · T4
+
+Preserve garment proportions within a single viewport. Pair the photo with product price and an actionable link.
+
+## D12 · 2026-12-22 · T5
+
+Base the three editorial observations on sample materials and cuts. Keep support linked to contact so it works without a chat session.
+
+## D13 · 2026-12-22 · T6
+
+Keep legal links in the existing footer navigation to avoid duplicates. Social accounts are unverified, so both fall back to /contact#social.

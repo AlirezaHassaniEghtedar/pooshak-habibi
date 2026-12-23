@@ -5,12 +5,12 @@
   align-items: center;
   gap: 12px;
   min-height: var(--control);
-  font-size: var(--small);
+  font-size: var(--type-label);
   font-weight: 550;
   border-radius: var(--radius);
   padding: 10px 24px;
   background: var(--accent);
-  color: var(--white);
+  color: var(--on-primary);
   text-align: center;
 }
 .btn:hover {
@@ -329,3 +329,10 @@ dialog.left {
     row-gap: 48px;
   }
 }
+:focus-visible, .swatch:focus-visible, button[aria-pressed]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+:is(.icon,.state):enabled:hover, a.state:hover {background-color:var(--state-hover)}
+.state:focus-visible {background-color:var(--state-focus)}
+:is(.icon,.state):enabled:active,a.state:active {background-color:var(--state-pressed)}

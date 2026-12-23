@@ -42,3 +42,7 @@ export const schema = z.object({
   payment: z.enum(["online", "arrival"]),
 });
 export type Customer = z.infer<typeof schema>;
+export function validCoupon(code:string){
+ const value=digits(code.trim()).replace(/[يى]/g,"ی").replace(/‌/g,"").toUpperCase()
+ return value==="حبیبی10"||value==="HABIBI10"
+}

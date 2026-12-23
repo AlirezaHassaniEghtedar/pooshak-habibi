@@ -25,8 +25,8 @@ export function Gallery({ item: p }: { item: Product }) {
           src={images[current]}
           alt={labels[current]}
           fill
-          sizes="(min-width:850px) 46vw, 95vw"
-          quality={85}
+          sizes="(min-width:850px) min(43vw, 68svh), min(92vw, 54svh)"
+          quality={90}
           preload
         />
         <span>
@@ -36,7 +36,7 @@ export function Gallery({ item: p }: { item: Product }) {
       <div className="thumbs">
         {images.map((src, i) => (
           <button key={src} onClick={() => set(i)} aria-pressed={i === current}>
-            <Image src={src} width={76} height={90} alt={labels[i]} />
+            <Image src={src} width={96} height={120} sizes="(min-width:850px) clamp(62px, 6vw, 96px),60px" alt={labels[i]} />
           </button>
         ))}
       </div>
@@ -50,10 +50,9 @@ export function Gallery({ item: p }: { item: Product }) {
           >
             <Image
               src={images[current]}
-              width={920}
-              height={1100}
+              width={1600} height={2000}
               alt={labels[current]}
-              unoptimized
+              sizes="(min-width:920px) 880px, 800px" quality={90}
             />
           </div>
         </Dialog>

@@ -27,7 +27,7 @@ export function ProductTile({
             alt={item.name}
             loading={eager ? "eager" : "lazy"}
             fill
-            sizes="(max-width:699px) 47vw,(max-width:959px) 31vw,24vw"
+            quality={90} sizes={"(max-width:699px) 46vw,(max-width:959px) 30vw,"+(eager?"(min-width:1600px) 24vw,23vw":"22vw")}
           />
           {item.original && (
             <span className="sale">

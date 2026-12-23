@@ -53,6 +53,11 @@ test("select, save, reload, adjust quantity and complete an anonymous demo order
   await expect(page.locator("h1")).toHaveText("سفارش آزمایشی ثبت شد");
   const id = page.url().split("/").pop()!;
   await page.locator("main a.btn").click();
+  await expect(page).toHaveURL(/\/track\?id=/)
+  await expect(page.locator("main")).toContainText(id)
+  await page.goto("/account/tracking?id="+id)
+  await expect(page).toHaveURL(/\/track\?id=/)
+  await page.goto("/account/login?next="+encodeURIComponent("/account/tracking?id="+id))
   await page.locator("#phone").fill("09000000000");
   await page.locator("main form .btn").click();
   await page.locator("#code").fill("۱۲۳۴۵۶");

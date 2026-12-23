@@ -13,13 +13,13 @@ export default function Page() {
       <Breadcrumbs title="راهنمای طراحی" />
       <div className="spread">
         <h1>زبان بصری حبیبی</h1>
-        <Brand bilingual />
+        <Brand />
       </div>
       <div className="grid grid-cols-3 sm:grid-cols-6">
-        {["ivory", "sand", "clay", "accent", "ink", "white"].map((v) => (
+        {["ivory", "sand", "clay", "primary","primary-container","on-primary-container","surface","surface-container","surface-container-high","outline","outline-variant","error"].map((v) => (
           <div key={v}>
             <div style={{ height: 100, background: "var(--" + v + ")" }} />
-            <span className="latin text-sm">{v}</span>
+            <span className="latin text-xs break-all">{v}</span>
           </div>
         ))}
       </div>
@@ -89,7 +89,7 @@ export default function Page() {
       <Notice>این فروشگاه آزمایشی است.</Notice>
       <Empty title="سبد خرید شما خالی است" />
       <div className="p-12 text-center bg-[var(--ink)] text-white">
-        <Brand bilingual />
+        <Brand />
       </div>
     </div>
   );

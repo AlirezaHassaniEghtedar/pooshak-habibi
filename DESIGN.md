@@ -1,4 +1,4 @@
-# پوشاک حبیبی · HABIBI
+# پوشاک حبیبی
 
 Persian-first shopping for adults in Iran. A natural-light study of fabric, gesture and the color of stone. The same sand and olive tones carry from tailoring into the interface. Visitors should see an outfit, choose a category, then compare cuts and sizes without losing their place.
 
@@ -7,19 +7,19 @@ Persian-first shopping for adults in Iran. A natural-light study of fabric, gest
 A   [bag heart user search      H A B I B I      Persian navigation]
     [       two models in afternoon light     Persian line + link ]
     [arrows                                        slide position]
-B   [              centered bilingual masthead                   ]
+B   [              centered Persian masthead                   ]
     [full-height portrait] [detail crop] [ivory column with text ]
 ```
 
 A keeps both silhouettes intact within one scene and gives the Persian headline breathing room. B emphasizes materials, but compresses the portraits and moves shopping further down on phones. The browser studies in docs/qa record both options. Avoid promotional claims, invented reviews and competing panels. Mobile reframes the faces and moves the shopping action down over darker fabric.
 
-Use ivory #F8F6F1, charcoal #222620, olive #48533D, sand #DCD5C8, clay #A46F55 and white. Use Estedad for Persian titles, Vazirmatn for reading and Manrope for Latin UI. A custom high contrast English wordmark balances the broad strokes of حبیبی. Align copy right, center the masthead and keep product information directly beneath the image. Use four-pixel spacing increments and flat, square controls.
+Use ivory #F8F6F1, charcoal #222620, olive #48533D, sand #DCD5C8, clay #A46F55 and white. Use Estedad for Persian titles, Vazirmatn for reading and Manrope for Latin UI. Estedad Black outlines give the Persian wordmark a heavier silhouette than navigation labels. Align copy right, center the masthead and keep product information directly beneath the image. Use four-pixel spacing increments and flat controls with a 4px radius.
 
 ## Selected direction
 
 The single-scene composition in [study A](docs/qa/home-a.jpg) keeps the two people in one space. [Study B](docs/qa/home-b.jpg) placed a flat lay over the portrait and pushed the headline to two lines. In the selected composition the wall carries the text. The right inset and type scale were adjusted after the last characters crossed a patch of direct sun. [The revised mobile image](docs/qa/home-390.jpg) leaves both faces visible above the headline. The campaign advances only on request.
 
-The footer and internal showcase pair the wordmark with حبیبی. The Latin letterforms in src/components/Brand.tsx are original vector paths using currentColor. They can reverse from charcoal on ivory to ivory on charcoal. The H favicon reduces the identity to one letter. These are proposed marks.
+The proposed Persian mark in src/components/Brand.tsx uses currentColor paths. Its ح is the favicon.
 
 ## Applying the system
 

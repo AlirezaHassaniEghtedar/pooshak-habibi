@@ -1,10 +1,8 @@
-# HABIBI · Work queue
+# پوشاک حبیبی · Work queue
 
 ## Current handoff
 
-**No active implementation task or demo blocker.** The local storefront, follow-up QA and session documentation are complete. The [checkpoint log](PROGRESS.md) records the evidence. The original [phase checklist](docs/plan.md) is historical. Do not repeat its completed phases.
-
-**Next session** — Read [AGENTS.md](AGENTS.md) and the other five handoff files, inspect the actual workspace and identify the latest requested outcome. Compare relevant source and tests with the last checkpoint. Resume only unfinished work in scope. If a task is interrupted, replace this paragraph with its precise file, last verified step, blocker and next command or action.
+Next · T7 — Implement public tracking against the recorded pre-fix Playwright journey.
 
 ## Conditional future work
 
@@ -21,6 +19,12 @@ These items describe the route to production. They are outside the completed dem
 
 ## Completed
 
+- [x] T6 · Footer.tsx uses the two inline marks in components/icons.tsx.
+- [x] T5 · Home page now pairs three clothing principles with a full-length portrait and four service links.
+- [x] T4 · Home look, gallery, about and lookbook have viewport bounds. The look links directly to the blazer.
+- [ ] T3 · 48 separate product images, three panoramic layouts, responsive candidates in Hero.tsx and Next image sizes. See docs/assets.md.
+- [x] T2 · Brand.tsx and icon.svg use local font outlines. Checkout accepts Persian and legacy coupon spellings.
+- [x] T1 · Material roles in src/styles/tokens.css feed global.css, ui.css and the development showcase.
 - [x] 2026-12-15 - Replaced the third hero slide with a full-width knitwear photo and verified responsive cropping, slider navigation and the menswear destination. [Visual checks](docs/qa/README.md)
 - [x] 2026-12-15 - M1. Removed the redundant coupon styles and unreachable media query from [checkout.css](src/app/checkout/checkout.css). Verified the breakpoints, keyboard controls, order review and browser suites. [Results and captures](docs/qa/README.md)
 - [x] 2026-12-14 · Design system, storefront, 24-product catalog, editorial, support and complete demo shopping and account flows.

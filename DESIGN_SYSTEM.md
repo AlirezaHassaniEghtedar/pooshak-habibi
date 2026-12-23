@@ -1,10 +1,10 @@
-# HABIBI · Design system
+# پوشاک حبیبی · Design system
 
 Use the [live showcase](http://127.0.0.1:3000/design-system) in development. Its [page](src/app/design-system/page.tsx) and [interactive examples](src/app/design-system/Demo.tsx) use the same primitives as the store. Both the showcase and the [alternative composition](src/app/design-system/study/page.tsx) return 404 in production. [DESIGN.md](DESIGN.md) preserves the original art direction and comparison of the two hero studies.
 
 ## Identity and content
 
-The selected campaign uses a single scene with the models on the left and Persian copy on a darker wall. The [mobile crop](docs/qa/home-390.jpg) keeps the faces clear of shopping actions. Use warm natural light, restrained labels and open space. The [vector wordmark](src/components/Brand.tsx) inherits text color and pairs with حبیبی in the footer and showcase. Keep the [favicon](src/app/icon.svg) monochrome in spirit. These are proposed marks.
+The selected campaign uses a single scene with the models on the left and Persian copy on a darker wall. The [mobile crop](docs/qa/home-390.jpg) keeps the faces clear of shopping actions. Use warm natural light, restrained labels and open space. The [vector wordmark](src/components/Brand.tsx) inherits text color and stands alone in the footer and showcase. Keep the [favicon](src/app/icon.svg) monochrome in spirit. These are proposed marks.
 
 The menswear slide uses [a dedicated landscape photo](public/images/knit-hero.webp) across the full banner. Keep the portrait at 29% horizontal object position on desktop and 20.5% through 699px, anchored to the top. On phones a shaded lower area keeps white copy readable over the cream knit. Review [desktop](docs/qa/hero-knit-1440-3.jpg) and [mobile](docs/qa/hero-knit-390-3.jpg) framing when replacing the asset.
 
@@ -22,7 +22,7 @@ Set Persian content in RTL with normal letter spacing, correct نیم‌فاصل
 | Feedback | `--success` #376647, `--error` #A13838, `--warning` #865A18, `--info` and `--focus` #42627A |
 | Typography | Local Estedad headings, Vazirmatn under the CSS family Vazir for reading, Manrope for Latin. [WOFF2 files and licenses](public/fonts/) |
 | Scale | Fluid display maxima 64 and 48px. Heading maxima 40, 32, 24 and 20px at the default root size. Lead, body, small and caption use 18, 16, 14 and 12px. Body line height is 1.85. |
-| Geometry | 4px spacing units, maximum content width 1800px, fluid gutters, 2px control radius, 44px touch token, 48px controls and 22px icons |
+| Geometry | 4px spacing units, maximum content width 1800px, fluid gutters, 4px control radius, 44px touch token, 48px controls and 22px icons |
 | Motion and depth | Fast 120ms, standard 200ms, slow 320ms and editorial 450ms. Respect reduced motion. Layers use raise 2, sticky 10, navigation 20 and toast 40. |
 
 ## Components and responsive behavior
@@ -35,3 +35,11 @@ Set Persian content in RTL with normal letter spacing, correct نیم‌فاصل
 ## Verification
 
 Review at 390, 768 and 1440px after visible changes. The [responsive suite](tests/e2e/responsive.spec.ts) also covers 320, 375, 430, 1024, 1280 and 1920px. Check RTL order, overflow, image framing, focus, keyboard actions, disabled variants, reduced motion and Persian copy. [Contrast tests](tests/contrast.test.ts) cover selected token pairs. Inspect text over photography separately. Record updated evidence in [visual QA](docs/qa/README.md) and [progress](PROGRESS.md).
+
+## Phase 2
+- T6 · 44px round social actions and a light focus indicator on charcoal.
+- T5 · Editorial type, one prominent about action, tonal icon wells and 4/2/1 service columns.
+- T4 · Look uses 4:5 and max 78svh/720px with a top focal point. No decorative belt inset.
+- T3 · Use two editorial frames and a textured field on wide screens. Mobile keeps purpose-shot compositions. Keep detail views focused on texture.
+- T2 · Estedad Black forms the single-line mark at any width. Inherit currentColor or pass size/color. See docs/qa/mark-*.png.
+- T1 · Primary is olive 700 on white. Surface ranges from white to sand. Outline is neutral 400, decorative outline neutral 200. State layers are 8/10/12% hover/focus/press. Use 4/8/12/16px shapes, elevation 1–2, display/headline/title/body/label and 120/200/320/450ms transitions.

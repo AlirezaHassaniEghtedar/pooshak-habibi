@@ -3,12 +3,13 @@ import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Dialog } from "@/components/controls";
-import { readSession, type Account, type Address } from "../account/model";
+import {useSession} from "@/components/SessionProvider";
+import { type Address } from "../account/model";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  schema,
+  schema, validCoupon,
   shippingMethods,
   paymentLabels,
   type Customer,
@@ -56,9 +57,9 @@ function Review({ lines }: { lines: Line[] }) {
 export default function Checkout() {
   const { ready, lines, setLines, open } = useStore(),
     router = useRouter();
-  const [account, setAccount] = useState<Account | null>(null);
+  const { account }=useSession();
   const [picker, showPicker] = useState(false);
-  useEffect(() => setAccount(readSession()), []);
+
   const signature = JSON.stringify(
     lines.map((line) => [keyOf(line), line.qty]),
   );
@@ -288,14 +289,14 @@ export default function Checkout() {
                 apply(null);
                 return;
               }
-              apply(code.trim().toUpperCase() === "HABIBI10");
+              apply(validCoupon(code));
             }}
           >
             <Field
               name="coupon"
               label="کد تخفیف آزمایشی"
               dir="ltr"
-              placeholder="HABIBI10"
+              placeholder="حبیبی۱۰"
               value={code}
               readOnly={!!coupon}
               maxLength={24}
@@ -311,7 +312,7 @@ export default function Checkout() {
               <Notice tone={coupon ? "success" : "error"}>
                 {coupon
                   ? "۱۰٪ تخفیف اعمال شد."
-                  : "کد معتبر نیست. HABIBI10 را امتحان کنید."}
+                  : "کد معتبر نیست. حبیبی۱۰ را امتحان کنید."}
               </Notice>
             )}
           </form>

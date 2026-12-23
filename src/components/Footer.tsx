@@ -1,3 +1,4 @@
+import {InstagramIcon,TelegramIcon} from "./icons";
 import { Newsletter } from "./Newsletter";
 import Link from "next/link";
 import { Brand } from "./Brand";
@@ -9,7 +10,7 @@ export function Footer() {
         <div className="foot-grid">
           <div className="stack">
             <Link prefetch={false} href="/" aria-label="پوشاک حبیبی">
-              <Brand bilingual />
+              <Brand />
             </Link>
             <Newsletter />
           </div>
@@ -28,20 +29,11 @@ export function Footer() {
           ))}
         </div>
         <div className="spread foot-note">
-          <span>
-            نسخه نمایشی پوشاک حبیبی · محصولات، قیمت‌ها و سفارش‌ها آزمایشی‌اند.
-          </span>
-          <span className="row">
-            {[
-              ["اینستاگرام", contact.instagram],
-              ["تلگرام", contact.telegram],
-            ].map(([name, url]) => (
-              <Link prefetch={false} key={name} href={url || "/contact#social"}>
-                {name}
-              </Link>
-            ))}
-          </span>
-        </div>
+<span>© پوشاک حبیبی · نسخهٔ نمایشی فروشگاه</span>
+<nav className="row social-links" aria-label="شبکه‌های اجتماعی">
+<a href={contact.instagram||"/contact#social"} aria-label="اینستاگرام"><InstagramIcon/></a>
+<a href={contact.telegram||"/contact#social"} aria-label="تلگرام"><TelegramIcon/></a>
+</nav></div>
       </div>
     </footer>
   );

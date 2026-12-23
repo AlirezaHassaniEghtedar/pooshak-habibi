@@ -42,7 +42,7 @@ export function Tile({
   title,
   href,
   image,
-  sizes = "(max-width:699px) 48vw, 25vw",
+  sizes = "(max-width:699px) 46vw, 22vw",
 }: {
   title: string;
   href: string;
@@ -51,7 +51,7 @@ export function Tile({
 }) {
   return (
     <Link prefetch={false} href={href} className="category">
-      <Image src={image} alt="" fill sizes={sizes} />
+      <Image src={image} alt="" quality={90} fill sizes={sizes} />
       <span>
         {title}
         <ArrowLeft aria-hidden />

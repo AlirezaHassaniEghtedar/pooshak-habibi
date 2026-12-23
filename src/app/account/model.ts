@@ -25,10 +25,19 @@ export type Account = z.infer<typeof sessionSchema>;
 
 const sessionKey = "habibi.account.v1";
 
-export function readSession(): Account | null {
+const sessionChanged="habibi:session"
+export function sessionSnapshot(){
+try{return sessionStorage.getItem(sessionKey)}catch{return null}
+}
+export function subscribeSession(onChange:()=>void){
+ window.addEventListener(sessionChanged,onChange)
+ window.addEventListener('storage',onChange)
+ return ()=>{window.removeEventListener(sessionChanged,onChange);window.removeEventListener("storage",onChange)}
+}
+export function readSession(raw:string|null=sessionSnapshot()): Account | null {
   try {
     const result = sessionSchema.safeParse(
-      JSON.parse(sessionStorage.getItem(sessionKey) ?? "null"),
+      JSON.parse(raw ?? "null"),
     );
     return result.success ? result.data : null;
   } catch {
@@ -43,6 +52,7 @@ export function writeSession(next: Account | null) {
       JSON.stringify(sessionSchema.parse(next)),
     );
   else sessionStorage.removeItem(sessionKey);
+ window.dispatchEvent(new Event(sessionChanged));
 }
 
 export function orderNumber(raw: string) {

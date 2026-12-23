@@ -28,7 +28,7 @@ export function Receipt({ id }: { id: string }) {
       </p>
       {order.payment && <p>{paymentLabels[order.payment]}</p>}
       <p>هیچ مبلغی برداشت نمی‌شود و کالایی ارسال نخواهد شد.</p>
-      <Link href={"/account/tracking?id=" + order.id} className="btn">
+      <Link href={"/track?id=" + order.id} className="btn">
         پیگیری سفارش
       </Link>
       <Link className="text-link" href="/shop">
