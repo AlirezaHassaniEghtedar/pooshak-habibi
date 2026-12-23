@@ -156,6 +156,7 @@ main {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  dialog::backdrop,
   *,
   *::before,
   *::after {

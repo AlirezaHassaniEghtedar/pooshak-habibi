@@ -1,5 +1,60 @@
 # Local verification
 
+## 23 December 2026 · Phase 2 recovery
+
+| Final local check | Result |
+| --- | --- |
+| `pnpm typecheck` | Route types and strict TypeScript passed |
+| `pnpm test` | 27 passed in seven files, including alias checks and 21 contrast pairs |
+| `pnpm build` | Compiled and completed 57/57 static tasks |
+| `pnpm e2e --output=.local/final-dev-results` | 23 passed in 2.0m on development port 3000 |
+| `pnpm e2e --output=.local/final-prod-results` | 23 passed in 1.4m on preview port 3100 with TEST_BASE_URL=http://127.0.0.1:3100 and TEST_PRODUCTION=1 |
+| `node tests/audit-images.mjs` | 3,006 image measurements on the same preview with TEST_BASE_URL set |
+
+The two Chromium suites used separate result folders. Neither run touched external services. Physical devices, other browser engines, field performance and formal accessibility conformance remain unverified.
+
+Chromium checks at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920px. [Responsive coverage](../../tests/e2e/responsive.spec.ts) spans 21 routes including public tracking. [Framing](../../tests/e2e/framing.spec.ts) measures five editorial routes. [Image delivery results and remaining source limits](../assets.md). These measurements do not establish visual conformance on every route.
+
+| Capture | Phone | Tablet | Desktop |
+| --- | --- | --- | --- |
+| Banner | [390 DPR 3](t8-hero-390.jpg) | — | [1440 DPR 2](t8-hero-1440.jpg) |
+| Look | [390 DPR 3](t8-look-390.jpg) | — | [1440 DPR 2](t8-look-1440.jpg) |
+| Story | [390](t8-story-390.jpg) | [768](t8-story-768.jpg) | [1440](t8-story-1440.jpg) |
+| Services | [390](t8-service-390.jpg) | [768](t8-service-768.jpg) | [1440](t8-service-1440.jpg) |
+| Footer | [390](t8-footer-390.jpg) | [768](t8-footer-768.jpg) | [1440](t8-footer-1440.jpg) |
+| Guest menu | [390](t8-menu-390.jpg) | [768](t8-menu-768.jpg) | [1440](t8-menu-1440.jpg) |
+| Signed-in logout | [390](t8-logout-390.jpg) | — | [1440](t8-logout-1440.jpg) |
+| Search | [390](t8-search-390.jpg) | [768](t8-search-768.jpg) | [1440](t8-search-1440.jpg) |
+| Keyboard selection | [390](t8-matches-390.jpg) | [768](t8-matches-768.jpg) | [1440](t8-matches-1440.jpg) |
+| Public receipt lookup | [390](t8-guest-390.jpg) | — | — |
+
+Playwright MCP checked signed-in menu bounds, visibility of the focused logout action and wordmark centering at the nine widths above plus 410, 414 and 960px, including a 320 × 480 viewport. Chrome DevTools MCP confirmed the 390 × 844 touch layout, no dialog overflow, a single 3px query focus outline and Escape returning to the header search button. Test inputs are fictitious.
+
+An additional Playwright MCP check on the local preview sampled confirmation, public tracking with an order, account overview, orders, order detail, account tracking with an order, addresses and profile. All 72 combinations of these eight states and the nine standard widths passed document overflow, image height, RTL and visible Latin brand checks. This supplements the repeatable browser suite.
+
+The [original guest journey](guest-before.json) followed the protected tracking link. A fresh production browser context now followed the receipt to /track with the correct ID in the query and page, no account sidebar and a null tab session. [Tracking regressions](../../tests/e2e/guest-tracking.spec.ts) also cover explicit login, reload, independent tabs, old links, help, invalid input and the account guard. [Account](../../tests/e2e/account.spec.ts) and [navigation](../../tests/e2e/navigation.spec.ts) exercise both logout destinations. The [image audit](images-after.csv) found no image heights over the 75% mobile or 85% desktop limit plus one rounding pixel among 3,006 measurements.
+
+### Verification notes
+
+An early production run passed 22 of 23. A page-wide selector matched a second empty-state element during streaming. The regression now checks for exactly one visible empty state and its message in main. A later development run passed 21 of 23. Two order inputs matched a raw ID selector during loading, and a keyboard event reached the header before hydration. A repeat exposed the same early interaction in the older mobile navigation test. The tests now require an accessible order field in main. The [openHome helper](../../tests/e2e/helpers.ts) waits for the session-aware trigger to become enabled before interacting with server-rendered home controls. Checkout image checks advance to review so the thumbnail is present. No test was skipped and no assertion timeout was increased.
+
+### Mobile lab measurements
+
+Chrome DevTools MCP, local production preview, browser cache bypassed, 390 × 844, DPR 2. The historical traces are single observations. T8 checkout used a populated bag and the original unthrottled settings. Home used Fast 4G and 4× CPU throttling. All recorded CLS values were 0.00.
+
+| Route and condition | LCP in ms |
+| --- | --- |
+| [Historical checkout](checkout-trace.txt) | 451 |
+| Checkout, T8 initial build | 280 |
+| [Historical home](performance.txt) | 1,089 |
+| Home before changing delivery | 1,261 / 1,176 / 1,172 |
+| Home with explicit responsive preload | 1,203 / 1,194 / 1,203 |
+| Home with the new 828px source, without explicit preload | 1,205 / 1,175 / 1,178 |
+
+The extra preload did not help and was removed. The responsive file saves 60,166 bytes on the tested screen. Its median LCP was 1,178ms. Matching the old 1,089ms sample remains unverified. This test is local and does not establish a field regression. Investigate main-thread and rendering delays in a separate performance pass.
+
+Playwright MCP recorded a 3px white focus outline on the Telegram link at all three sizes. Chrome DevTools MCP measured four equal 169px service cards and 44px social links at 1440 × 889. The earlier screenshots and production timings below describe previous revisions.
+
 ## 15 December 2026 - Menswear campaign
 
 The third slide now fills the banner with one continuous photograph. The model has headroom, the knit is visible, and a shaded wall sits behind the desktop copy. Playwright MCP captures show the [1440px desktop](hero-knit-1440-3.jpg), [768px tablet](hero-knit-768-3.jpg) and [390px phone](hero-knit-390-3.jpg). All three slides were inspected on desktop and mobile. Tab and Enter moved back to the second slide at 320px with visible keyboard focus.

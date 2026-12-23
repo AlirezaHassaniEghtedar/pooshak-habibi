@@ -2,13 +2,24 @@
 import { useState } from "react";
 import { Dialog, Sizes, Swatches, Tabs } from "@/components/controls";
 import { Button, Field, Select, Check, Accordion } from "@/components/ui";
+import { useStore } from "@/components/Store";
+import { AccountMenu } from "@/components/AccountMenu";
 export default function Demo() {
+  const { open } = useStore();
   const [show, set] = useState(false),
     [size, select] = useState("M"),
     [color, pick] = useState("زیتونی");
   return (
     <section className="stack">
       <h2>کنترل‌ها و انتخاب‌ها</h2>
+      <div className="row">
+        <div className="relative account-example">
+          <AccountMenu onOpen={() => open(null)} />
+        </div>
+        <Button variant="outline-btn" onClick={() => open("search")}>
+          جست‌وجوی محصول
+        </Button>
+      </div>
       <div className="row">
         <Button onClick={() => set(true)}>باز کردن پنجره</Button>
         <Button variant="outline-btn" onClick={() => set(true)}>

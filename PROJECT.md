@@ -19,6 +19,7 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 | Run browser tests | `pnpm e2e` uses Chromium and reuses the development server when available |
 | Build and preview locally | `pnpm build` then `pnpm start -p 3100` at [127.0.0.1:3100](http://127.0.0.1:3100/) |
 | Verify the production preview | Start the preview first. Set `TEST_BASE_URL=http://127.0.0.1:3100` and `TEST_PRODUCTION=1` for that test process, then run `pnpm e2e`. |
+| Check delivered images | Run `pnpm e2e image-quality.spec.ts` for DPR 1 and 2. With the preview running and its TEST_BASE_URL set, `node tests/audit-images.mjs` refreshes [rendered slots](docs/qa/images-after.csv). |
 | Refresh core visual evidence | `node tests/capture.mjs` replaces baseline screenshots in `docs/qa/`. Capture interaction states separately. |
 
 [README.md](README.md) covers clean installation, PowerShell examples, demo inputs and route walkthroughs. No database, network font dependency or credentials are required. The optional `SITE_URL` in [.env.example](.env.example) controls canonical metadata. Indexing remains disabled.
@@ -44,6 +45,10 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 - Business contacts, actual inventory, approved legal terms and external services remain outside the demo. See [architecture and roadmap](docs/architecture.md) and [asset inventory](docs/assets.md).
 
 ## Phase 2
+- T8 · [SearchContent](src/components/SearchContent.tsx) lives in the existing modal system. It reads the catalog through filterProducts, remembers four submitted terms and keeps suggestions local. See [interaction evidence](docs/qa/README.md).
+- T8 · [AccountMenu](src/components/AccountMenu.tsx) consumes session and saved state. Logout returns protected pages home and keeps shoppers on public pages.
+- [Original brief](docs/codex-prompt-phase2.md) · Recovered through T7 at 7634f53. See TASKS.md for current scope.
+- T7 · [SessionProvider](src/components/SessionProvider.tsx) publishes same-tab updates from the existing session key. [Public tracking](src/app/track/page.tsx) and signed-in tracking share [OrderTracking](src/components/OrderTracking.tsx). Receipts and help always use /track. Guests following old account tracking links retain the order ID.
 - T6 · Footer.tsx uses the two inline marks in components/icons.tsx.
 - T5 · Home page now pairs three clothing principles with a full-length portrait and four service links.
 - T4 · Home look, gallery, about and lookbook have viewport bounds. The look links directly to the blazer.

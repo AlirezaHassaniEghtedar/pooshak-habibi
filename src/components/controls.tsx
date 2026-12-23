@@ -13,11 +13,13 @@ export function Dialog({
   children,
   onClose,
   side,
+  className = "",
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   side?: "left" | "right";
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null),
     id = useId();
@@ -35,7 +37,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={id}
-      className={side ? "drawer " + side : ""}
+      className={side ? "drawer " + side : className}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

@@ -44,7 +44,7 @@
   --surface-container: var(--neutral-100);
   --surface-container-high: var(--neutral-200);
   --surface-container-highest: var(--sand);
-  --outline: var(--outline);
+  --outline: var(--neutral-400);
   --outline-variant: var(--neutral-200);
   --on-error: var(--white);
   --state-hover: color-mix(in srgb, currentColor 8%, transparent);
@@ -56,7 +56,7 @@
   --surface: var(--white);
   --wash: var(--surface-container);
   --line: var(--outline-variant);
-  --field-line: var(--neutral-400);
+  --field-line: var(--outline);
   --accent: var(--primary);
   --hover: var(--olive-800);
   --active: var(--olive-900);

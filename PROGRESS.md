@@ -2,6 +2,21 @@
 
 Read newest first. [TASKS.md](TASKS.md) owns next actions, [DECISIONS.md](DECISIONS.md) records why and [PROJECT.md](PROJECT.md) maps the implementation. For each new checkpoint, record the date, scope, changed files, evidence, remaining issues and exact next step. Keep past test results dated.
 
+## 2026-12-24 · Handoff verification
+
+Corrected punctuation in PROGRESS.md and TASKS.md, checked the local references and refreshed `.local/habibi-source.zip` from the workspace. All 276 files matched the archive before preparing the local T1–T8 commit. The results below are from December 23. No application checks were repeated for documentation changes. The owner requested further T3 work only. See [the queue](TASKS.md) before resuming.
+
+## 2026-12-23 · Phase 2 recovery from 7634f53 · T1–T8
+
+Local work based on 7634f53. [Original brief](docs/codex-prompt-phase2.md) preserved. [QA results, intermediate failures and screenshots](docs/qa/README.md). No T9 implementation, deployment or service changes.
+
+- T8 · Added [AccountMenu](src/components/AccountMenu.tsx) and [SearchContent](src/components/SearchContent.tsx). Header, Panels, shared Dialog, showcase and shell/search/UI styles now cover both account states, logout, keyboard focus, history, suggestions and live results. Updated navigation, account, route and responsive tests.
+- T7 · Recovered the existing provider and /track from the commit. Verified guest checkout, lookup, same-tab reload, independent tabs, signed-in tracking, logout and private redirects. [Journey](tests/e2e/guest-tracking.spec.ts). D04 remains in effect.
+- T4–T6 · Framing passed five routes at nine widths. Confirmed the story, equal service cards, social links and footer focus. RTL checks covered 21 routes and nine widths, plus eight account and receipt states in a separate browser check.
+- T3 · Hero.tsx selects a smaller [828px portrait](public/images/mobile-828.webp) where appropriate. Cart.tsx and Checkout.tsx use their maximum thumbnail widths. Updated image-quality.spec.ts and audit-images.mjs. The final audit recorded [3,006 production measurements](docs/qa/images-after.csv) including checkout review. Both DPR checks passed. [49 native replacements](docs/assets.md), zoom, DPR 3 signoff and the historical home LCP target remain open.
+- T1–T2 · Fixed the outline alias in tokens.css, checked aliases and 21 contrast pairs, cleaned DESIGN.md and verified the Persian mark, metadata, accessible names and both coupon forms.
+- Final checks · pnpm typecheck passed. pnpm test passed 27/27. pnpm build completed 57/57. pnpm e2e passed 23/23 in development and 23/23 on the local production preview. [Commands and evidence](docs/qa/README.md). Next actions are in [TASKS.md](TASKS.md).
+
 ## 2026-12-22 · Phase 2
 
 - T6 · Footer updated with local fallbacks and demo label. Responsive proof queued in the full suite.

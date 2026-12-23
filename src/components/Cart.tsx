@@ -90,8 +90,9 @@ export function Cart({ mini = false }: { mini?: boolean }) {
                 <Image
                   src={item.image}
                   alt={item.name}
-                  width={124}
-                  height={150}
+                  width={148}
+                  height={185}
+                  quality={90}
                 />
               </Link>
               <div className="stack">

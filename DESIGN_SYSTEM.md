@@ -4,9 +4,9 @@ Use the [live showcase](http://127.0.0.1:3000/design-system) in development. Its
 
 ## Identity and content
 
-The selected campaign uses a single scene with the models on the left and Persian copy on a darker wall. The [mobile crop](docs/qa/home-390.jpg) keeps the faces clear of shopping actions. Use warm natural light, restrained labels and open space. The [vector wordmark](src/components/Brand.tsx) inherits text color and stands alone in the footer and showcase. Keep the [favicon](src/app/icon.svg) monochrome in spirit. These are proposed marks.
+The [wide campaign](docs/qa/t8-hero-1440.jpg) uses two editorial frames with the models on the left and Persian copy on a darker wall. The [mobile crop](docs/qa/t8-hero-390.jpg) keeps the faces clear of shopping actions. Use warm natural light, restrained labels and open space. The [vector wordmark](src/components/Brand.tsx) inherits text color and stands alone in the footer and showcase. Keep the [favicon](src/app/icon.svg) monochrome in spirit. These are proposed marks.
 
-The menswear slide uses [a dedicated landscape photo](public/images/knit-hero.webp) across the full banner. Keep the portrait at 29% horizontal object position on desktop and 20.5% through 699px, anchored to the top. On phones a shaded lower area keeps white copy readable over the cream knit. Review [desktop](docs/qa/hero-knit-1440-3.jpg) and [mobile](docs/qa/hero-knit-390-3.jpg) framing when replacing the asset.
+The menswear slide uses [a paired landscape](public/images/knit-hero.webp) across the full banner, centered at the top on desktop. At widths through 699px the [compact scene](public/images/knit-hero-compact.webp) uses a 20.5% horizontal focal point and shaded lower area for the white copy. Review [Hero](src/components/Hero.tsx) and [home styles](src/app/home.css) together when replacing the asset.
 
 Set Persian content in RTL with normal letter spacing, correct نیم‌فاصله and Persian punctuation. Use [format helpers](src/lib/format.ts) for Persian numerals, تومان and localized digit input. Isolate mixed-direction identifiers with `bdi` and use LTR for email and phone inputs. Keep visible labels and validation messages in Persian.
 
@@ -37,9 +37,12 @@ Set Persian content in RTL with normal letter spacing, correct نیم‌فاصل
 Review at 390, 768 and 1440px after visible changes. The [responsive suite](tests/e2e/responsive.spec.ts) also covers 320, 375, 430, 1024, 1280 and 1920px. Check RTL order, overflow, image framing, focus, keyboard actions, disabled variants, reduced motion and Persian copy. [Contrast tests](tests/contrast.test.ts) cover selected token pairs. Inspect text over photography separately. Record updated evidence in [visual QA](docs/qa/README.md) and [progress](PROGRESS.md).
 
 ## Phase 2
+- T8 · [Search](src/styles/search.css) uses a 720px maximum centered panel with a fixed top inset. Below 700px it fills the dynamic viewport. The query stays above the scrolling results. The combobox owns one offset focus ring on its container. Arrow keys move the active descendant, Enter opens the selected product or submits the term, and Escape dismisses the dialog. See the real search and menu controls in the development showcase.
+- T8 · The account popover opens under the sticky header. Arrow keys wrap and Home/End jump. Escape returns focus and Tab exits. Below 430px the two menus retain the saved-items link in place of the separate heart.
+- T7 · Public tracking shows the same status timeline, lines and total without account chrome. Isolate the order number LTR and keep Persian validation next to the field.
 - T6 · 44px round social actions and a light focus indicator on charcoal.
 - T5 · Editorial type, one prominent about action, tonal icon wells and 4/2/1 service columns.
 - T4 · Look uses 4:5 and max 78svh/720px with a top focal point. No decorative belt inset.
-- T3 · Use two editorial frames and a textured field on wide screens. Mobile keeps purpose-shot compositions. Keep detail views focused on texture.
+- T3 · Use two editorial frames and a textured field on wide screens. Mobile keeps purpose-shot compositions with 480, 768, 828 and 1024px candidates on slide one. Keep detail views focused on texture. Cart thumbnails reach 148px and checkout review thumbnails 80px. Match their intrinsic display dimensions to those maxima for dense screens.
 - T2 · Estedad Black forms the single-line mark at any width. Inherit currentColor or pass size/color. See docs/qa/mark-*.png.
-- T1 · Primary is olive 700 on white. Surface ranges from white to sand. Outline is neutral 400, decorative outline neutral 200. State layers are 8/10/12% hover/focus/press. Use 4/8/12/16px shapes, elevation 1–2, display/headline/title/body/label and 120/200/320/450ms transitions.
+- T1 · Primary is olive 700 on white. Surface ranges from white to sand. Outline and field-line resolve to neutral 400, decorative outline to neutral 200. State layers are 8/10/12% hover/focus/press. Use 4/8/12/16px shapes, elevation 1–2, display/headline/title/body/label and 120/200/320/450ms transitions.

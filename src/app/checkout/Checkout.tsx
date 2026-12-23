@@ -36,7 +36,7 @@ function Review({ lines }: { lines: Line[] }) {
         const product = getProduct(line.slug)!;
         return (
           <li className="review-item" key={keyOf(line)}>
-            <Image src={product.image} width={72} height={90} alt="" />
+            <Image src={product.image} width={80} height={100} quality={90} alt="" />
             <div className="spread">
               <div>
                 <Link prefetch={false} href={"/product/" + line.slug}>

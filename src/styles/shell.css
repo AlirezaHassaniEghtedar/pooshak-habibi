@@ -51,8 +51,92 @@
   margin-inline-start: -10px;
 }
 .utilities {
+  position: relative;
   justify-self: end;
   margin-inline: 0 -10px;
+}
+.account-trigger[aria-expanded="true"] {
+  color: var(--primary);
+  background: var(--primary-container);
+  border-radius: var(--round);
+}
+.account-trigger.signed-in::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 8px;
+  bottom: 8px;
+  width: 9px;
+  height: 9px;
+  background: var(--primary);
+  border: 2px solid var(--bg);
+  border-radius: var(--round);
+}
+.mast:has(.account-popover) .mega {
+  display: none;
+}
+.account-popover {
+  position: absolute;
+  z-index: var(--z-raise);
+  inset-block-start: calc(50% + var(--header) / 2 + 6px);
+  inset-inline-end: 10px;
+  width: min(312px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--header) - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: var(--stroke);
+  border-radius: var(--shape-md);
+  padding: 12px;
+  box-shadow: var(--elevation-2);
+  animation: enter var(--fast) var(--ease);
+  font-size: var(--small);
+  --icon: 20px;
+}
+.menu-identity {
+  display: grid;
+  justify-items: start;
+  margin: 4px 12px 12px;
+  overflow-wrap: anywhere;
+}
+.menu-identity strong {
+  font: 650 var(--body)/1.7 var(--font-display);
+}
+.menu-identity bdi {
+  font: 500 var(--small)/1.8 var(--latin);
+  color: var(--muted);
+}
+.account-popover hr, .menu-identity + [role=menu] {
+  border-block-start: var(--stroke);
+  padding-block-start: 8px;
+}
+.account-popover hr {
+  margin: 8px 12px 0;
+}
+.account-popover [role=menuitem] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--shape-xs);
+  padding-inline: 12px;
+  width: 100%;
+  min-height: 46px;
+  scroll-margin-block: 10px;
+}
+.account-popover .btn { margin-bottom: 8px; }
+.account-popover .state svg { color: var(--primary); }
+.account-popover .menu-logout, .account-popover .menu-logout svg { color: var(--error); }
+.account-popover [role=menuitem] span {
+  margin-inline-start: auto;
+  font-weight: 600;
+  color: var(--primary);
+}
+.account-example .account-popover {
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+@media (max-width: 429px) {
+  .utilities .saved-action { display: none; }
 }
 .mobile-list a {
   display: flex;

@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { openHome } from "./helpers";
 test("marketing pages, shared links, catalog and metadata endpoints resolve", async ({
   page,
   request,
 }) => {
   test.setTimeout(120000);
-  await page.goto("/");
+  await openHome(page);
   const hrefs = new Set(
     await page
       .locator("a[href^='/']")
@@ -40,12 +41,20 @@ test("marketing pages, shared links, catalog and metadata endpoints resolve", as
     await page.getByText("باز کردن پنجره").click();
     await expect(page.locator("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
+    await page.locator(".account-example button").click();
+    await expect(page.locator(".account-example [role=menu]")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page
+      .getByRole("button", { name: "جست‌وجوی محصول", exact: true })
+      .click();
+    await expect(page.locator("dialog").getByRole("combobox")).toBeFocused();
+    await page.keyboard.press("Escape");
   }
 });
 test("hero controls, product zoom, sold-out variants and empty results", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openHome(page);
   await page.getByRole("button", { name: "اسلاید بعدی" }).click();
   await expect(page.locator("h1")).toContainText("خاک و زیتون");
   await page.locator(".hero-actions a").first().click();
@@ -61,13 +70,17 @@ test("hero controls, product zoom, sold-out variants and empty results", async (
   await expect(page.locator("dialog .zoom")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.goto("/search?q=missing123xyz");
-  await expect(page.locator(".empty")).toContainText("محصولی پیدا نشد");
+  // Streamed HTML can temporarily include a hidden copy outside the main landmark.
+  await expect(page.locator(".empty:visible")).toHaveCount(1);
+  await expect(page.locator("#main .empty:visible")).toContainText(
+    "محصولی پیدا نشد",
+  );
 });
 
 test("menswear campaign fills the hero on desktop and mobile", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openHome(page);
   await page.locator(".hero .progress button").last().click();
   const hero = page.locator(".hero.slide2");
   const image = hero.locator(".hero-img img");

@@ -2,7 +2,10 @@
 
 ## Current handoff
 
-Next · T7 — Implement public tracking against the recorded pre-fix Playwright journey.
+Continue T3 only after the local T1–T8 commit. Preserve the existing design and guest flow. See the [original requirements](docs/codex-prompt-phase2.md), [checkpoint](PROGRESS.md) and [evidence](docs/qa/README.md).
+
+- **Open T3** · Replace the 48 product/detail originals and mobile.webp only with adequate native sources. See [sizes and measured limits](docs/assets.md). Recheck zoom, 390px DPR 3, 1440px DPR 2, the image suite, audit and comparable mobile timing. The 828px derivative saves bytes. Home LCP still exceeded the old 1,089ms sample.
+- **Next feature once authorized** · T9. Read the brief and inspect src/app/account/login/page.tsx, account.css and the login helpers before editing. Preserve next destinations, the explicit demo session, invalid-code behavior and the T7/T8 tests. Success requires the single-column login and six-digit code UI to work by keyboard, paste and localized input at 320–1920px. T9 has not started.
 
 ## Conditional future work
 
@@ -17,14 +20,20 @@ These items describe the route to production. They are outside the completed dem
 | Broader accessibility and performance review | Repeat the purchase journey with Firefox, Safari, real mobile devices, large text and Persian screen readers when available. | Record browser and device versions, findings, fixes and remaining limits in [QA](docs/qa/README.md). |
 | Release authorization | Review deployment scope, canonical origin, approved catalog, metadata and operational readiness. | Only enable indexing or publish after explicit approval. Record the release and verified checks. |
 
-## Completed
+## Recovery checks
 
-- [x] T6 · Footer.tsx uses the two inline marks in components/icons.tsx.
-- [x] T5 · Home page now pairs three clothing principles with a full-length portrait and four service links.
-- [x] T4 · Home look, gallery, about and lookbook have viewport bounds. The look links directly to the blazer.
-- [ ] T3 · 48 separate product images, three panoramic layouts, responsive candidates in Hero.tsx and Next image sizes. See docs/assets.md.
-- [x] T2 · Brand.tsx and icon.svg use local font outlines. Checkout accepts Persian and legacy coupon spellings.
-- [x] T1 · Material roles in src/styles/tokens.css feed global.css, ui.css and the development showcase.
+- [x] T8 search · Keyboard, clear, recents, Arabic variants, live results, shortcuts and showcase passed in development.
+- [x] T8 account menu · Keyboard, guest, saved count, outside dismissal and both logout destinations passed.
+- [x] T7 · Shared session, protected routes and independent public tracking verified. See T8 for logout.
+- [x] T6 · Footer geometry, focus and contact fallback.
+- [x] T5 · Story and service layout checks.
+- [x] T4 · Framing passed 45 route and width pairs. Manual review covered representative layouts.
+- [ ] T3 · Delivered width checks passed. Keep 48 native 1600×2000 product views and mobile 1440×2160 on the replacement list.
+- [x] T2 · Persian masthead, accessible labels, visible text, metadata and coupon checks.
+- [x] T1 · Outline and alias regression. Showcase additions follow their respective tasks.
+
+## Earlier work
+
 - [x] 2026-12-15 - Replaced the third hero slide with a full-width knitwear photo and verified responsive cropping, slider navigation and the menswear destination. [Visual checks](docs/qa/README.md)
 - [x] 2026-12-15 - M1. Removed the redundant coupon styles and unreachable media query from [checkout.css](src/app/checkout/checkout.css). Verified the breakpoints, keyboard controls, order review and browser suites. [Results and captures](docs/qa/README.md)
 - [x] 2026-12-14 · Design system, storefront, 24-product catalog, editorial, support and complete demo shopping and account flows.

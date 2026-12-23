@@ -32,12 +32,15 @@ Keep the latest handoff short. Link to detailed records in [docs](docs/) and upd
 - Match checks to risk. For logic changes, run focused regression tests and strict type checking. For UI changes, inspect actual RTL layouts and interactions with Playwright MCP and Chrome DevTools MCP, save evidence and check keyboard focus. For delivery of application changes, run the build and both browser suites as described in [README.md](README.md). For documentation alone, verify against the implementation and test records.
 
 ## Phase 2
+- T8 · Keep logout in the header menu. Test focus, outside dismissal, guest links and logout on both account and shopping pages. Preserve direct access to saved items through the menus at compact widths. Use openHome from tests/e2e/helpers.ts before interacting with the home header. Scope header search and dialog combobox locators to their own landmarks on the results page.
+- Use the [original brief](docs/codex-prompt-phase2.md) for acceptance criteria within the currently authorized scope. Its initial observations are historical. Preserve user changes and leave commits and pushes to the owner.
+- T7 · Keep guest routes outside AccountShell. Run guest-tracking.spec.ts, shopping.spec.ts and continuity.spec.ts for tracking changes. A tab session must come from explicit login.
 - T6 · Use the contact landing anchor until social URLs are supplied.
 - T5 · Keep service prices derived from the checkout configuration.
 - T4 · Check photography bounds with framing.spec.ts before changing editorial layouts.
-- T3 · Never enlarge bitmaps to satisfy density checks. Measure the selected file and record master dimensions.
+- T3 · Never enlarge bitmaps to satisfy density checks. Measure the selected file and record master dimensions. Include the populated cart and order review. Preserve images-before.csv as historical evidence.
 - T2 · Keep branding Persian in visible copy, metadata, icons and accessible names. Preserve technical identifiers.
-- T1 · Use semantic Material roles, test new text pairs and keep one offset focus ring.
+- T1 · Use semantic Material roles, test aliases and new text pairs and keep one offset focus ring. Preserve the generated Next sections.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

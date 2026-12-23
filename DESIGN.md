@@ -4,7 +4,7 @@ Persian-first shopping for adults in Iran. A natural-light study of fabric, gest
 
 ## First viewport studies
 ```
-A   [bag heart user search      H A B I B I      Persian navigation]
+A   [bag heart user search      پوشاک حبیبی      Persian navigation]
     [       two models in afternoon light     Persian line + link ]
     [arrows                                        slide position]
 B   [              centered Persian masthead                   ]
@@ -15,11 +15,15 @@ A keeps both silhouettes intact within one scene and gives the Persian headline 
 
 Use ivory #F8F6F1, charcoal #222620, olive #48533D, sand #DCD5C8, clay #A46F55 and white. Use Estedad for Persian titles, Vazirmatn for reading and Manrope for Latin UI. Estedad Black outlines give the Persian wordmark a heavier silhouette than navigation labels. Align copy right, center the masthead and keep product information directly beneath the image. Use four-pixel spacing increments and flat controls with a 4px radius.
 
-## Selected direction
+## Original direction
 
 The single-scene composition in [study A](docs/qa/home-a.jpg) keeps the two people in one space. [Study B](docs/qa/home-b.jpg) placed a flat lay over the portrait and pushed the headline to two lines. In the selected composition the wall carries the text. The right inset and type scale were adjusted after the last characters crossed a patch of direct sun. [The revised mobile image](docs/qa/home-390.jpg) leaves both faces visible above the headline. The campaign advances only on request.
 
 The proposed Persian mark in src/components/Brand.tsx uses currentColor paths. Its ح is the favicon.
+
+## Current Phase 2 direction
+
+The [wide banner](docs/qa/t8-hero-1440.jpg) pairs two editorial frames with a textured field for the copy. The [mobile portrait](docs/qa/t8-hero-390.jpg) retains the original single scene. Keep the centered single-line Estedad Black mark, direct shopping links and user-controlled slides. Use the [design system](DESIGN_SYSTEM.md) for interactive behavior.
 
 ## Applying the system
 

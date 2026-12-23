@@ -20,6 +20,16 @@ test("Persian RTL pages fit all target widths", async ({ page }) => {
     "/cart",
     "/checkout",
     "/account/login",
+    "/track",
+    "/about",
+    "/contact",
+    "/faq",
+    "/shipping",
+    "/returns",
+    "/terms",
+    "/privacy",
+    "/wishlist",
+    "/collections/earth",
     "/lookbook",
     "/collections",
     "/search?q=linen",
@@ -28,6 +38,31 @@ test("Persian RTL pages fit all target widths", async ({ page }) => {
     await page.goto(path);
     await page.locator("h1").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator(".brand svg, .foot svg[role=img]")).toHaveCount(
+      2,
+    );
+    const brand = await page.evaluate(() =>
+      [
+        document.title,
+        document.body.innerText,
+        ...Array.from(
+          document.querySelectorAll(
+            "[alt],[aria-label],[placeholder],meta[name=description],meta[property^='og:']",
+          ),
+          (node) =>
+            ["alt", "aria-label", "placeholder", "content"]
+              .map((attr) => node.getAttribute(attr))
+              .join(" "),
+        ),
+      ].join("\n"),
+    );
+    expect(brand, path).not.toMatch(/habibi/i);
+    await expect(page.locator(".brand svg")).toHaveAccessibleName(
+      "پوشاک حبیبی",
+    );
+    await expect(page.locator(".foot svg[role=img]")).toHaveAccessibleName(
+      "پوشاک حبیبی",
+    );
     for (const width of widths) {
       await page.setViewportSize({
         width,
@@ -64,6 +99,35 @@ test("Persian RTL pages fit all target widths", async ({ page }) => {
       expect
         .soft(data, path + " " + width)
         .toEqual([true, true, "rtl", "fa", 0, true, true]);
+      if (path === "/") {
+        const services = await page
+          .locator(".service-links a")
+          .evaluateAll((links) =>
+            links.map((link) => [
+              link.clientWidth,
+              link.clientHeight,
+              link.getBoundingClientRect().top,
+            ]),
+          );
+        expect(services).toHaveLength(4);
+        expect(new Set(services.map((s) => s[2])).size).toBe(
+          width >= 1024 ? 1 : width >= 620 ? 2 : 4,
+        );
+        for (const [w, h] of services) {
+          expect(Math.abs(w - services[0][0])).toBeLessThanOrEqual(1);
+          expect(Math.abs(h - services[0][1])).toBeLessThanOrEqual(1);
+        }
+        const social = page.locator(".social-links a");
+        await expect(social).toHaveCount(2);
+        for (const link of await social.all()) {
+          await expect(link).toHaveAttribute("href", "/contact#social");
+          const bounds = (await link.boundingBox())!;
+          expect(Math.min(bounds.width, bounds.height)).toBeGreaterThanOrEqual(
+            44,
+          );
+          await expect(link).toHaveCSS("border-width", "1px");
+        }
+      }
     }
   }
   expect(issues).toEqual([]);

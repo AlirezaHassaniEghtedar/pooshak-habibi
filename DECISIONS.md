@@ -55,3 +55,19 @@ Base the three editorial observations on sample materials and cuts. Keep support
 ## D13 · 2026-12-22 · T6
 
 Keep legal links in the existing footer navigation to avoid duplicates. Social accounts are unverified, so both fall back to /contact#social.
+
+## D14 · 2026-12-23 · T7 recovery
+
+The [pre-fix trace](docs/qa/guest-before.json) showed a protected link and retained tab state. Checkout did not authenticate guests. Always open receipts and public help in /track, including after explicit login. Keep /account/tracking for signed-in navigation. Preserve id on the guest redirect. The provider subscribes to the validated tab snapshot with same-tab notifications. D04 still applies. Revisit ownership before connecting any real service.
+
+## D15 · 2026-12-23 · T8 account navigation
+
+Use one nonmodal menu at all widths so keyboard and logout behavior stay consistent. At widths below 430px keep two touch targets on each side of the centered mark. A third action shifted the mark at 410 and 414px with visible scrollbars. Saved items and their count remain in the account menu. The mobile navigation also links to the wishlist. D04 still governs session and receipt storage.
+
+## D16 · 2026-12-23 · T8 search
+
+Anchor the desktop panel near the top to keep the text field in place while results change. A native modal handles Escape and focus return. The input keeps focus during arrow navigation. Show up to four matches and count the complete filtered set. Preserve the catalog matcher and map normalized highlights onto the original Persian text. Keep the existing four-term local history with individual and bulk removal.
+
+## D17 · 2026-12-23 · T3 mobile delivery
+
+Keep the existing mobile master under D10. An 828px downsample covers common DPR 2 widths up to 414px while saving 60,166 bytes at 390px. An explicit preload experiment did not improve the [observed LCP](docs/qa/README.md), so the first image retains its eager, high-priority request and the other slides remain lazy. Revisit after new portrait photography or comparable performance profiling.

@@ -30,12 +30,37 @@ const slides = [
     href: "/category/men",
   },
 ];
-export function CampaignImage({src,alt,first=false}:{src:string;alt:string;first?:boolean}){
-const key=src.slice(0,-5)
-return <picture>
-<source media="(max-width:699px)" sizes="100vw" srcSet={first?"/images/mobile-480.webp 480w, /images/mobile-768.webp 768w, /images/mobile.webp 1024w":key+"-compact.webp"}/>
-<img src={src} srcSet={[1280,1920,2880,3840].map(w=>(w===3840?src:key+"-"+w+".webp")+" "+w+"w").join(", ")} sizes="100vw" width={3840} height={1400} loading={first?"eager":"lazy"} fetchPriority={first?"high":"auto"} alt={alt}/>
-</picture>
+export function CampaignImage({
+  src,
+  alt,
+  first = false,
+}: {
+  src: string;
+  alt: string;
+  first?: boolean;
+}) {
+  const key = src.slice(0, -5);
+  const portrait = first
+    ? "/images/mobile-480.webp 480w, /images/mobile-768.webp 768w, /images/mobile-828.webp 828w, /images/mobile.webp 1024w"
+    : key + "-compact.webp";
+  const landscape = [1280, 1920, 2880, 3840]
+    .map((w) => (w === 3840 ? src : key + "-" + w + ".webp") + " " + w + "w")
+    .join(", ");
+  return (
+    <picture>
+      <source media="(max-width:699px)" sizes="100vw" srcSet={portrait} />
+      <img
+        src={src}
+        srcSet={landscape}
+        sizes="100vw"
+        width={3840}
+        height={1400}
+        loading={first ? "eager" : "lazy"}
+        fetchPriority={first ? "high" : "auto"}
+        alt={alt}
+      />
+    </picture>
+  );
 }
 export function Hero({ study = false }: { study?: boolean }) {
   const [index, set] = useState(0),
@@ -47,7 +72,13 @@ export function Hero({ study = false }: { study?: boolean }) {
       className={"hero " + (study ? "study " : "") + "slide" + index}
     >
       <div className="hero-img" key={slide.image}>
-        {!study ? <CampaignImage src={slide.image} alt={slide.alt} first={index===0}/> : (
+        {!study ? (
+          <CampaignImage
+            src={slide.image}
+            alt={slide.alt}
+            first={index === 0}
+          />
+        ) : (
           <Image
             src="/images/p1.webp"
             alt={slide.alt}
