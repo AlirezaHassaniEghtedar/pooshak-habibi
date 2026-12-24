@@ -1,0 +1,26 @@
+variant,route,viewport,dpr,network,cpu,run,ttfbMs,loadDelayMs,loadDurationMs,renderDelayMs,lcpMs,cls
+ad519f1,/,390x844,2,Fast 4G,4x,1,166,72,530,389,1156,0.00
+ad519f1,/,390x844,2,Fast 4G,4x,2,166,84,512,450,1213,0.00
+ad519f1,/,390x844,2,Fast 4G,4x,3,166,73,542,403,1184,0.00
+avif-only,/,390x844,2,Fast 4G,4x,1,166,82,403,569,1221,0.00
+avif-only,/,390x844,2,Fast 4G,4x,2,166,88,401,562,1217,0.00
+avif-only,/,390x844,2,Fast 4G,4x,3,166,81,403,577,1226,0.00
+final-mobile,/,390x844,2,Fast 4G,4x,1,166,86,438,375,1065,0.00
+final-mobile,/,390x844,2,Fast 4G,4x,2,166,82,447,341,1037,0.00
+final-mobile,/,390x844,2,Fast 4G,4x,3,166,90,440,414,1110,0.00
+final-desktop,/,1440x900,1,none,1x,1,5,10,7,221,243,0.00
+final-desktop,/,1440x900,1,none,1x,2,6,9,6,139,160,0.00
+final-desktop,/,1440x900,1,none,1x,3,5,11,6,169,192,0.00
+final-desktop,/,1440x900,1,none,1x,4,6,9,9,217,240,0.00
+final-desktop,/,1440x900,1,none,1x,5,6,10,6,143,164,0.00
+final-desktop,/,1440x900,1,none,1x,6,7,9,7,141,163,0.00
+final-desktop,/,1440x900,1,none,1x,7,7,9,5,140,161,0.00
+final-checkout,/checkout,390x844,2,none,1x,1,4,,,291,295,0.00
+final-checkout,/checkout,390x844,2,none,1x,2,6,,,249,255,0.00
+final-checkout,/checkout,390x844,2,none,1x,3,5,,,278,282,0.00
+release-mobile,/,390x844,2,Fast 4G,4x,1,166,86,460,343,1055,0.00
+release-mobile,/,390x844,2,Fast 4G,4x,2,166,83,436,417,1103,0.00
+release-mobile,/,390x844,2,Fast 4G,4x,3,166,92,442,375,1075,0.00
+release-checkout,/checkout,390x844,2,none,1x,1,5,,,255,259,0.00
+release-checkout,/checkout,390x844,2,none,1x,2,5,,,292,297,0.00
+release-checkout,/checkout,390x844,2,none,1x,3,5,,,287,292,0.00

@@ -19,7 +19,7 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 | Run browser tests | `pnpm e2e` uses Chromium and reuses the development server when available |
 | Build and preview locally | `pnpm build` then `pnpm start -p 3100` at [127.0.0.1:3100](http://127.0.0.1:3100/) |
 | Verify the production preview | Start the preview first. Set `TEST_BASE_URL=http://127.0.0.1:3100` and `TEST_PRODUCTION=1` for that test process, then run `pnpm e2e`. |
-| Check delivered images | Run `pnpm e2e image-quality.spec.ts` for DPR 1 and 2. With the preview running and its TEST_BASE_URL set, `node tests/audit-images.mjs` refreshes [rendered slots](docs/qa/images-after.csv). |
+| Check delivered images | Run `pnpm e2e image-quality.spec.ts` for DPR 1 and 2, portrait fallbacks and full-file zoom. With the preview running and its TEST_BASE_URL set, `node tests/audit-images.mjs` refreshes [rendered slots](docs/qa/images-after.csv), including the second gallery photo and both zoom views for every product. |
 | Refresh core visual evidence | `node tests/capture.mjs` replaces baseline screenshots in `docs/qa/`. Capture interaction states separately. |
 
 [README.md](README.md) covers clean installation, PowerShell examples, demo inputs and route walkthroughs. No database, network font dependency or credentials are required. The optional `SITE_URL` in [.env.example](.env.example) controls canonical metadata. Indexing remains disabled.
@@ -52,6 +52,6 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 - T6 · Footer.tsx uses the two inline marks in components/icons.tsx.
 - T5 · Home page now pairs three clothing principles with a full-length portrait and four service links.
 - T4 · Home look, gallery, about and lookbook have viewport bounds. The look links directly to the blazer.
-- T3 · 48 separate product images, three panoramic layouts, responsive candidates in Hero.tsx and Next image sizes. See docs/assets.md.
+- T3 · Hero.tsx serves the portrait as AVIF with WebP fallback. Product.tsx loads each original directly when zoom opens. The 48 catalog photos and mobile portrait still need larger native sources. See [asset sizes](docs/assets.md).
 - T2 · Brand.tsx and icon.svg use local font outlines. Checkout accepts Persian and legacy coupon spellings.
 - T1 · Material roles in src/styles/tokens.css feed global.css, ui.css and the development showcase.

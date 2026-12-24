@@ -11,6 +11,7 @@ const content: Record<string, [string, string, React.ReactNode]> = {
     <div key="about" className="stack">
       <Image
         className="max-h-[68svh] object-cover" src="/images/studio-compact.webp"
+        loading="eager"
         width={1200}
         height={600}
         sizes="(min-width:900px) 840px,92vw"

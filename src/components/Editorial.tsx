@@ -42,16 +42,25 @@ export function Tile({
   title,
   href,
   image,
+  eager = false,
   sizes = "(max-width:699px) 46vw, 22vw",
 }: {
   title: string;
   href: string;
   image: string;
+  eager?: boolean;
   sizes?: string;
 }) {
   return (
     <Link prefetch={false} href={href} className="category">
-      <Image src={image} alt="" quality={90} fill sizes={sizes} />
+      <Image
+        src={image}
+        alt=""
+        quality={90}
+        fill
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+      />
       <span>
         {title}
         <ArrowLeft aria-hidden />

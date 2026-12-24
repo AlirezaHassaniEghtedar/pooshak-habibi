@@ -89,6 +89,7 @@ export function Cart({ mini = false }: { mini?: boolean }) {
               <Link href={"/product/" + item.slug} onClick={close}>
                 <Image
                   src={item.image}
+                  loading={index === 0 ? "eager" : "lazy"}
                   alt={item.name}
                   width={148}
                   height={185}

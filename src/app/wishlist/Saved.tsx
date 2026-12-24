@@ -7,7 +7,7 @@ export function Saved() {
   const { saved, ready } = useStore();
   if (!ready) return <Skeleton />;
   return saved.length ? (
-    <Products items={saved.map((slug) => getProduct(slug)!)} />
+    <Products aboveFold items={saved.map((slug) => getProduct(slug)!)} />
   ) : (
     <Empty title="هنوز لباسی ذخیره نکرده‌اید" />
   );

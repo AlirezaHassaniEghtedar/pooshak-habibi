@@ -36,6 +36,7 @@ export default function Lookbook() {
           <Image
             className={"lookbook-photo " + (i % 2 ? "md:order-2" : "")}
             src={products[items[0] - 1].image}
+            loading={i === 0 ? "eager" : "lazy"}
             width={800}
             height={1000} quality={90}
             alt={products[items[0] - 1].name}

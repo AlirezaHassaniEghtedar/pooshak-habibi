@@ -14,6 +14,7 @@ export default function Collections() {
       <div className="grid gap-5 mt-8 md:grid-cols-3">
         {collections.map((c) => (
           <Tile
+            eager
             sizes="(max-width:767px) 92vw,30vw"
             key={c.slug}
             title={c.title}

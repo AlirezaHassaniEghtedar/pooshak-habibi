@@ -9,7 +9,7 @@ try {
   const page = await browser.newPage({ baseURL });
   const sizes = {};
   for (const src of readdirSync("public/images").filter((n) =>
-    n.endsWith(".webp"),
+    /\.(avif|webp)$/.test(n),
   )) {
     const { width, height } = await sharp("public/images/" + src).metadata();
     sizes[src] = [width, height];
@@ -20,17 +20,17 @@ try {
   const products = [
     ...readFileSync("src/lib/catalog.ts", "utf8").matchAll(/slug: "([^"]+)"/g),
   ].map((m) => "/product/" + m[1]);
-  async function measure(route) {
+  async function measure(route, selector = "img") {
     for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({
         width,
         height: Math.max(720, Math.min(1050, width)),
       });
-      const images = await page.evaluate(async () => {
+      const images = await page.evaluate(async (selector) => {
         await new Promise((r) =>
           requestAnimationFrame(() => requestAnimationFrame(r)),
         );
-        return [...document.images].map((img, i) => {
+        return [...document.querySelectorAll(selector)].map((img, i) => {
           const rect = img.getBoundingClientRect(),
             url = new URL(img.currentSrc || img.src),
             src = (url.searchParams.get("url") || url.pathname)
@@ -38,7 +38,7 @@ try {
               .pop();
           return [i, src, Math.round(rect.width), Math.round(rect.height)];
         });
-      });
+      }, selector);
       for (const [i, file, w, h] of images)
         rows.push(
           [
@@ -99,6 +99,18 @@ try {
       await page.locator("main img").first().waitFor();
     await page.evaluate(() => document.fonts.ready);
     await measure(path);
+    if (!before && products.includes(path)) {
+      for (const [index, view] of ["product", "detail"].entries()) {
+        await page.locator(".thumbs button").nth(index).click();
+        if (index === 1) await measure(path + "#detail", ".main-photo img");
+        await page.locator(".main-photo").click();
+        const zoom = "dialog[open] .zoom img";
+        await page.locator(zoom).evaluate((img) => img.decode());
+        await measure(path + "#zoom-" + view, zoom);
+        await page.keyboard.press("Escape");
+        await page.locator("dialog[open]").waitFor({ state: "hidden" });
+      }
+    }
     if (path === "/")
       for (const i of [1, 2]) {
         await page.locator(".progress button").nth(i).click();

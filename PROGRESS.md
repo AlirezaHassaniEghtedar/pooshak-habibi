@@ -2,6 +2,17 @@
 
 Read newest first. [TASKS.md](TASKS.md) owns next actions, [DECISIONS.md](DECISIONS.md) records why and [PROJECT.md](PROJECT.md) maps the implementation. For each new checkpoint, record the date, scope, changed files, evidence, remaining issues and exact next step. Keep past test results dated.
 
+## 2026-12-24 · T3 image delivery
+
+Local commit `ad519f1` preserves the T1–T8 recovery on top of `7634f53`. No push. Further T3 work is local and unstaged. T9 has not started. Verified 309 local links and all 285 entries of the refreshed `.local/habibi-source.zip` against the working tree.
+
+- [Hero.tsx](src/components/Hero.tsx) now selects native or downsampled AVIF variants with matching WebP fallbacks. [Product.tsx](src/app/product/[slug]/Product.tsx) opens both original photos directly. [Source limits and encoding](docs/assets.md) and [generation record](docs/prompts.json) cover the unchanged 49 replacement needs.
+- [Image tests](tests/e2e/image-quality.spec.ts) passed on the preview, including keyboard zoom and fallback decoding. [Audit script](tests/audit-images.mjs) now covers each gallery detail and both zoom views. The historical baseline is unchanged.
+- [home.css](src/app/home.css) defers lower mobile sections. The first full preview suite detected unequal service heights. Excluded the grid and passed the unchanged test, then 25 tests in each environment. The 3,654-slot audit found 432 zoom slots limited by the original files at DPR 2.
+- Replaced conflicting handbag close-ups for products 3 and 21 and verified both via keyboard on the rebuilt preview. Adjusted above-fold loading for About, lookbook, collections, product grids, wishlist and cart. The image test waits for hydration before loading offscreen images.
+- [Final verification](docs/qa/README.md) · `pnpm typecheck` passed, `pnpm test` passed 27, `pnpm build` completed 57/57, `pnpm e2e` passed 25 on development and 25 on preview. `node tests/audit-images.mjs` measured 3,654 slots. [Mobile traces](docs/qa/t3-performance.csv) after the gallery changes had 1,075ms median home LCP, 292ms checkout and 0.00 load CLS. These are lab samples.
+- Resume T3 with the [49 native replacements](TASKS.md). The 48 catalog files and portrait remain below target. No upscaling. Check the p15.webp lazy-loading advisory again if it recurs. Physical devices, other browser engines and field performance remain unverified.
+
 ## 2026-12-24 · Handoff verification
 
 Corrected punctuation in PROGRESS.md and TASKS.md, checked the local references and refreshed `.local/habibi-source.zip` from the workspace. All 276 files matched the archive before preparing the local T1–T8 commit. The results below are from December 23. No application checks were repeated for documentation changes. The owner requested further T3 work only. See [the queue](TASKS.md) before resuming.

@@ -71,3 +71,9 @@ Anchor the desktop panel near the top to keep the text field in place while resu
 ## D17 · 2026-12-23 · T3 mobile delivery
 
 Keep the existing mobile master under D10. An 828px downsample covers common DPR 2 widths up to 414px while saving 60,166 bytes at 390px. An explicit preload experiment did not improve the [observed LCP](docs/qa/README.md), so the first image retains its eager, high-priority request and the other slides remain lazy. Revisit after new portrait photography or comparable performance profiling.
+
+## D18 · 2026-12-24 · T3 source fidelity and first paint
+
+Extend D10 and D17. Use matching AVIF and WebP candidates in the first mobile picture. The AVIF encodes were smaller with lower measured RGB error against the same source. Keep the other slides and the single eager request unchanged. The mobile page reserves space for lower sections and the footer while the browser lays out the banner. Keep the service grid in normal layout because deferring it produced unequal card heights in the RTL suite.
+
+Zoom opens the selected original only on demand. This preserves 1122px of detail where optimization previously delivered 960px on a 1× desktop. Keep the canvas scrollable and the [native replacement list](docs/assets.md) open. Update both format sets and intrinsic dimensions with approved higher-resolution originals. Repeat the [delivery checks](docs/qa/README.md) when the artwork or layout changes.

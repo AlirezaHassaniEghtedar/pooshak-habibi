@@ -38,7 +38,7 @@ Keep the latest handoff short. Link to detailed records in [docs](docs/) and upd
 - T6 · Use the contact landing anchor until social URLs are supplied.
 - T5 · Keep service prices derived from the checkout configuration.
 - T4 · Check photography bounds with framing.spec.ts before changing editorial layouts.
-- T3 · Never enlarge bitmaps to satisfy density checks. Measure the selected file and record master dimensions. Include the populated cart and order review. Preserve images-before.csv as historical evidence.
+- T3 · Never enlarge bitmaps to satisfy density checks. Measure the selected file and record master dimensions. Check both portrait formats, the populated cart, order review and both zoom views. Regenerate the mobile candidates together when replacing the portrait. Preserve images-before.csv as historical evidence.
 - T2 · Keep branding Persian in visible copy, metadata, icons and accessible names. Preserve technical identifiers.
 - T1 · Use semantic Material roles, test aliases and new text pairs and keep one offset focus ring. Preserve the generated Next sections.
 

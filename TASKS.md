@@ -2,9 +2,9 @@
 
 ## Current handoff
 
-Continue T3 only after the local T1–T8 commit. Preserve the existing design and guest flow. See the [original requirements](docs/codex-prompt-phase2.md), [checkpoint](PROGRESS.md) and [evidence](docs/qa/README.md).
+T3 only after local commit `ad519f1`. Preserve the existing design and guest flow. See the [original requirements](docs/codex-prompt-phase2.md), [checkpoint](PROGRESS.md) and [evidence](docs/qa/README.md).
 
-- **Open T3** · Replace the 48 product/detail originals and mobile.webp only with adequate native sources. See [sizes and measured limits](docs/assets.md). Recheck zoom, 390px DPR 3, 1440px DPR 2, the image suite, audit and comparable mobile timing. The 828px derivative saves bytes. Home LCP still exceeded the old 1,089ms sample.
+- **Open T3** · Resume with approved native photography for [the 49 undersized files](docs/assets.md). Check each original with Sharp before replacing it. Keep at least 1600 × 2000 for the 48 catalog views and 1440 × 2160 for the portrait. Regenerate mobile AVIF and WebP variants, update intrinsic dimensions and rerun the audit, both browser suites, DPR 3 phone and DPR 2 desktop visual checks and comparable traces. Close T3 only after source dimensions, visual fidelity, delivery and performance are verified. Never upscale.
 - **Next feature once authorized** · T9. Read the brief and inspect src/app/account/login/page.tsx, account.css and the login helpers before editing. Preserve next destinations, the explicit demo session, invalid-code behavior and the T7/T8 tests. Success requires the single-column login and six-digit code UI to work by keyboard, paste and localized input at 320–1920px. T9 has not started.
 
 ## Conditional future work

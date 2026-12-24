@@ -203,6 +203,27 @@
 .look p{line-height:2;max-width:34ch}
 .look .look-price{width:100%}
 @media (max-width: 699px) {
+  /* Let the portrait paint before laying out the lower shelves.
+     Reserve their approximate height until the browser measures each one. */
+  .categories ~ .section,
+  .categories ~ .campaign,
+  .categories ~ .story {
+    content-visibility: auto;
+    overflow-clip-margin: 8px;
+  }
+  .categories ~ .section {
+    contain-intrinsic-block-size: auto calc(110vw + 220px);
+  }
+  .categories ~ .look {
+    contain-intrinsic-block-size: auto calc(110vw + 340px);
+  }
+  .categories ~ .story {
+    contain-intrinsic-block-size: auto 840px;
+  }
+  main:has(> .hero) + .foot {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 960px;
+  }
   .look {
     grid-template-columns: 1fr;
     gap: 32px;

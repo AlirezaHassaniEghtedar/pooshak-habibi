@@ -48,11 +48,13 @@ export function Gallery({ item: p }: { item: Product }) {
             role="region"
             aria-label="تصویر بزرگ‌شده"
           >
-            <Image
+            {/* Load the original file on demand so zoom retains every available pixel. */}
+            <img
               src={images[current]}
-              width={1600} height={2000}
+              width={1122}
+              height={1402}
+              decoding="async"
               alt={labels[current]}
-              sizes="(min-width:920px) 880px, 800px" quality={90}
             />
           </div>
         </Dialog>

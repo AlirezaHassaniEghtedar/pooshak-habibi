@@ -11,7 +11,7 @@ export function Products({
   return (
     <div className="product-grid">
       {items.map((item, i) => (
-        <ProductTile eager={aboveFold && i < 3} item={item} key={item.id}>
+        <ProductTile eager={aboveFold && i < 4} item={item} key={item.id}>
           <Favorite slug={item.slug} name={item.name} />
         </ProductTile>
       ))}

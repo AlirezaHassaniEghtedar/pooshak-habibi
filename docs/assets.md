@@ -19,11 +19,32 @@ Sharp assembled each wide layout from two separate 1010 × 1400 native crops and
 | 13–18 | wool coat, black blazer, belt, jeans, cable sweater, bomber |
 | 19–24 | beige trench, white shirt, tote, pleated skirt, cardigan, cream scarf |
 
+## 2026-12-24 · Mobile, zoom and product details
+
+Reviewed the 24 product and detail pairs together. Two close-ups showed conflicting bag construction. The [brown bag](../public/images/p3.webp) now has a [rounded flap detail](../public/images/detail3.webp) in place of an open top. The [black tote](../public/images/p21.webp) now has a [side seam detail](../public/images/detail21.webp) in place of a rectangular tab that disagreed with the tapered handle attachments. Generated each separately using its own product as reference. Both new images are native 1122 × 1402 encoded at WebP quality 91, without resizing. These illustrations still require review against real merchandise.
+
+The [new portrait attempt](prompts.json) returned 1024 × 1536 and was rejected. The archived individual fashion photos also stop at 1122 × 1402. No files were enlarged. The replacement list remains **p1.webp through p24.webp and detail1.webp through detail24.webp** at native 1600 × 2000 or higher, and **mobile.webp** at native 1440 × 2160 or higher.
+
+The first [campaign](../src/components/Hero.tsx) now offers AVIF first on phones. Sharp encoded the same original lossless portrait using width only, `withoutEnlargement`, effort 6 and 4:2:0 chroma. Existing WebP files remain the fallback. PSNR compares 8-bit RGB against the original PNG resized to each width, in dB. It measures encoding error only.
+
+| Width | AVIF quality | WebP bytes | AVIF bytes | WebP / AVIF PSNR |
+| --- | --- | --- | --- | --- |
+| [480](../public/images/mobile-480.avif) | 70 | 68,614 | 36,596 | 38.33 / 38.70 |
+| [768](../public/images/mobile-768.avif) | 64 | 137,974 | 70,145 | 37.83 / 38.55 |
+| [828](../public/images/mobile-828.avif) | 64 | 102,832 | 80,144 | 36.92 / 38.77 |
+| [1024](../public/images/mobile.avif) | 62 | 162,998 | 107,550 | 38.57 / 38.68 |
+
+The [gallery](../src/app/product/[slug]/Product.tsx) opens the selected file directly on demand. At 1440px DPR 1 the blazer and its detail previously decoded at 960 × 1200. Both now decode at 1122 × 1402 at DPR 1, 2 and 3. The 720–832px zoom canvas needs 1440–1664 source pixels for full 2× coverage. Prefer 1664 × 2080 or greater for 4:5 replacements to cover the widest zoom. The original 1600 × 2000 minimum still applies.
+
+The [current audit](qa/images-after.csv) includes 3,222 standard slots and 432 zoom slots. It measures layout at DPR 1. Widths use the local file named in each row. On the nine automated routes [the browser tests](../tests/e2e/image-quality.spec.ts) independently decode the actual delivered resources at DPR 1 and 2. They also verify all four mobile AVIF and WebP sizes, the one initial portrait request and full-file keyboard zoom. [Timing and visual evidence](qa/README.md) cover the separate DPR 3 phone check.
+
+When the larger portrait arrives, generate both candidate sets from the approved master. Update the full-width descriptor and include a candidate at the new native width in `mobileSrcSet`. Update the density cases in the image test and rerun the audit. For product replacements, check the selected file and the intrinsic width and height attributes of the zoom image together.
+
 ## 2026-12-23 · Delivery check
 
 For the 390px DPR 2 case, [Hero](../src/components/Hero.tsx) offers [mobile-828.webp](../public/images/mobile-828.webp). Sharp downsized the original with width 828 and withoutEnlargement, then encoded WebP at quality 88 and effort 6. Chrome selected 102,832 bytes instead of the 162,998-byte master. The original portrait and its other candidates are unchanged. [Timing results](qa/README.md) still leave the historical homepage LCP target open.
 
-The [baseline](qa/images-before.csv) contains 3,075 image slots. The [production repeat audit](qa/images-after.csv) contains 3,006 across 46 routes and states at nine widths. It includes the checkout review, which contains the thumbnail, and waits for populated cart and wishlist content. The baseline includes hidden elements and a different mix of states. At DPR 1 the count of nonzero-width slots with fewer than 95% of the displayed pixels fell from 126 of 2,984 to 0 of 3,006. The CSV columns named masterWidth and masterHeight describe the local file named in that row, which can be a smaller picture candidate. The table above lists the full originals. Do not infer DPR 2 delivery by doubling DPR 1 measurements.
+The [baseline](qa/images-before.csv) contains 3,075 image slots. The production repeat audit at `ad519f1` contained 3,006 across 46 routes and states at nine widths. It included the checkout review thumbnail and waited for populated cart and wishlist content. The baseline includes hidden elements and a different mix of states. At DPR 1 the count of nonzero-width slots with fewer than 95% of the displayed pixels fell from 126 of 2,984 to 0 of 3,006. The CSV columns named masterWidth and masterHeight describe the local file named in that row, which can be a smaller picture candidate. The table above lists the full originals. Do not infer DPR 2 delivery by doubling DPR 1 measurements.
 
 Both [production browser checks](../tests/e2e/image-quality.spec.ts) passed across nine routes and nine widths, including the cart and populated order review. Each decodes the selected resource at the tested density. These results cover rendered widths with a 5% tolerance. They do not certify zoom, every crop, DPR 3 or the larger source targets. The 49 replacements above remain open. No bitmap was enlarged in this pass.
 

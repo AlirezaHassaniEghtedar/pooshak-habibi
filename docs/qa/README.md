@@ -1,5 +1,43 @@
 # Local verification
 
+## 24 December 2026 · T3 delivery
+
+| Final local check | Result |
+| --- | --- |
+| `pnpm typecheck` and `pnpm test` | Strict TypeScript passed and 27 tests passed in seven files |
+| `pnpm build` | Built 57/57 static tasks |
+| `pnpm e2e --output=.local/t3-release-dev-results` | 25 passed in 3.0m on port 3000 |
+| `pnpm e2e --output=.local/t3-release-prod-results` | 25 passed in 1.8m with TEST_BASE_URL=http://127.0.0.1:3100 and TEST_PRODUCTION=1 |
+| `node tests/audit-images.mjs` | 3,654 slots on the production preview with the same TEST_BASE_URL |
+
+Both Chromium suites include guest shopping, tracking, tab sessions, logout, search, Persian RTL, framing and image delivery. The final development run logged no hydration or lazy LCP warnings. Playwright MCP confirmed all three collection tiles decoded eagerly at 390px and 1440px. Both test servers were stopped. The timing measurements below predate the final change to the collection index only.
+
+The [image audit](images-after.csv) includes 24 product pages with both gallery views and zoom, plus the existing pages, cart, wishlist, bag, order review and alternate banners. At nine widths the 118 routes and states account for 3,654 measurements. All 3,222 regular slots met the framing bounds and the DPR 1 width check. All 432 scrollable zoom views served their original files. Each still falls short of full DPR 2 coverage. [Source sizes and outstanding replacements](../assets.md).
+
+Playwright MCP captured the [390px DPR 3 portrait](t3-hero-390.jpg), [1440px DPR 2 banner](t3-hero-1440.jpg) and blazer detail at [390px DPR 3](t3-zoom-390.jpg) and [1440px DPR 2](t3-zoom-1440.jpg). The detail retained visible weave and the crop preserved the Persian heading. These checks do not establish pixel-perfect DPR 3 delivery. Scrolling through the sections at 320, 390, 430 and 699px preserved RTL and a 3px focus outline when tabbing from the story into the service cards. Small text shifts under 0.001 were observed during that scroll check.
+
+An initial preview run failed equal service height by 22px with the grid deferred. Keeping the grid in normal layout fixed it. The original [responsive assertions](../../tests/e2e/responsive.spec.ts) are unchanged. On development, forcing image loads during hydration caused a React attribute mismatch. The [delivery test](../../tests/e2e/image-quality.spec.ts) now waits for the header to hydrate first.
+
+Playwright MCP also checked the new [bag](../../public/images/detail3.webp) and [tote](../../public/images/detail21.webp) details in the rebuilt preview at both densities. Each zoom returned 1122 × 1402 and Escape restored focus to its trigger. On the 390px preview the first lookbook photo, about photo and first collection tile were the observed LCP elements and now load eagerly. The listing grid uses eager loading for its first four cards only when marked above the fold. The first cart line also loads eagerly.
+
+During the development viewport sweep Next.js flagged p12.webp and p15.webp as lazy LCP candidates. A direct desktop visit confirmed the second tile, p12.webp, as LCP on /collections. The three tiles share a row on desktop and now load eagerly at all widths. The lower p15.webp card remained lazy. It was not the observed LCP on direct 390px or 1440px visits to /category/men or /collections/earth. Recheck with field data if available.
+
+### Timing evidence
+
+Chrome DevTools MCP on the local production preview with the browser cache bypassed. [Per-run data](t3-performance.csv) includes all repeats below. Mobile home used 390 × 844 at DPR 2, Fast 4G and 4× CPU slowdown. Checkout used the same viewport and one demo item without throttling. Desktop used 1440 × 900 at DPR 1 without throttling. Recorded load CLS was 0.00 throughout.
+
+| Local run | LCP in ms | Median in ms | Prior single observation |
+| --- | --- | --- | --- |
+| Mobile home at ad519f1 | 1156 / 1213 / 1184 | 1184 | [1089](performance.txt) |
+| Mobile home with AVIF only | 1221 / 1217 / 1226 | 1221 | 1089 |
+| Mobile home after mobile layout adjustment | 1065 / 1037 / 1110 | 1065 | 1089 |
+| Desktop home after mobile layout adjustment | 243 / 160 / 192 / 240 / 164 / 163 / 161 | 164 | [173](performance.txt) |
+| Populated checkout after mobile layout adjustment | 295 / 255 / 282 | 282 | [451](checkout-trace.txt) |
+| Mobile home after the gallery and eager-loading changes | 1055 / 1103 / 1075 | 1075 | 1089 |
+| Populated checkout after those changes | 259 / 297 / 292 | 292 | 451 |
+
+The first three desktop runs varied from 160 to 243ms, so four additional samples are included. The last two rows are a separate repeat on the rebuilt preview, marked `release` in the CSV. Mobile hero transfer fell from 102,832 to 80,144 bytes at DPR 2. Smaller files alone did not reduce LCP. Medians are below the historical samples after layout work, although some individual home loads were slower. Local runs cannot establish field performance.
+
 ## 23 December 2026 · Phase 2 recovery
 
 | Final local check | Result |

@@ -30,6 +30,12 @@ const slides = [
     href: "/category/men",
   },
 ];
+function mobileSrcSet(format: "avif" | "webp") {
+  return [480, 768, 828, 1024]
+    .map((w) => `/images/mobile${w === 1024 ? "" : "-" + w}.${format} ${w}w`)
+    .join(", ");
+}
+
 export function CampaignImage({
   src,
   alt,
@@ -40,14 +46,20 @@ export function CampaignImage({
   first?: boolean;
 }) {
   const key = src.slice(0, -5);
-  const portrait = first
-    ? "/images/mobile-480.webp 480w, /images/mobile-768.webp 768w, /images/mobile-828.webp 828w, /images/mobile.webp 1024w"
-    : key + "-compact.webp";
+  const portrait = first ? mobileSrcSet("webp") : key + "-compact.webp";
   const landscape = [1280, 1920, 2880, 3840]
     .map((w) => (w === 3840 ? src : key + "-" + w + ".webp") + " " + w + "w")
     .join(", ");
   return (
     <picture>
+      {first && (
+        <source
+          type="image/avif"
+          media="(max-width:699px)"
+          sizes="100vw"
+          srcSet={mobileSrcSet("avif")}
+        />
+      )}
       <source media="(max-width:699px)" sizes="100vw" srcSet={portrait} />
       <img
         src={src}
