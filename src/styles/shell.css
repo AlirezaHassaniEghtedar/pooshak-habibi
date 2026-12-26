@@ -206,7 +206,7 @@
 .foot-note {
   border-top: 1px solid color-mix(in srgb, var(--white) 25%, transparent);
   margin-top: 48px;
-  padding: 24px 0;
+  padding-block: 24px;
   font-size: var(--caption);
   color: var(--sand);
 }

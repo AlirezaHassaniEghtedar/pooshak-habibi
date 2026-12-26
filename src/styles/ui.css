@@ -149,7 +149,7 @@ details[open] summary svg {
   font-size: var(--small);
   line-height: 2.1;
 }
-body:has(dialog[open]) {
+body:has(dialog:modal) {
   overflow: hidden;
 }
 dialog {
@@ -341,3 +341,10 @@ dialog.left {
 :is(.icon,.state):enabled:hover, a.state:hover {background-color:var(--state-hover)}
 .state:focus-visible {background-color:var(--state-focus)}
 :is(.icon,.state):enabled:active,a.state:active {background-color:var(--state-pressed)}
+
+
+.verification {min-width:0;width:min(100%,380px);font-size:var(--small)}
+.verification > div {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.6vw,12px);margin-block:10px 4px}
+.verification .input {padding:4px;text-align:center;font:600 var(--h4) var(--latin);border-radius:var(--shape-sm)}
+.verification [aria-invalid=true]{border-color:var(--error)}
+.verification input:focus {background:var(--primary-container);color:var(--on-primary-container)}

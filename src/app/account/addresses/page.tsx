@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { customerAutocomplete } from "@/lib/checkout";
 import { Button, Field } from "@/components/ui";
 import { Dialog } from "@/components/controls";
 import { useStore } from "@/components/Store";
@@ -28,24 +29,26 @@ function Editor({
         className="stack"
         onSubmit={handleSubmit(submit)}
         noValidate
-        autoComplete="off"
       >
         <p className="muted text-sm">یک نشانی ساختگی وارد کنید.</p>
         <Field
           label="استان"
           {...register("province")}
+          autoComplete={customerAutocomplete.province}
           error={errors.province?.message}
           required
         />
         <Field
           label="شهر"
           {...register("city")}
+          autoComplete={customerAutocomplete.city}
           error={errors.city?.message}
           required
         />
         <Field
           label="نشانی کامل"
           {...register("address")}
+          autoComplete={customerAutocomplete.address}
           error={errors.address?.message}
           required
         />
@@ -54,6 +57,7 @@ function Editor({
           dir="ltr"
           inputMode="numeric"
           {...register("postal")}
+          autoComplete={customerAutocomplete.postal}
           error={errors.postal?.message}
           required
         />
@@ -80,7 +84,7 @@ export default function Addresses() {
     <>
       {!addresses.length && <p>هنوز نشانی ثبت نکرده‌اید.</p>}
       {addresses.map((a, i) => (
-        <article key={i} className="account-entry">
+        <article key={i} className="account-entry address-card">
           <h2>
             {a.province}، {a.city}
           </h2>

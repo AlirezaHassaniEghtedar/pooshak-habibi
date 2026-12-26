@@ -132,3 +132,45 @@ test("Persian RTL pages fit all target widths", async ({ page }) => {
   }
   expect(issues).toEqual([]);
 });
+
+test("login code and the open support panel reflow without losing keyboard access", async ({
+  page,
+}) => {
+  await page.goto("/account/login");
+  await page.locator("#phone").fill("۰۹۰۰۰۰۰۰۰۰۰");
+  await page.locator("#phone").press("Enter");
+  const fields = page.locator(".verification input");
+  await expect(fields).toHaveCount(6);
+  const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 720 });
+    const r = await fields.evaluateAll((nodes) =>
+      nodes.map((node) => node.getBoundingClientRect()),
+    );
+    expect(r[0].left).toBeGreaterThanOrEqual(0);
+    expect(r[5].right).toBeLessThanOrEqual(width);
+    for (let i = 1; i < 6; i++)
+      expect(r[i].left).toBeGreaterThan(r[i - 1].right);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - innerWidth,
+      ),
+    ).toBeLessThanOrEqual(0);
+  }
+  const launch = page.locator(".support-launch");
+  await launch.click();
+  const panel = page.locator(".support-panel");
+  const input = panel.getByRole("textbox");
+  await input.fill("سایز");
+  for (const width of [375, 1024, 320]) {
+    await page.setViewportSize({ width, height: 720 });
+    await expect
+      .poll(() => panel.evaluate((el) => el.matches(":modal")))
+      .toBe(width < 700);
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue("سایز");
+  }
+  await page.keyboard.press("Escape");
+  await expect(launch).toBeFocused();
+  await expect(page.locator("body")).not.toContainText(/habibi/i);
+});

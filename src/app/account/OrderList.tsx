@@ -24,37 +24,45 @@ export function OrderList({ orders }: { orders: Order[] }) {
   if (!orders.length)
     return <Empty title="هنوز سفارشی در این مرورگر ثبت نشده است" />;
   return (
-    <div>
-      {orders.map((order) => {
-        const item = getProduct(order.lines[0].slug);
-        return (
-          <article key={order.id} className="account-entry account-order">
-            {item && (
-              <Image width={80} height={100} alt={item.name} src={item.image} />
-            )}
-            <div className="spread">
-              <OrderInfo order={order} />
-              <div>
-                <p>{toman(order.total)}</p>
-                <div className="row">
-                  <Link
-                    className="text-link"
-                    href={"/account/orders/" + order.id}
-                  >
-                    جزئیات سفارش
-                  </Link>
-                  <Link
-                    className="text-link"
-                    href={"/account/tracking?id=" + order.id}
-                  >
-                    پیگیری
-                  </Link>
-                </div>
-              </div>
+    <div className="stack">
+      {orders.map((order, index) => (
+        <article className="order-card" key={order.id}>
+          <div className="spread">
+            <OrderInfo order={order} />
+            <span className="order-badge">سفارش ثبت شد</span>
+          </div>
+          <div className="order-photos">
+            {order.lines.map((line, i) => {
+              const item = getProduct(line.slug);
+              return item ? (
+                <Image
+                  key={i}
+                  src={item.image}
+                  alt={item.name}
+                  width={80}
+                  height={100}
+                  quality={90}
+                  loading={index === 0 && i === 0 ? "eager" : "lazy"}
+                />
+              ) : null;
+            })}
+          </div>
+          <div className="spread">
+            <strong>{toman(order.total)}</strong>
+            <div className="row">
+              <Link className="text-link" href={"/account/orders/" + order.id}>
+                جزئیات سفارش
+              </Link>
+              <Link
+                className="text-link"
+                href={"/account/tracking?id=" + order.id}
+              >
+                پیگیری
+              </Link>
             </div>
-          </article>
-        );
-      })}
+          </div>
+        </article>
+      ))}
     </div>
   );
 }

@@ -10,7 +10,7 @@ Local illustrative fashion photography. The built-in ImageGen tool generated ind
 | studio.webp | 1774 × 887 | 3840 × 1400 | earth/courtyard over a tiled olive wall |
 | mobile.webp | 1024 × 1536 | 1024 × 1536 | kept native portrait and added 480, 768 and 828 variants |
 
-Sharp assembled each wide layout from two separate 1010 × 1400 native crops and a generated background texture, then encoded WebP 90 versions at 1280, 1920, 2880 and 3840. Compact photos retain the previous dedicated scenes. No bitmap was enlarged. Generated outputs for 4:5 were below the requested 1600 × 2000. Replace **all p1 through p24 and detail1 through detail24** with approved SKU photography at that size or higher, plus **mobile.webp** at 1440 × 2160. The zoom and DPR3 may be limited by those originals. Illustrations cover one color and are not evidence of actual fabric, cut, stitching or fit. See [catalog](../src/lib/catalog.ts). The proposed mark and favicon are Estedad Black outlines.
+Sharp assembled each wide layout from two separate 1010 × 1400 native crops and a generated background texture, then encoded WebP 90 versions at 1280, 1920, 2160, 2880 and 3840. Compact photos retain the previous dedicated scenes. No bitmap was enlarged. Generated outputs for 4:5 were below the requested 1600 × 2000. Replace **all p1 through p24 and detail1 through detail24** with approved SKU photography at that size or higher, plus **mobile.webp** at 1440 × 2160. The zoom and DPR3 may be limited by those originals. Illustrations cover one color and are not evidence of actual fabric, cut, stitching or fit. See [catalog](../src/lib/catalog.ts). The proposed mark and favicon are Estedad Black outlines.
 
 | Product numbers | Products in numerical order |
 | --- | --- |
@@ -18,6 +18,21 @@ Sharp assembled each wide layout from two separate 1010 × 1400 native crops and
 | 7–12 | knit polo, striped shirt, pleated trousers, silk scarf, navy tee, utility jacket |
 | 13–18 | wool coat, black blazer, belt, jeans, cable sweater, bomber |
 | 19–24 | beige trench, white shirt, tote, pleated skirt, cardigan, cream scarf |
+
+## 26 December 2026 · Cropped banners
+
+The [2× delivery measurements](qa/cover-density.csv) compare both source axes against the full-width CSS frame. Coverage is the smaller of decoded width divided by frame width and decoded height divided by frame height, divided by DPR and rounded to a percentage. The [hero component](../src/components/Hero.tsx) accounts for the minimum frame height when selecting a file. The tablet files [hero](../public/images/hero-2160.webp), [studio](../public/images/studio-2160.webp) and [knitwear](../public/images/knit-hero-2160.webp) are 2160 × 788 downsampled from 3840 × 1400 using Sharp with withoutEnlargement, WebP 90 and effort 6. Their sizes are 249,592, 404,972 and 377,162 bytes respectively.
+
+The [new blazer attempt](prompts.json) returned 1122 × 1402. Keep the 49 master replacements listed below. Two additional compact crops are outside the 52-file master audit. At 390 × 844 and DPR 2, [studio-compact.webp](../public/images/studio-compact.webp) and [knit-hero-compact.webp](../public/images/knit-hero-compact.webp) cover 77% and 70% of the required height. Preserve their approved compositions until matching native scenes are available. Aim for at least 1700px native height for the tallest 850px test frame at 2×. Preserve the knitwear landscape ratio and focal point. The current portrait also reaches only 75% width at 699 × 1134 and DPR 2. Never enlarge these bitmaps.
+
+
+## Checking replacement photographs
+
+The [original file inventory](qa/image-sources.csv) lists the current dimensions, minimums and result for each of 52 files. On Node 24.19 run `node tests/audit-image-sources.mjs` from the repository root. The [check](../tests/audit-image-sources.mjs) reads the WebP headers with Sharp, accounts for orientation and allows one pixel of portrait ratio rounding. It exits 1 while any file is missing, unreadable, in the wrong format or outside the dimensions. Wide banners have a width target only.
+
+The same command also checks the [two compact scenes](qa/compact-sources.csv). Both need at least 1398 × 1700 source pixels to cover the widest and tallest phone frame at 2×. The knitwear landscape also needs a width greater than twice its height, as in the [route test](../tests/e2e/routes.spec.ts). Review the original composition and focal points manually.
+
+To review a partial batch before changing the site, run `node tests/audit-image-sources.mjs <directory>`. Use the final filenames. Only recognized originals and compact scenes in that directory are checked, and an empty match is an error. A successful batch result covers that batch alone. Confirm the sources have genuine native detail, matching construction, approved framing and no enlargement. Headers cannot establish those facts. After replacing images, run `node tests/audit-image-sources.mjs --write` to refresh both inventories.
 
 ## 2026-12-24 · Mobile, zoom and product details
 
@@ -36,7 +51,9 @@ The first [campaign](../src/components/Hero.tsx) now offers AVIF first on phones
 
 The [gallery](../src/app/product/[slug]/Product.tsx) opens the selected file directly on demand. At 1440px DPR 1 the blazer and its detail previously decoded at 960 × 1200. Both now decode at 1122 × 1402 at DPR 1, 2 and 3. The 720–832px zoom canvas needs 1440–1664 source pixels for full 2× coverage. Prefer 1664 × 2080 or greater for 4:5 replacements to cover the widest zoom. The original 1600 × 2000 minimum still applies.
 
-The [current audit](qa/images-after.csv) includes 3,222 standard slots and 432 zoom slots. It measures layout at DPR 1. Widths use the local file named in each row. On the nine automated routes [the browser tests](../tests/e2e/image-quality.spec.ts) independently decode the actual delivered resources at DPR 1 and 2. They also verify all four mobile AVIF and WebP sizes, the one initial portrait request and full-file keyboard zoom. [Timing and visual evidence](qa/README.md) cover the separate DPR 3 phone check.
+The [24 December delivery audit](qa/images-after.csv) includes 3,267 standard slots and 432 zoom slots across 121 routes and states at nine widths. All 3,699 met the 95% width threshold at DPR 1. All 432 zoom views still lack the full width for DPR 2. The final pass includes a populated account overview, orders, receipt and three support results. Login no longer has a photo. The outerwear tile now uses the existing [wool coat](../public/images/p13.webp) in place of the sweater. These layout changes used the same original files. The historical baseline is unchanged.
+
+The audit measures layout at DPR 1. Widths use the local file named in each row. On the nine automated routes [the browser tests](../tests/e2e/image-quality.spec.ts) independently decode the actual delivered resources at DPR 1 and 2. They also verify all four mobile AVIF and WebP sizes, the one initial portrait request and full-file keyboard zoom. [Timing and visual evidence](qa/README.md) cover the separate DPR 3 phone check.
 
 When the larger portrait arrives, generate both candidate sets from the approved master. Update the full-width descriptor and include a candidate at the new native width in `mobileSrcSet`. Update the density cases in the image test and rerun the audit. For product replacements, check the selected file and the intrinsic width and height attributes of the zoom image together.
 

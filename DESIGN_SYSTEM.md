@@ -37,6 +37,13 @@ Set Persian content in RTL with normal letter spacing, correct نیم‌فاصل
 Review at 390, 768 and 1440px after visible changes. The [responsive suite](tests/e2e/responsive.spec.ts) also covers 320, 375, 430, 1024, 1280 and 1920px. Check RTL order, overflow, image framing, focus, keyboard actions, disabled variants, reduced motion and Persian copy. [Contrast tests](tests/contrast.test.ts) cover selected token pairs. Inspect text over photography separately. Record updated evidence in [visual QA](docs/qa/README.md) and [progress](PROGRESS.md).
 
 ## Phase 2
+- T3 · Match the source hint to the cover crop. Tall phones need at least two thirds of the hero height in portrait width. Tablet campaigns can use the 2160 × 788 WebP files to cover the 386px frame at 2×.
+- T14 · Keep horizontal space for the floating controls at the inline end of the wide footer. The note uses block padding so shorthand declarations cannot reset that space. Menu and shopping controls wait for the client store before accepting input.
+- T13 · Keep بالاتنه and کت و پالتو in every category link. Use a coat for the outerwear tile, with one canonical label per route.
+- T12 · The olive chat action shares the return stack. A 380 × 540 nonmodal panel becomes a full-screen native modal through 699px. Use the shared Persian mark, timestamped bubbles and follow-up actions.
+- T11 · A 44–56px logical end stack respects safe areas, fixed buying controls and toast space. The return action appears at one viewport or 600px, whichever comes first.
+- T10 · Use a sidebar from 768px, horizontal account tabs below and compact linked overview cards. Reuse the tracking timeline for order details.
+- T9 · Center the single login surface under the Persian mark. Show the current step, the demo code and six numeric cells. Resend waits 30 seconds.
 - T8 · [Search](src/styles/search.css) uses a 720px maximum centered panel with a fixed top inset. Below 700px it fills the dynamic viewport. The query stays above the scrolling results. The combobox owns one offset focus ring on its container. Arrow keys move the active descendant, Enter opens the selected product or submits the term, and Escape dismisses the dialog. See the real search and menu controls in the development showcase.
 - T8 · The account popover opens under the sticky header. Arrow keys wrap and Home/End jump. Escape returns focus and Tab exits. Below 430px the two menus retain the saved-items link in place of the separate heart.
 - T7 · Public tracking shows the same status timeline, lines and total without account chrome. Isolate the order number LTR and keep Persian validation next to the field.

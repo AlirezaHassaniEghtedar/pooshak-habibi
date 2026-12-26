@@ -77,3 +77,37 @@ Keep the existing mobile master under D10. An 828px downsample covers common DPR
 Extend D10 and D17. Use matching AVIF and WebP candidates in the first mobile picture. The AVIF encodes were smaller with lower measured RGB error against the same source. Keep the other slides and the single eager request unchanged. The mobile page reserves space for lower sections and the footer while the browser lays out the banner. Keep the service grid in normal layout because deferring it produced unequal card heights in the RTL suite.
 
 Zoom opens the selected original only on demand. This preserves 1122px of detail where optimization previously delivered 960px on a 1× desktop. Keep the canvas scrollable and the [native replacement list](docs/assets.md) open. Update both format sets and intrinsic dimensions with approved higher-resolution originals. Repeat the [delivery checks](docs/qa/README.md) when the artwork or layout changes.
+
+## D19 · 2026-12-24 · T9 · Two-step login
+
+Keep the original account guard as the sole redirect owner. Six real fields accept pasted and autofilled codes through the first field, with explicit submit to prevent accidental sign-in. The countdown uses a deadline so background tabs stay accurate. The simulation sends no SMS.
+
+## D20 · 2026-12-24 · T10 · Account overview and receipts
+
+Share the demo status and timeline with tracking. Show receipts from this browser, independent of account identity, under D04. Keep account data in the tab and use the existing wishlist store for counts.
+
+## D21 · 2026-12-24 · T11 · Back to top
+
+Use one floating group on the RTL inline end. Scroll smoothly unless reduced motion is requested and restore focus without scrolling the sticky header over content.
+
+## D22 · 2026-12-24 · T12 · Local support chat
+
+Restore topic labels, product identifiers and timestamps instead of storing verbatim free text. Recompute local answers when reopening a tab session. A prior tracking query must be entered again after reload. Display no receipt details beyond the simulated state and local tracking link. The desktop panel allows browsing while mobile uses native modal focus containment.
+
+## D23 · 2026-12-24 · T13 · Consistent category labels and autofill
+
+Prefer the catalog labels because tops include more than shirts. Use the existing wool coat for the outerwear tile to match the linked merchandise. Keep browser autofill available without writing recipient fields to orders.
+
+## D24 · 2026-12-24 · T14 · Delivery verification
+
+Enable header actions once the store is ready so a click immediately after reload opens the requested panel. Reserve footer space for the floating controls and verify hit targets across the 480px breakpoint. Keep the lower belt tile lazy while direct production checks identify earlier tiles as LCP. Revisit with field evidence. Assess native resolution separately from browser delivery under D10 and D18.
+
+## D25 · 2026-12-26 · Support topics and cropped images
+
+Match a receipt ID or explicit tracking request first. A generic mention of an order must still allow a shipping, returns, discount or human support question.
+
+Extend D18. Select the portrait against the cropped height as well as the visible width. Add a 2160px intermediate size for the wide slides and campaign so a 2× tablet can cover the frame without a 2880px download. Preserve the two compact compositions until higher native sources are available. Track their limits separately from original-file minimums.
+
+## D26 · 2026-12-26 · T3 replacement batches
+
+Check both independently composed compact scenes alongside the originals so a single passing master cannot conceal a failed compact replacement. Report the two scenes separately to keep the 52-file inventory comparable. The compact targets derive from the 699 × 850 frame at DPR 2. The knitwear scene must also retain its landscape proportion under the existing route test.

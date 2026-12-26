@@ -54,6 +54,19 @@ try {
         );
     }
   }
+  async function reviewOrder() {
+    for (const [id, v] of Object.entries({
+      name: "مشتری نمونه",
+      phone: "۰۹۰۰۰۰۰۰۰۰۰",
+      province: "تهران",
+      city: "تهران",
+      postal: "۱۲۳۴۵۶۷۸۹۰",
+      address: "خیابان نمونه، پلاک آزمایشی",
+    }))
+      await page.locator("#" + id).fill(v);
+    await page.locator(".checkout-form .btn").click();
+    await page.locator(".review-item img").waitFor();
+  }
   await page.goto("/product/linen-blazer");
   await page.getByRole("button", { name: "M", exact: true }).click();
   await page.locator(".buy-actions .icon").click();
@@ -83,17 +96,7 @@ try {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await page.locator("h1").first().waitFor();
     if (!before && path === "/checkout") {
-      for (const [id, v] of Object.entries({
-        name: "مشتری نمونه",
-        phone: "۰۹۰۰۰۰۰۰۰۰۰",
-        province: "تهران",
-        city: "تهران",
-        postal: "۱۲۳۴۵۶۷۸۹۰",
-        address: "خیابان نمونه، پلاک آزمایشی",
-      }))
-        await page.locator("#" + id).fill(v);
-      await page.locator(".checkout-form .btn").click();
-      await page.locator(".review-item img").waitFor();
+      await reviewOrder();
     }
     if (!before && (path === "/cart" || path === "/wishlist"))
       await page.locator("main img").first().waitFor();
@@ -117,8 +120,34 @@ try {
         await page.locator(".hero.slide" + i).waitFor();
         await measure("slide" + i);
       }
-    writeFileSync(output, rows.join("\n") + "\n");
   }
+  if (!before) {
+    // Use the same local guest purchase and explicit login as a real visitor.
+    await page.goto("/checkout");
+    await reviewOrder();
+    await page.getByText("پرداخت آزمایشی و ثبت سفارش").click();
+    await page.waitForURL("**/confirmation/**");
+    await page.goto("/account/login");
+    await page.locator("#phone").fill("09000000000");
+    await page.locator("#phone").press("Enter");
+    await page.locator("#code").fill("۱۲۳۴۵۶");
+    await page.locator("#code-5").press("Enter");
+    await page.locator(".order-photos img").first().waitFor();
+    await measure("/account");
+    await page.goto("/account/orders");
+    await page.locator(".order-photos img").first().waitFor();
+    await measure("/account/orders");
+    await page.locator(".order-card a").first().click();
+    await page.locator(".account-order img").first().waitFor();
+    await measure("/account/orders/[id]");
+    await page.locator(".support-launch").click();
+    const input = page.locator(".support-panel input");
+    await input.fill("شلوار");
+    await input.press("Enter");
+    await page.locator(".chat-product img").first().waitFor();
+    await measure("support-products", ".chat-product img");
+  }
+  writeFileSync(output, rows.join("\n") + "\n");
   console.log(output, rows.length - 1, products.length);
 } finally {
   await browser.close();

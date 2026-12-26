@@ -30,6 +30,12 @@ const slides = [
     href: "/category/men",
   },
 ];
+// With object-fit: cover, tall frames draw more pixels than the visible width.
+// Two thirds of the phone hero height, capped at 75svh in home.css.
+const portraitSizes = "max(100vw, min(50svh, clamp(352px, 45.34svh, 433.34px)))";
+// The 3840:1400 artwork must also cover the taller 386px campaign (max 82svh).
+const wideSizes = "max(100vw, min(225svh, 1060px))";
+
 function mobileSrcSet(format: "avif" | "webp") {
   return [480, 768, 828, 1024]
     .map((w) => `/images/mobile${w === 1024 ? "" : "-" + w}.${format} ${w}w`)
@@ -47,7 +53,7 @@ export function CampaignImage({
 }) {
   const key = src.slice(0, -5);
   const portrait = first ? mobileSrcSet("webp") : key + "-compact.webp";
-  const landscape = [1280, 1920, 2880, 3840]
+  const landscape = [1280, 1920, 2160, 2880, 3840]
     .map((w) => (w === 3840 ? src : key + "-" + w + ".webp") + " " + w + "w")
     .join(", ");
   return (
@@ -56,15 +62,19 @@ export function CampaignImage({
         <source
           type="image/avif"
           media="(max-width:699px)"
-          sizes="100vw"
+          sizes={portraitSizes}
           srcSet={mobileSrcSet("avif")}
         />
       )}
-      <source media="(max-width:699px)" sizes="100vw" srcSet={portrait} />
+      <source
+        media="(max-width:699px)"
+        sizes={first ? portraitSizes : undefined}
+        srcSet={portrait}
+      />
       <img
         src={src}
         srcSet={landscape}
-        sizes="100vw"
+        sizes={wideSizes}
         width={3840}
         height={1400}
         loading={first ? "eager" : "lazy"}

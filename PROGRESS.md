@@ -2,6 +2,56 @@
 
 Read newest first. [TASKS.md](TASKS.md) owns next actions, [DECISIONS.md](DECISIONS.md) records why and [PROJECT.md](PROJECT.md) maps the implementation. For each new checkpoint, record the date, scope, changed files, evidence, remaining issues and exact next step. Keep past test results dated.
 
+## 2026-12-26 · T3 compact replacement checks
+
+Updated [the source audit](tests/audit-image-sources.mjs) and [tests](tests/image-sources.test.ts) to include both compact scenes in mixed and individual batches. Strict type checking passed after keeping the filename optional for generic checks. `pnpm test` passed 38/38. The full write returned 1 for 51/54. See [results](docs/qa/README.md). No changes to storefront assets or runtime. Build and browsers were not repeated for this audit-only change. Next, obtain the [native replacements](TASKS.md) and verify both reports.
+
+## 2026-12-26 · Phase 2 verification and remaining T3 photography
+
+Verified T9–T13 using the shared tab session, Persian OTP, account pages, floating controls, category labels and address autocomplete. Fixed mixed-topic Persian order questions in [support](src/lib/support.ts) and added [regressions](tests/support.test.ts). Recovered the [hero](src/components/Hero.tsx) source selection changes, three 2160px candidates and [cover tests](tests/e2e/image-quality.spec.ts) from 24 December. Rechecked T3–T6 on the rebuilt preview.
+
+T14 · `pnpm typecheck`, `pnpm test` (36/36), `pnpm build` (57/57), development and production `pnpm e2e` (34/34 each) passed. [Results, screenshots and caveats](docs/qa/README.md). `node tests/audit-images.mjs` measured 3,699 placements. `node tests/audit-image-sources.mjs` exited 1 for 49 originals. The two additional compact slides also lack height at 2×. No upscaling. Follow [the replacement queue](TASKS.md) next.
+
+Verified 445 local Markdown links, the original brief and baseline, generated instructions and `git diff --check`. Refreshed `.local/habibi-source.zip` with 318 entries matched byte for byte. Both test servers stopped. No staging, commit, push or deployment.
+
+
+## 2026-12-24 · T14 · Delivery verification
+
+Fixed a lost search click after reload in [Header](src/components/Header.tsx) and blocked footer links in [floating styles](src/styles/floating.css) and [shell styles](src/styles/shell.css). Added [responsive](tests/e2e/responsive.spec.ts) and [footer](tests/e2e/floating.spec.ts) regressions. Updated [the audit](tests/audit-images.mjs), project documentation, [test evidence and 11 production screenshots](docs/qa/README.md).
+
+`pnpm typecheck` and `pnpm build` passed (57/57). `pnpm test` passed 35/35. `pnpm e2e` passed 33/33 in development and 33/33 on the production preview. RTL, focus, footer clearance and reduced motion checked. [Local median LCP](docs/qa/t3-performance.csv) was 954 ms on mobile home, 150 ms on desktop home and 259 ms on checkout. CLS was 0.00. A p15 lazy LCP warning during development did not recur on direct production visits.
+
+`node tests/audit-images.mjs` measured 3,699 placements at nine widths with no DPR 1 width failures. `node tests/audit-image-sources.mjs` returned 1 for [49 undersized originals](docs/qa/image-sources.csv). T3 remains open. Await approved native replacements, then follow [the asset checklist](docs/assets.md) and [next steps](TASKS.md). No physical-device, cross-engine, field or real-service tests.
+
+Verified 415 local Markdown links, the unchanged brief, generated instructions and original baseline. Refreshed `.local/habibi-source.zip` and matched all 307 entries byte for byte. `git diff --check` passed. Both local test servers stopped. The index is unchanged and the work since `ac8e3a5` remains local.
+
+## 2026-12-24 · T13 · Consistent category labels and autofill
+
+Updated Header, site links and home tiles. The announcement wraps using notices.length, and the outerwear tile uses the actual p13 overcoat. Checkout and address fields have standard autocomplete tokens. Type checking and three focused address, anonymous purchase and category navigation tests passed. Receipt data boundaries remain unchanged.
+
+## 2026-12-24 · T12 · Local support chat
+
+Added local support, safe session summaries, product cards, shipping, simulated coupon and order lookup, and the isolated development example. Type check and all three focused browser cases passed. The first unit run reproduced the Windows lock because the recovered source audit still used a filename. [Reading bytes](tests/audit-image-sources.mjs) released the file before inspection. All 35 unit tests passed on repeat. See [support tests](tests/support.test.ts) and [guest receipt coverage](tests/e2e/support.spec.ts).
+
+## 2026-12-24 · T11 · Back to top
+
+The new [floating regression](tests/e2e/floating.spec.ts) passed at five sizes with reduced motion, Enter, focus return, sticky purchase bar, toast and modal checks. The combined account and floating rerun passed all four tests. Repeat after integrating chat.
+
+## 2026-12-24 · T10 · Account overview and receipts
+
+Added the welcome area, three linked summaries, status and line photos on order cards, the existing timeline on details and styled address and profile surfaces. Type checking passed. The corrected account regression passed six protected routes at nine widths with a populated receipt and saved profile. The first run used an absent select ID and then matched notice text as logout. The test now checks the labeled control and actionable links and buttons.
+
+## 2026-12-24 · T9 · Two-step login
+
+Replaced the login illustration with a centered phone and code form. Added the OTP example to the development showcase. `pnpm typecheck` passed and both [account tests](tests/e2e/account.spec.ts) passed on development, including mixed-digit paste, Backspace, timer, error recovery, redirect and logout. Full responsive checks follow in T14.
+
+## 2026-12-24 · T3 original file audit
+
+Confirmed GitHub main and local HEAD at `ac8e3a5`, including `ad519f1`. This supersedes the push status below. The new audit and handoff edits are uncommitted. Verified 323 local links and all 288 files in the refreshed `.local/habibi-source.zip`. The storefront and photos are unchanged. T9 has not started.
+
+- [Sharp check](tests/audit-image-sources.mjs) and [regressions](tests/image-sources.test.ts) cover original dimensions, partial deliveries and report accuracy. [Verification](docs/qa/README.md) includes strict TypeScript and 31 passing tests. No new build or browser run for this test-only change.
+- `node tests/audit-image-sources.mjs --write` exited 1. The [report](docs/qa/image-sources.csv) identifies 48 catalog originals at 1122 × 1402 and one mobile portrait at 1024 × 1536 below target. All three wide banners meet the width target. Resume with approved native replacements as described in [TASKS.md](TASKS.md).
+
 ## 2026-12-24 · T3 image delivery
 
 Local commit `ad519f1` preserves the T1–T8 recovery on top of `7634f53`. No push. Further T3 work is local and unstaged. T9 has not started. Verified 309 local links and all 285 entries of the refreshed `.local/habibi-source.zip` against the working tree.

@@ -2,6 +2,7 @@
 import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { OrderTimeline } from "@/components/OrderTracking";
 import { Summary } from "@/components/Cart";
 import { Empty, Price } from "@/components/ui";
 import { getProduct } from "@/lib/catalog";
@@ -37,14 +38,21 @@ export default function Detail({
           پیگیری سفارش
         </Link>
       </div>
-      <div>
+      <OrderTimeline />
+      <div className="order-card">
         {order.lines.map((line) => {
           const item = getProduct(line.slug);
           const name = "name" in line ? line.name : (item?.name ?? line.slug);
           return (
             <article className="account-entry account-order" key={keyOf(line)}>
               {item && (
-                <Image src={item.image} width={80} height={100} alt="" />
+                <Image
+                  src={item.image}
+                  width={80}
+                  height={100}
+                  quality={90}
+                  alt=""
+                />
               )}
               <div>
                 {item ? (

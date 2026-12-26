@@ -236,3 +236,41 @@ test("desktop sorting, load more and clear filters", async ({ page }) => {
   await page.getByRole("button", { name: /حذف شیری/ }).click();
   await expect(page).not.toHaveURL(/color=/);
 });
+
+test("collection labels and announcement cycling agree across navigation", async ({
+  page,
+}) => {
+  await openHome(page);
+  const notice = page.locator(".announcement a");
+  const initial = await notice.innerText();
+  await page.getByRole("button", { name: "پیام قبلی" }).click();
+  await expect(notice).not.toHaveText(initial);
+  await page.getByRole("button", { name: "پیام بعدی" }).click();
+  await expect(notice).toHaveText(initial);
+  await expect(
+    page.locator('.tiles a[href="/category/outerwear"]'),
+  ).toContainText("کت و پالتو");
+  await page.locator(".main-nav>a").first().press("ArrowDown");
+  for (const [key, label] of [
+    ["outerwear", "کت و پالتو"],
+    ["tops", "بالاتنه"],
+  ]) {
+    await expect(
+      page.locator('.mega a[href^="/category/' + key + '"]'),
+    ).toHaveText(label);
+  }
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "منو", exact: true }).click();
+  const link = page.locator('.mobile-list a[href="/category/outerwear"]');
+  await expect(link).toHaveText("کت و پالتو");
+  await expect(
+    page.locator('.mobile-list a[href="/category/tops"]'),
+  ).toHaveText("بالاتنه");
+  await link.click();
+  await expect(page.locator("main h1")).toHaveText("کت و پالتو");
+  await page.goto("/shop?category=outerwear");
+  await expect(
+    page.getByRole("button", { name: "حذف کت و پالتو" }),
+  ).toBeVisible();
+});

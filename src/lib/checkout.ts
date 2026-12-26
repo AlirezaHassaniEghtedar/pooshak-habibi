@@ -1,5 +1,8 @@
 import { z } from "zod";
 import { digits } from "./format";
+export const customerAutocomplete = {
+ name:"name",phone:"tel",province:"address-level1",city:"address-level2",address:"street-address",postal:"postal-code"
+} as const;
 export const shippingMethods = {
   standard: { title: "ارسال عادی", price: 65000 },
   express: { title: "ارسال سریع", price: 110000 },

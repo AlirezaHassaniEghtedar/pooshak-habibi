@@ -1,5 +1,93 @@
 # Local verification
 
+## 26 December 2026 · Replacement audit follow-up
+
+The [audit](../../tests/audit-image-sources.mjs) now checks compact scenes even in partial deliveries. The [unit cases](../../tests/image-sources.test.ts) cover both axes, knitwear proportions and mixed batches. `pnpm typecheck` passed and `pnpm test` passed all 38 tests. `node tests/audit-image-sources.mjs --write` returned 1 for 51 of 54 files, comprising [49 originals](image-sources.csv) and [two compact scenes](compact-sources.csv). The following delivery checks preceded this audit-only change.
+
+## 26 December 2026 · Final checks
+
+| Local command | Result |
+| --- | --- |
+| `pnpm typecheck` | Passed |
+| `pnpm test` | 36 passed in nine files |
+| `pnpm build` | Passed, 57/57 static tasks |
+| `pnpm e2e --output=.local/finish-dev-results` | 34 passed in 3.7 minutes |
+| `pnpm e2e --output=.local/finish-prod-results` | 34 passed in 2.3 minutes |
+| `node tests/audit-images.mjs` | [3,699 placements](images-after.csv) across 121 routes and states, including 432 zoom placements |
+| `node tests/audit-image-sources.mjs` | Exit 1. [49 of 52 originals](image-sources.csv) below target |
+
+Production used `TEST_BASE_URL=http://127.0.0.1:3100` and `TEST_PRODUCTION=1`. Development repeated the earlier p15.webp lazy LCP warning once. The earlier Phase 2 table below maps T1–T14 to source files.
+
+- Playwright MCP verified the [Persian OTP](dec26-otp.jpg), [account](dec26-account.jpg) and [shipping question](dec26-shipping.jpg) at 390px. Escape restored launcher focus. Explicit shipping and return questions containing سفارش now keep their topic. Category navigation, checkout, address fields, guest tracking and logout passed in both Chromium suites.
+- [Tall phone](dec26-hero-320.jpg), [390px DPR 3](dec26-hero-390.jpg), [tablet](dec26-hero-768.jpg) and [desktop DPR 2](dec26-hero-1440.jpg) use local demo data. Playwright saved the screenshots. Chrome DevTools confirmed RTL, source selection and no horizontal overflow. Both footer links accepted pointer hits at all ten sampled widths. The framing, story and service checks passed.
+- At 320 × 960 and DPR 2 the first slide now selects 1024 × 1536 instead of 768 × 1152. At 768 × 1024 the campaign selects 2160 × 788 instead of 1920 × 700. [40 cover samples](cover-density.csv) include the 699px boundary and both secondary slides. See [limitations and replacement sizes](../assets.md). The [baseline](images-before.csv) is unchanged.
+- Chrome DevTools MCP cold reloads with cache bypass recorded home LCP of 1057, 1040 and 1006 ms at 390 × 844 DPR 2, Fast 4G, CPU 4× slowdown. Desktop 1440 × 900 DPR 1 recorded 172, 157 and 162 ms unthrottled. Medians were 1040 and 162 ms against [historical observations](performance.txt) of 1089 and 173 ms. All six recorded CLS 0.00. Checkout timings below are historical. These checks cover emulated Chromium only. Physical devices, field timings and real services remain untested.
+
+
+## 24 December 2026 · Phase 2 delivery review
+
+### Final local checks
+
+| Command | Result |
+| --- | --- |
+| `pnpm typecheck` | Passed |
+| `pnpm test` | 35 passed across nine files |
+| `pnpm build` | Passed, 57/57 static tasks |
+| `pnpm e2e --output=.local/p2-release-dev-results` | 33 passed in 3.1 minutes on the development server |
+| `pnpm e2e --output=.local/p2-release-prod-results` | 33 passed in 1.9 minutes on the production preview |
+| `node tests/audit-images.mjs` | 3,699 visible placements across 121 routes and states at nine widths. Zero below 95% of CSS width at DPR 1. All 432 zoom placements still fall short at DPR 2. |
+| `node tests/audit-image-sources.mjs` | Exit 1. Three wide originals passed and 49 fell below the [native minimums](../assets.md). No artificial enlargement. |
+
+Production checks used `TEST_BASE_URL=http://127.0.0.1:3100` and `TEST_PRODUCTION=1`. The development viewport sweep logged one Next.js warning that p15.webp could be a lazy LCP candidate. A repeat with direct production visits to /category/men and /collections/earth at all nine widths did not record p15 as LCP. The belt appeared below the fold on the men's route and partially within the second row on four wide collection views. Preserve lazy loading for this lower card and revisit if field measurements identify it as LCP. The production screenshot review covered representative views. At 320, 375, 390, 430, 481, 768, 960, 1024, 1280, 1440 and 1920px, neither floating control overlapped the footer note or social links.
+
+Chrome DevTools MCP recorded [nine new cold-load traces](t3-performance.csv) on the production preview. The table compares the three observations for each case with the earlier local baseline. All nine recorded CLS 0.00. These medians describe this machine and emulation only.
+
+| Route and conditions | LCP samples in ms | Median | Prior baseline |
+| --- | --- | --- | --- |
+| Home, 390 × 844, DPR 2, Fast 4G, CPU 4× slowdown | 941 / 954 / 961 | 954 | [1089](performance.txt) |
+| Home, 1440 × 900, DPR 1, unthrottled | 150 / 148 / 183 | 150 | [173](performance.txt) |
+| One-item checkout, 390 × 844, DPR 2, unthrottled | 259 / 259 / 273 | 259 | [451](checkout-trace.txt) |
+
+### Storefront changes and evidence
+
+| Task | Working files and checks |
+| --- | --- |
+| T1 | [Material roles](../../src/styles/tokens.css), [UI states](../../src/styles/ui.css) and [development examples](../../src/app/design-system/Demo.tsx). The [contrast tests](../../tests/contrast.test.ts) cover alias cycles and 26 color pairs. |
+| T2 | [Persian wordmark](../../src/components/Brand.tsx) uses Estedad Black. [Checkout rules](../../src/lib/checkout.ts) normalize the Persian coupon and accept the legacy technical spelling. |
+| T3 | [Hero sources](../../src/components/Hero.tsx), [product zoom](../../src/app/product/[slug]/Product.tsx) and [image settings](../../next.config.ts). [Asset inventory](../assets.md), [original dimensions](image-sources.csv), [rendered measurements](images-after.csv) and [delivery checks](../../tests/e2e/image-quality.spec.ts). Native resolution remains open. |
+| T4 | [Home layouts](../../src/app/home.css) bound the campaign and editorial photography. [Framing](../../tests/e2e/framing.spec.ts) checks five editorial routes at nine widths. |
+| T5 | The [home page](../../src/app/page.tsx) combines a portrait, styling details and equal service cards. Shipping pricing comes from checkout. |
+| T6 | The [footer](../../src/components/Footer.tsx) uses the light Persian mark. Both social actions use /contact#social. [Floating tests](../../tests/e2e/floating.spec.ts) check that each link can receive a pointer at the bottom of the page. |
+| T7 | The confirmation link formerly entered the protected account shell. Its guest guard redirected to login and signed-in users saw account navigation. [Public lookup](../../src/app/track/page.tsx) now sits outside that guard. The legacy path preserves the number. [Tab sessions](../../src/components/SessionProvider.tsx) require explicit login. [Guest tests](../../tests/e2e/guest-tracking.spec.ts) verify no account detour or automatic session. |
+| T8 | [Account menu](../../src/components/AccountMenu.tsx) and [search](../../src/components/SearchContent.tsx) retain their keyboard, history, wishlist and logout tests. The [header](../../src/components/Header.tsx) enables drawer actions after store hydration. |
+| T9 | [Login](../../src/app/account/login/page.tsx) supports localized numbers, [six keyboard-editable fields](../../src/components/VerificationCode.tsx), paste, a simulated 30-second resend and validated return destinations. |
+| T10 | [Account pages](../../src/app/account/AccountShell.tsx) include a summary, saved count, mobile tabs, order cards, timeline, profile and addresses. [Account coverage](../../tests/e2e/account.spec.ts) checks six protected views at all nine widths. |
+| T11 | [Return button](../../src/components/BackToTop.tsx) restores focus to main and respects reduced motion. [Placement](../../src/styles/floating.css) accounts for modals, the purchase bar, toasts and chat. |
+| T12 | [Support](../../src/components/SupportChat.tsx) uses [local rules](../../src/lib/support.ts). [Unit tests](../../tests/support.test.ts) check topics, storage and identifiers. [Browser tests](../../tests/e2e/support.spec.ts) include guest receipt lookup, focus restoration, product suggestions, reload and restart. |
+| T13 | [Header links](../../src/lib/site.ts) follow [catalog categories](../../src/lib/catalog.ts). [Navigation tests](../../tests/e2e/navigation.spec.ts) check shared category text and notice wrapping. [Delivery fields](../../src/app/checkout/Checkout.tsx) use standard autocomplete values. The home outerwear photo is now the wool coat. |
+| T14 | [Responsive checks](../../tests/e2e/responsive.spec.ts) include 21 public routes, Persian branding and keyboard access during OTP and chat resizing. Other suites cover protected routes, populated checkout and confirmation. |
+
+### Production screenshots
+
+All content is local and fictitious. Dimensions below are CSS viewport widths.
+
+| View | Mobile | Tablet | Desktop |
+| --- | --- | --- | --- |
+| Login | [Phone](p2-login-390.jpg) and [six fields](p2-otp-390.jpg) | — | [1440](p2-login-1440.jpg) |
+| Account | [390](p2-account-390.jpg) | [768](p2-account-768.jpg) | [Overview](p2-account-1440.jpg) and [order](p2-receipt-1440.jpg) |
+| Chat | [Product result](p2-chat-390.jpg) | — | [Shipping response](p2-chat-1440.jpg) |
+| Floating controls | [Above purchase bar](p2-floating-390.jpg) | — | [Footer clearance](p2-footer-1440.jpg) |
+
+Playwright MCP captured these views and checked the footer link bounds. Chrome DevTools MCP on a 390 × 844 touch viewport at DPR 3 confirmed RTL, a 390px document, phone autofocus, a full-height chat dialog, a single 3px input focus ring and Escape returning to the launcher. On the product page both floating controls measured about 46px. The lower one ended at y=752, above the purchase bar at y=765. Smooth return ended at scroll position zero with focus on main. Automated cases also covered reduced motion.
+
+The first full development run lost a search click immediately after reload. Waiting for store readiness in the header fixed it. The unchanged regression passed three consecutive runs. The footer screenshot exposed overlapping social actions. A shorthand padding rule initially reset the reserved space at 481px. Switching to block padding preserved the inline clearance. These are local Chromium checks. Physical devices, other browser engines, real SMS, fulfillment and field performance remain unverified.
+
+## 24 December 2026 · T3 original dimensions
+
+The [separate source audit](../../tests/audit-image-sources.mjs) returned exit 1 with and without `--write`. All 52 originals were readable. The [inventory](image-sources.csv) records 49 below target and three wide banners meeting their width minimum. Repeating the write produced an identical CSV. No larger portrait or catalog masters were found in the earlier project archive.
+
+`pnpm typecheck` passed. `pnpm test` passed 31 tests in eight files. The four [source tests](../../tests/image-sources.test.ts) check coverage and report accuracy, minimum dimensions, aspect ratios, partial batches and unreadable inputs. A Windows file lock during the initial partial-batch test was resolved by reading candidate bytes before passing them to Sharp. Prettier passed on both new scripts. The browser and build results below predate this audit.
+
 ## 24 December 2026 · T3 delivery
 
 | Final local check | Result |
@@ -12,7 +100,7 @@
 
 Both Chromium suites include guest shopping, tracking, tab sessions, logout, search, Persian RTL, framing and image delivery. The final development run logged no hydration or lazy LCP warnings. Playwright MCP confirmed all three collection tiles decoded eagerly at 390px and 1440px. Both test servers were stopped. The timing measurements below predate the final change to the collection index only.
 
-The [image audit](images-after.csv) includes 24 product pages with both gallery views and zoom, plus the existing pages, cart, wishlist, bag, order review and alternate banners. At nine widths the 118 routes and states account for 3,654 measurements. All 3,222 regular slots met the framing bounds and the DPR 1 width check. All 432 scrollable zoom views served their original files. Each still falls short of full DPR 2 coverage. [Source sizes and outstanding replacements](../assets.md).
+The audit at ac8e3a5 included 24 product pages with both gallery views and zoom, plus the existing pages, cart, wishlist, bag, order review and alternate banners. At nine widths the 118 routes and states accounted for 3,654 measurements. All 3,222 regular slots met the framing bounds and the DPR 1 width check. All 432 scrollable zoom views served their original files. Each still falls short of full DPR 2 coverage. [Source sizes and outstanding replacements](../assets.md).
 
 Playwright MCP captured the [390px DPR 3 portrait](t3-hero-390.jpg), [1440px DPR 2 banner](t3-hero-1440.jpg) and blazer detail at [390px DPR 3](t3-zoom-390.jpg) and [1440px DPR 2](t3-zoom-1440.jpg). The detail retained visible weave and the crop preserved the Persian heading. These checks do not establish pixel-perfect DPR 3 delivery. Scrolling through the sections at 320, 390, 430 and 699px preserved RTL and a 3px focus outline when tabbing from the story into the service cards. Small text shifts under 0.001 were observed during that scroll check.
 

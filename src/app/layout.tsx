@@ -1,4 +1,7 @@
-import {SessionProvider} from "@/components/SessionProvider";
+import { SupportChat } from "@/components/SupportChat";
+import { BackToTop } from "@/components/BackToTop";
+import "@/styles/floating.css";
+import { SessionProvider } from "@/components/SessionProvider";
 import "@/styles/global.css";
 import "@/styles/shell.css";
 import "@/styles/commerce.css";
@@ -40,14 +43,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#main" className="skip">
           رفتن به محتوای اصلی
         </a>
-        <StoreProvider><SessionProvider>
-          <Header />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <Panels />
-        </SessionProvider></StoreProvider>
+        <StoreProvider>
+          <SessionProvider>
+            <Header />
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+            <Panels />
+            <div className="floating-tools">
+              <BackToTop />
+              <SupportChat />
+            </div>
+          </SessionProvider>
+        </StoreProvider>
       </body>
     </html>
   );

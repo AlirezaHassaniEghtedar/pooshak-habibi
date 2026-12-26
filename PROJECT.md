@@ -19,6 +19,7 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 | Run browser tests | `pnpm e2e` uses Chromium and reuses the development server when available |
 | Build and preview locally | `pnpm build` then `pnpm start -p 3100` at [127.0.0.1:3100](http://127.0.0.1:3100/) |
 | Verify the production preview | Start the preview first. Set `TEST_BASE_URL=http://127.0.0.1:3100` and `TEST_PRODUCTION=1` for that test process, then run `pnpm e2e`. |
+| Check original images | On Node 24.19 run `node tests/audit-image-sources.mjs` for all 54 files. Pass a directory to check matching replacements only. Use `--write` alone to refresh both [52 originals](docs/qa/image-sources.csv) and [two compact scenes](docs/qa/compact-sources.csv). [Limits and next steps](docs/assets.md). |
 | Check delivered images | Run `pnpm e2e image-quality.spec.ts` for DPR 1 and 2, portrait fallbacks and full-file zoom. With the preview running and its TEST_BASE_URL set, `node tests/audit-images.mjs` refreshes [rendered slots](docs/qa/images-after.csv), including the second gallery photo and both zoom views for every product. |
 | Refresh core visual evidence | `node tests/capture.mjs` replaces baseline screenshots in `docs/qa/`. Capture interaction states separately. |
 
@@ -45,6 +46,14 @@ The project root contains [package.json](package.json) and [pnpm-lock.yaml](pnpm
 - Business contacts, actual inventory, approved legal terms and external services remain outside the demo. See [architecture and roadmap](docs/architecture.md) and [asset inventory](docs/assets.md).
 
 ## Phase 2
+- T3 · [Cover measurements](docs/qa/cover-density.csv) include the alternate mobile scenes outside the 52-file inventory.
+- T12 · The [support rules](src/lib/support.ts) use explicit topics before generic order references.
+- T14 · [Phase 2 verification](docs/qa/README.md) maps T1–T14 to implementation, tests and production screenshots. The rendered audit now includes populated account pages and support results. Native image sizes remain the only open acceptance item.
+- T13 · Header, site links, home and active filters share catalog categories. [Checkout](src/lib/checkout.ts) provides autocomplete tokens for both delivery forms.
+- T12 · [SupportChat](src/components/SupportChat.tsx) uses the [local engine](src/lib/support.ts), catalog and simulated receipts. The tab key habibi.chat.v1 holds up to 20 intent summaries. No remote agent is connected.
+- T11 · [BackToTop](src/components/BackToTop.tsx) and [floating styles](src/styles/floating.css) live in the root layout with the support launcher.
+- T10 · [AccountShell](src/app/account/AccountShell.tsx) shares protected navigation. [OrderList](src/app/account/OrderList.tsx) renders snapshots with current local thumbnails.
+- T9 · [Login](src/app/account/login/page.tsx) uses [VerificationCode](src/components/VerificationCode.tsx) with the existing session provider and validated account destination.
 - T8 · [SearchContent](src/components/SearchContent.tsx) lives in the existing modal system. It reads the catalog through filterProducts, remembers four submitted terms and keeps suggestions local. See [interaction evidence](docs/qa/README.md).
 - T8 · [AccountMenu](src/components/AccountMenu.tsx) consumes session and saved state. Logout returns protected pages home and keeps shoppers on public pages.
 - [Original brief](docs/codex-prompt-phase2.md) · Recovered through T7 at 7634f53. See TASKS.md for current scope.

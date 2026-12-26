@@ -18,16 +18,19 @@ test("mobile hero fetches a single matching portrait with a WebP fallback", asyn
   browser,
   baseURL,
 }) => {
-  for (const [width, deviceScaleFactor, suffix] of [
-    [390, 1, "-480"],
-    [375, 2, "-768"],
-    [390, 2, "-828"],
-    [390, 3, ""],
+  for (const [width, height, deviceScaleFactor, suffix] of [
+    [390, 844, 1, "-480"],
+    [375, 844, 2, "-768"],
+    [390, 844, 2, "-828"],
+    [390, 844, 3, ""],
+    // At this height cover crops the sides of the 2:3 portrait.
+    [320, 960, 2, ""],
+    [375, 960, 2, ""],
   ] as const) {
     const page = await browser.newPage({
       baseURL,
       deviceScaleFactor,
-      viewport: { width, height: 844 },
+      viewport: { width, height },
     });
     try {
       await openHome(page);
@@ -54,6 +57,47 @@ test("mobile hero fetches a single matching portrait with a WebP fallback", asyn
     } finally {
       await page.close();
     }
+  }
+});
+
+test("tablet banners cover the frame at 2× without requesting desktop masters", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    deviceScaleFactor: 2,
+    viewport: { width: 768, height: 1024 },
+  });
+  try {
+    await openHome(page);
+    async function checkBanner(selector: string, art: string) {
+      const photo = page.locator(selector);
+      await photo.scrollIntoViewIfNeeded();
+      const sample = await photo.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        const raw = new Image();
+        raw.src = img.currentSrc;
+        await raw.decode();
+        const box = img.getBoundingClientRect();
+        return {
+          path: new URL(raw.src).pathname,
+          density: Math.min(
+            raw.naturalWidth / box.width,
+            raw.naturalHeight / box.height,
+          ),
+        };
+      });
+      expect(sample.path).toBe(`/images/${art}-2160.webp`);
+      expect(sample.density).toBeGreaterThanOrEqual(2);
+    }
+    for (const [index, art] of ["hero", "studio", "knit-hero"].entries()) {
+      if (index) await page.locator(".hero .progress button").nth(index).click();
+      await checkBanner(`.slide${index} .hero-img img`, art);
+    }
+    await checkBanner(".campaign picture img", "studio");
+  } finally {
+    await page.close();
   }
 });
 
@@ -152,20 +196,19 @@ for (const density of [1, 2]) {
                     const raw = new Image();
                     raw.src = img.currentSrc;
                     await raw.decode();
-                    const required = Math.ceil(
-                      img.getBoundingClientRect().width *
-                        Math.min(2, devicePixelRatio) *
-                        0.95,
-                    );
+                    const box = img.getBoundingClientRect();
+                    const scale = Math.min(2, devicePixelRatio) * 0.95;
+                    const required = Math.ceil(box.width * scale);
+                    const requiredHeight = Math.ceil(box.height * scale);
                     const url = new URL(raw.src);
+                    const name = url.searchParams.get("url") || url.pathname;
                     if (raw.naturalWidth < required)
-                      return (
-                        (url.searchParams.get("url") || url.pathname) +
-                        " " +
-                        raw.naturalWidth +
-                        " < " +
-                        required
-                      );
+                      return `${name} width ${raw.naturalWidth} < ${required}`;
+                    if (
+                      getComputedStyle(img).objectFit === "cover" &&
+                      raw.naturalHeight < requiredHeight
+                    )
+                      return `${name} height ${raw.naturalHeight} < ${requiredHeight}`;
                   } catch {
                     return "unable to decode " + img.currentSrc;
                   }

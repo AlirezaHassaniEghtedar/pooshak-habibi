@@ -16,6 +16,7 @@ import { AccountMenu } from "./AccountMenu";
 import { IconButton } from "./ui";
 import { Dialog } from "./controls";
 import { useStore } from "./Store";
+import { categories } from "@/lib/catalog";
 import { shopLinks } from "@/lib/site";
 import { fa } from "@/lib/format";
 const notices = [
@@ -27,20 +28,26 @@ function Announcement() {
   const [index, set] = useState(0);
   return (
     <div className="announcement">
-      <IconButton label="پیام قبلی" onClick={() => set((index + 2) % 3)}>
+      <IconButton
+        label="پیام قبلی"
+        onClick={() => set((i) => (i + notices.length - 1) % notices.length)}
+      >
         <ChevronRight />
       </IconButton>
       <Link prefetch={false} href={notices[index][1]} aria-live="polite">
         {notices[index][0]}
       </Link>
-      <IconButton label="پیام بعدی" onClick={() => set((index + 1) % 3)}>
+      <IconButton
+        label="پیام بعدی"
+        onClick={() => set((i) => (i + 1) % notices.length)}
+      >
         <ChevronLeft />
       </IconButton>
     </div>
   );
 }
 export function Header() {
-  const { lines, panel, open, saved } = useStore();
+  const { lines, panel, open, saved, ready } = useStore();
   const [mega, show] = useState(-1),
     path = usePathname();
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -129,26 +136,23 @@ export function Header() {
                     </Link>
                   </div>
                   <div className="stack">
-                    {[
-                      ["تیشرت و پیراهن", "tops"],
-                      ["شلوار و دامن", "pants"],
-                      ["پوشاک فصلی", "outerwear"],
-                      ["اکسسوری", "accessories"],
-                    ].map(([label, key]) => (
-                      <Link
-                        prefetch={false}
-                        key={key}
-                        href={
-                          "/category/" +
-                          key +
-                          (mega === 1 || mega === 2
-                            ? "?gender=" + (mega === 1 ? "women" : "men")
-                            : "")
-                        }
-                      >
-                        {label}
-                      </Link>
-                    ))}
+                    {["tops", "pants", "outerwear", "accessories"].map(
+                      (key) => (
+                        <Link
+                          prefetch={false}
+                          key={key}
+                          href={
+                            "/category/" +
+                            key +
+                            (mega === 1 || mega === 2
+                              ? "?gender=" + (mega === 1 ? "women" : "men")
+                              : "")
+                          }
+                        >
+                          {categories[key]}
+                        </Link>
+                      ),
+                    )}
                   </div>
                   <div className="stack">
                     <Link prefetch={false} href="/collections/new">
@@ -179,10 +183,18 @@ export function Header() {
             )}
           </nav>
           <div className="mobile-nav">
-            <IconButton label="منو" onClick={() => open("menu")}>
+            <IconButton
+              label="منو"
+              disabled={!ready}
+              onClick={() => open("menu")}
+            >
               <Menu />
             </IconButton>
-            <IconButton label="جست‌وجو" onClick={() => open("search")}>
+            <IconButton
+              label="جست‌وجو"
+              disabled={!ready}
+              onClick={() => open("search")}
+            >
               <Search />
             </IconButton>
           </div>
@@ -199,6 +211,7 @@ export function Header() {
             <IconButton
               label="جست‌وجو"
               className="desktop-action"
+              disabled={!ready}
               onClick={() => open("search")}
             >
               <Search />
@@ -216,7 +229,11 @@ export function Header() {
                 <span className="count">{fa(saved.length)}</span>
               )}
             </Link>
-            <IconButton label="سبد خرید" onClick={() => open("bag")}>
+            <IconButton
+              label="سبد خرید"
+              disabled={!ready}
+              onClick={() => open("bag")}
+            >
               <ShoppingBag />
               {count > 0 && <span className="count">{fa(count)}</span>}
             </IconButton>
@@ -229,9 +246,10 @@ export function Header() {
             {[
               ["همه محصولات", "/shop"],
               ...shopLinks,
-              ["تیشرت و پیراهن", "/category/tops"],
-              ["شلوار و دامن", "/category/pants"],
-              ["پوشاک فصلی", "/category/outerwear"],
+              ...["tops", "pants", "outerwear"].map((key) => [
+                categories[key],
+                "/category/" + key,
+              ]),
               ["حساب کاربری", "/account"],
               ["علاقه‌مندی‌ها", "/wishlist"],
               ["پیگیری سفارش", "/track"],

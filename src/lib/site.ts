@@ -1,8 +1,9 @@
+import { categories } from "./catalog";
 export const shopLinks = [
   ["تازه‌ها", "/collections/new"],
-  ["زنانه", "/category/women"],
-  ["مردانه", "/category/men"],
-  ["اکسسوری", "/category/accessories"],
+  [categories.women, "/category/women"],
+  [categories.men, "/category/men"],
+  [categories.accessories, "/category/accessories"],
   ["مجموعه‌ها", "/collections"],
   ["لوک‌بوک", "/lookbook"],
 ];

@@ -5,15 +5,15 @@ import { Shelf, Tile, SectionHead } from "@/components/Editorial";
 import {shippingMethods} from "@/lib/checkout";
 import {ArrowLeft} from "lucide-react";
 import {toman} from "@/lib/format";
-import { products } from "@/lib/catalog";
+import { categories, products } from "@/lib/catalog";
 import { Ruler, Truck, MessagesSquare, RefreshCcw } from "lucide-react";
 import "./home.css";
 export const metadata = { alternates: { canonical: "/" } };
 const tiles = [
-  ["زنانه", "women", 19],
-  ["مردانه", "men", 5],
-  ["اکسسوری", "accessories", 3],
-  ["پوشاک فصلی", "outerwear", 17],
+  ["women", 19],
+  ["men", 5],
+  ["accessories", 3],
+  ["outerwear", 13],
 ] as const;
 const services = [
   [Ruler, "راهنمای سایز", "/size-guide","مقایسهٔ اندازه‌ها برای انتخاب لباس"],
@@ -32,10 +32,10 @@ export default function Home() {
           href="/shop"
         />
         <div className="tiles">
-          {tiles.map(([title, key, n]) => (
+          {tiles.map(([key, n]) => (
             <Tile
               key={key}
-              title={title}
+              title={categories[key]}
               href={"/category/" + key}
               image={"/images/p" + n + ".webp"}
             />

@@ -1,0 +1,288 @@
+.floating-tools {
+  --edge: clamp(12px, 2vw, 28px);
+  --buy-space: 0px;
+  --toast-space: 0px;
+  position: fixed;
+  z-index: var(--z-floating);
+  inset-inline-end: var(--edge);
+  bottom: calc(
+    env(safe-area-inset-bottom, 0px) + var(--edge) + var(--buy-space) +
+      var(--toast-space)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+body:has(dialog:modal:not(.support-panel)) .floating-tools,
+body:has(.support-panel[open]) .floating-tools > button {
+  display: none;
+}
+body:has(.toast:not(:empty)) .floating-tools {
+  --toast-space: 92px;
+}
+@media (max-width: 849px) {
+  body:has(.buy-actions) .floating-tools {
+    --buy-space: 80px;
+  }
+}
+.float-button {
+  --diameter: clamp(44px, 42px + 1vw, 56px);
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--diameter);
+  block-size: var(--diameter);
+  border-radius: var(--round);
+  box-shadow: var(--elevation-2);
+  background: var(--surface);
+  color: var(--primary);
+  border: var(--stroke);
+  animation: enter var(--standard) var(--ease);
+}
+.float-button:hover {
+  background: var(--primary-container);
+}
+.float-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.float-button.support-launch {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.float-button.support-launch:hover {
+  background: var(--hover);
+}
+.support-launch span {
+  display: none;
+}
+@media (min-width: 960px) {
+  .support-launch.float-button {
+    width: auto;
+    padding-inline: 18px;
+    font-size: var(--small);
+    border-radius: 40px;
+  }
+  .support-launch span {
+    display: inline;
+  }
+}
+.support-panel[open] {
+  position: fixed;
+  inset: auto;
+  inset-inline-end: clamp(12px, 2vw, 28px);
+  bottom: calc(20px + var(--buy-space, 0px) + env(safe-area-inset-bottom, 0px));
+  width: 380px;
+  height: min(540px, 100dvh - 64px - var(--buy-space, 0px));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  background: var(--surface);
+  border: var(--stroke);
+  border-radius: var(--shape-lg);
+  color: var(--on-surface);
+  box-shadow: var(--elevation-2);
+  z-index: var(--z-floating);
+  font-size: var(--small);
+  overflow: hidden;
+}
+.support-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px;
+  background: var(--olive-900);
+  color: var(--white);
+  --focus: var(--white);
+}
+.support-panel h2 {
+  font-size: var(--body);
+  font-weight: 600;
+}
+.support-panel header p {
+  font-size: var(--caption);
+  color: var(--olive-100);
+}
+.support-panel header button {
+  color: inherit;
+}
+.support-panel header button:hover {
+  background: var(--olive-700);
+}
+.chat-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  justify-content: space-between;
+  border-bottom: var(--stroke);
+}
+.chat-tools small {
+  color: var(--muted);
+  max-width: 29ch;
+}
+.chat-tools button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: var(--touch);
+  white-space: nowrap;
+  color: var(--primary);
+  font-size: var(--caption);
+}
+.chat-tools svg {
+  width: 16px;
+}
+.messages {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 16px;
+  padding: 16px;
+  background: var(--ivory);
+}
+.messages > * {
+  flex-shrink: 0;
+}
+.exchange {
+  display: grid;
+  gap: 14px;
+}
+.bubble {
+  max-width: 90%;
+  width: fit-content;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  padding: 10px 14px;
+  border-radius: var(--shape-md);
+  border-start-start-radius: 2px;
+  border: var(--stroke);
+}
+.bubble.mine {
+  margin-inline-start: auto;
+  border-radius: var(--shape-md);
+  border-start-end-radius: 2px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
+}
+.bubble time {
+  display: block;
+  font-size: var(--caption);
+  text-align: end;
+  margin-top: 4px;
+}
+.bubble .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+.chat-product {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-block: 8px;
+  border-top: var(--stroke);
+}
+.chat-product:first-of-type {
+  margin-top: 8px;
+}
+.chat-product img {
+  flex: none;
+  border-radius: var(--shape-xs);
+}
+.chat-product small {
+  display: block;
+  color: var(--muted);
+}
+.chat-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chat-chips button {
+  min-height: var(--touch);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--outline);
+  padding: 6px 12px;
+}
+.chat-chips button:hover {
+  background: var(--primary-container);
+}
+.support-panel form {
+  display: flex;
+  padding: 12px 16px;
+  gap: 12px;
+  align-items: center;
+  border-top: var(--stroke);
+}
+.support-panel form input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  font-size: 1rem;
+  min-height: var(--touch);
+}
+.support-panel form .icon {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--round);
+  width: 46px;
+  min-height: 46px;
+}
+.support-panel form .icon:disabled {
+  background: var(--wash);
+  color: var(--muted);
+  opacity: 1;
+}
+.support-panel form svg {
+  transform: scaleX(-1);
+}
+@media (max-width: 699px) {
+  .support-panel[open] {
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .support-panel form {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .support-panel header {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+}
+@media (max-width: 370px) {
+  .support-panel header > svg {
+    display: none;
+  }
+}
+
+/* Keep the social links reachable beside the fixed launcher at the page end. */
+@media (min-width: 481px) {
+  .foot-note {
+    padding-inline-end: 60px;
+  }
+}
+@media (min-width: 960px) {
+  .foot-note {
+    padding-inline-end: 128px;
+  }
+}

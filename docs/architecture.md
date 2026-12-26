@@ -16,6 +16,18 @@ The demoOrders adapter stores up to 30 receipts. Each new receipt records item n
 
 The account model uses a fixed code and tab session storage, cleared on logout. It does not provide identity verification. Newsletter submission shows a local preview without retaining email. No secret environment values are required.
 
+## Account and guest navigation
+
+The [session provider](../src/components/SessionProvider.tsx) publishes changes in the current tab through a custom event and reads a validated snapshot. The header consumes the same provider as the protected account shell. Verification is explicit and uses a local six-digit code. The shell accepts allowlisted account destinations only. Closing the tab or signing out removes the account. A guest checkout never creates one.
+
+The confirmation link used to point to protected tracking. Its guard redirected guests to sign-in and placed signed-in visitors inside account navigation. The confirmation and help links now use /track outside the shell. The legacy account tracking URL preserves the order identifier when routing a guest to public tracking. Both views use [the same receipt lookup and timeline](../src/components/OrderTracking.tsx). See [regressions](../tests/e2e/guest-tracking.spec.ts).
+
+## Local support and scrolling
+
+The root layout groups [BackToTop](../src/components/BackToTop.tsx) and [SupportChat](../src/components/SupportChat.tsx). CSS reserves space for the sticky purchase row, safe area and toast. Other modal dialogs hide the group. The panel uses a native nonmodal dialog on larger screens and switches to a modal through 699px, preserving the draft during resize.
+
+[Local rules](../src/lib/support.ts) normalize Persian input, reuse checkout shipping rates and filter up to three catalog items. A receipt number is matched against this browser's validated orders. Nothing is sent to a chat service. The current conversation is in memory. Tab storage keeps at most 20 topic summaries under `habibi.chat.v1` with approved product slugs and timestamps. Reload reconstructs messages from those topics. It discards the original wording and any order number. Restart cancels a pending reply and removes the summaries. If storage is unavailable, the conversation still works in memory.
+
 ## Publication controls
 
 SITE_URL sets the canonical origin at build time. Metadata and response headers disable indexing, robots blocks crawling and the sitemap omits the sample catalog, private areas and component documentation. The product JSON-LD contains a basic description and breadcrumb hierarchy. It omits offers, ratings, inventory and merchant claims. The internal showcase returns 404 in production. The app binds to localhost. None of these controls replaces authentication.

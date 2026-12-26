@@ -1,10 +1,14 @@
 "use client";
+import { SupportChat } from "@/components/SupportChat";
+import { BackToTop } from "@/components/BackToTop";
 import { useState } from "react";
 import { Dialog, Sizes, Swatches, Tabs } from "@/components/controls";
 import { Button, Field, Select, Check, Accordion } from "@/components/ui";
 import { useStore } from "@/components/Store";
 import { AccountMenu } from "@/components/AccountMenu";
+import { VerificationCode, emptyCode } from "@/components/VerificationCode";
 export default function Demo() {
+  const [code, setCode] = useState(emptyCode);
   const { open } = useStore();
   const [show, set] = useState(false),
     [size, select] = useState("M"),
@@ -39,6 +43,12 @@ export default function Demo() {
           <Check name="method" type="radio" label="ارسال عادی" />
         </div>
       </div>
+      <div className="row">
+        <SupportChat example />
+        <BackToTop example />
+        بازگشت به بالای صفحه
+      </div>
+      <VerificationCode value={code} onChange={setCode} />
       <Swatches
         values={["زیتونی", "شنی"]}
         palette={{ زیتونی: "var(--accent)", شنی: "var(--sand)" }}

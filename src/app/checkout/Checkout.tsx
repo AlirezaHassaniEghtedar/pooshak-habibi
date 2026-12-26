@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  schema, validCoupon,
+  customerAutocomplete, schema, validCoupon,
   shippingMethods,
   paymentLabels,
   type Customer,
@@ -154,7 +154,6 @@ export default function Checkout() {
             <form
               noValidate
               className="stack checkout-form"
-              autoComplete="off"
               onSubmit={handleSubmit((data) => move(data))}
             >
               <div className="spread">
@@ -196,6 +195,7 @@ export default function Checkout() {
                     <Field
                       key={key}
                       {...register(key)}
+                      autoComplete={customerAutocomplete[key]}
                       required
                       label={fields[key]}
                       error={errors[key]?.message}

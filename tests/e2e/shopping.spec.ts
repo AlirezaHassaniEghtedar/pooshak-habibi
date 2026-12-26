@@ -30,6 +30,8 @@ test("select, save, reload, adjust quantity and complete an anonymous demo order
   await page.locator(".product-card .icon").click();
   await expect(page.locator(".empty")).toBeVisible();
   await page.goto("/checkout");
+  for(const [key,token] of Object.entries({name:"name",phone:"tel",province:"address-level1",city:"address-level2",postal:"postal-code",address:"street-address"}))
+    await expect(page.locator("#"+key)).toHaveAttribute("autocomplete",token);
   await page.locator(".checkout-form .btn").click();
   await expect(page.locator("main").getByRole("alert")).toBeFocused();
   for (const [key, value] of Object.entries({

@@ -57,6 +57,11 @@ test("text and focus contrast on store surfaces", () => {
     ["info", "ivory"],
     ["warning", "ivory"],
     ["success", "ivory"],
+    ["olive-900", "white"],
+    ["olive-900", "olive-100"],
+    ["muted", "surface"],
+    ["primary", "ivory"],
+    ["focus", "primary-container"],
   ]) {
     const ratio = (luminance(b) + 0.05) / (luminance(a) + 0.05);
     expect(ratio, a + " / " + b).toBeGreaterThanOrEqual(4.5);
